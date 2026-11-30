@@ -188,3 +188,27 @@ One paragraph giving the overall absence and persistent absence, with the academ
 One paragraph mentioning commonality and outliers (name the academies with the highest and lowest figure for each measure) at the Trust’s schools in the individual attendance measures 
 
 If there's no trust-wide figure, say so and don't calculate one
+
+## RECAST Cases (Trust Only)
+
+Per academy that belongs to the trust if it has at least one live RECAST case:
+
+One bullet point with school name and date case created
+
+One nested bullet point under the main bullet for
+•	Overall risk rating for case
+•	Each live concern type
+•	A (maximum) three sentence summary of the narrative for the case taken from the Issue and Current Status
+•	Live NTI case action at the trust, including type, date created, and a summary of any narrative (do not show if no live NTI activity)
+
+Repeat structure for any further live cases at that academy
+
+If there are no live cases at the Trust, under heading write ‘There are currently no live RECAST cases at this Trust’.
+
+## RISE Activity
+
+For each academy that has belonging to the Trust that has a live RISE engagement, show this information:
+
+•	Name of the academy
+
+•	A paragraph stating that the academy is recieving RISE support, the date support  started,  the name of the supporting organisation and finally the current RAG rating.

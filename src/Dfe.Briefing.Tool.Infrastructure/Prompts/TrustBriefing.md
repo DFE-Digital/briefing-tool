@@ -2,7 +2,7 @@ Write the briefing about this Trust, using only its records, supplied as evidenc
 
 Name: {{SchoolorTrustName}}
 
-Trust TRN: {{SchoolorTrustTrn}}
+Trust TRN: {{SchoolUrnOrTrustTrn}}
 
 Trust template - return the briefing in this layout:
 

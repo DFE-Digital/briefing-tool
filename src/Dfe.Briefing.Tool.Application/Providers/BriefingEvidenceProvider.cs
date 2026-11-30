@@ -7,6 +7,7 @@ using Dfe.Briefing.Tool.Domain.ValueObjects.Requests;
 using GovUK.Dfe.AI.Agents.Context.Interfaces;
 using GovUK.Dfe.AI.Agents.Filters;
 using GovUK.Dfe.AI.Agents.ValueObjects;
+using Microsoft.Extensions.Logging;
 
 namespace Dfe.Briefing.Tool.Application.Providers;
 
@@ -16,14 +17,18 @@ namespace Dfe.Briefing.Tool.Application.Providers;
 /// </summary>
 /// <param name="contextRetriever">The context retriever.</param>
 /// <param name="options">The briefing options.</param>
-internal partial class BriefingEvidenceProvider(IContextRetriever contextRetriever, BriefingOptions options) : IBriefingEvidenceProvider
+/// <param name="logger">The logger, used when a concern search fails.</param>
+internal partial class BriefingEvidenceProvider(IContextRetriever contextRetriever, BriefingOptions options, ILogger<BriefingEvidenceProvider>? logger = null) : IBriefingEvidenceProvider
 {
     private const string MatchAll = "*";
     private const string SchoolRecordName = "the school's record";
     private const string TrustRecordName = "the trust's record";
     private const string SchoolsTrustRecordName = "its trust's record";
     private const string AcademyRecordsName = "its academies' records";
-    private static readonly ContextResult NoConcerns = new(string.Empty, HasEvidence: false);
+    private const string NoAcademyRecordsFound = "No academy records found";
+    private const string NoTrustRecordFound = "No trust record found"; 
+    private const string NoRiseConcernsFound = "No Rise concerns found"; 
+    private const string NoRecastConcernsFound = "No Recast concerns found"; 
 
     public async Task<BriefingRecords?> GetRecordsAsync(BriefingParameters parameters, IProgress<string>? progress, CancellationToken cancellationToken)
     {
@@ -41,12 +46,28 @@ internal partial class BriefingEvidenceProvider(IContextRetriever contextRetriev
 
         var relatedRecords = parameters.IsTrust ? AcademyRecordsName : SchoolsTrustRecordName;
         progress?.Report($"Collecting {relatedRecords}...");
-        var related = parameters.IsTrust
-            ? await ReportedAsync(relatedRecords, "No academy records found", SearchAcademiesOfTrustAsync(subject, cancellationToken), progress)
-            : await ReportedAsync(relatedRecords, "No trust record found", SearchTrustOfSchoolAsync(subject, cancellationToken), progress);
+        progress?.Report("Collecting Rise concerns...");
+        progress?.Report("Collecting Recast concerns...");
+        var relatedSearch = parameters.IsTrust
+            ? SearchAcademiesOfTrustAsync(subject, cancellationToken)
+            : SearchTrustOfSchoolAsync(subject, cancellationToken);
+        // Rise support is given to schools (by URN) and Recast cases are opened on trusts (by TRN), so a trust's Rise
+        // concerns are its academies' and a school's Recast concerns are its trust's.
+        var riseSearch = parameters.IsTrust
+            ? SearchRiseOfAcademiesAsync(relatedSearch, cancellationToken)
+            : ConcernsAsync(EvidenceCategory.RiseConcerns,
+                () => SearchAsync(EvidenceCategory.RiseConcerns, MatchAll, $"establishment_urn eq {reference}", cancellationToken));
+        var recastSearch = parameters.IsTrust
+            ? ConcernsAsync(EvidenceCategory.RecastConcerns,
+                () => SearchAsync(EvidenceCategory.RecastConcerns, MatchAll, $"trust_reference_number eq {reference}", cancellationToken))
+            : SearchRecastOfTrustAsync(relatedSearch, cancellationToken);
+        var searches = await Task.WhenAll(
+            ReportedAsync(relatedRecords, parameters.IsTrust ? NoAcademyRecordsFound : NoTrustRecordFound,
+                relatedSearch, progress),
+            ReportedAsync("Rise concerns", NoRiseConcernsFound, riseSearch, progress),
+            ReportedAsync("Recast concerns", NoRecastConcernsFound, recastSearch, progress));
 
-        // Rise and Recast concerns aren't searched: no briefing reports them (see BriefingBuilder.BuildBriefingEvidence).
-        return new BriefingRecords(subject, related, NoConcerns, NoConcerns);
+        return new BriefingRecords(subject, searches[0], searches[1], searches[2]);
     }
 
     private static async Task<ContextResult> ReportedAsync(string name, string noneFound, Task<ContextResult> search, IProgress<string>? progress)
@@ -84,6 +105,43 @@ internal partial class BriefingEvidenceProvider(IContextRetriever contextRetriev
     private Task<ContextResult> SearchAsync(string index, string query, ODataFilter filter, CancellationToken cancellationToken)
         => contextRetriever.GetContextAsync(index, query, options.MaxEvidencePerSearch, filter, cancellationToken);
 
+    private async Task<ContextResult> SearchRiseOfAcademiesAsync(Task<ContextResult> academiesSearch, CancellationToken cancellationToken)
+    {
+        var academies = await academiesSearch;
+        var urns = academies.HasEvidence
+            ? EstablishmentUrnRegex().Matches(academies.Text).Select(match => match.Groups[1].Value).Distinct(StringComparer.Ordinal).ToList()
+            : [];
+        if (urns.Count == 0)
+            return new ContextResult("No academies were found for this trust, so no Rise concerns were searched for.", HasEvidence: false);
+
+        var urnList = string.Join(',', urns);
+        return await ConcernsAsync(EvidenceCategory.RiseConcerns, () => contextRetriever.GetContextAsync(EvidenceCategory.RiseConcerns,
+            MatchAll, options.MaxAcademiesPerTrust, $"search.in(establishment_urn, {urnList})", cancellationToken));
+    }
+
+    private async Task<ContextResult> SearchRecastOfTrustAsync(Task<ContextResult> trustSearch, CancellationToken cancellationToken)
+    {
+        var trn = ReadField(await trustSearch, TrustReferenceNumberRegex());
+        return trn is null
+            ? new ContextResult("This school is not part of a trust, so it has no Recast concerns.", HasEvidence: false)
+            : await ConcernsAsync(EvidenceCategory.RecastConcerns,
+                () => SearchAsync(EvidenceCategory.RecastConcerns, MatchAll, $"trust_reference_number eq {trn}", cancellationToken));
+    }
+
+    // Concerns are optional context, so a failed or empty search must not stop the briefing.
+    private async Task<ContextResult> ConcernsAsync(string index, Func<Task<ContextResult>> search)
+    {
+        try
+        {
+            return await search();
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger?.LogWarning(ex, "Searching {Index} failed; continuing without its concerns.", index);
+            return new ContextResult("No concerns were found.", HasEvidence: false);
+        }
+    }
+
     private static Task<ContextResult> NoEvidence(string message) => Task.FromResult(new ContextResult(message, HasEvidence: false));
 
     /// <summary>
@@ -107,4 +165,11 @@ internal partial class BriefingEvidenceProvider(IContextRetriever contextRetriev
 
     [GeneratedRegex(@"^trust_name:[ \t]*(.*)$", RegexOptions.Multiline, matchTimeoutMilliseconds: 1000)]
     private static partial Regex TrustNameRegex();
+
+    [GeneratedRegex(@"^trust_reference_number:[ \t]*(.*)$", RegexOptions.Multiline, matchTimeoutMilliseconds: 1000)]
+    private static partial Regex TrustReferenceNumberRegex();
+
+    // Digits only, so a value can't add to, or break, the search.in list.
+    [GeneratedRegex(@"^establishment_urn:[ \t]*(\d+)[ \t]*\r?$", RegexOptions.Multiline, matchTimeoutMilliseconds: 1000)]
+    private static partial Regex EstablishmentUrnRegex();
 }

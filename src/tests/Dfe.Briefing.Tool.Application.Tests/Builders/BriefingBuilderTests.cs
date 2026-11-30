@@ -17,11 +17,13 @@ public sealed class BriefingBuilderTests
 
     private readonly IPromptProvider _promptProvider = Substitute.For<IPromptProvider>();
     private readonly IPromptTemplateBuilder _promptBuilder = Substitute.For<IPromptTemplateBuilder>();
+    private readonly TimeProvider _timeProvider = Substitute.For<TimeProvider>();
     private readonly BriefingBuilder _sut;
 
     public BriefingBuilderTests()
     {
-        _sut = new BriefingBuilder(_promptProvider, _promptBuilder);
+        _timeProvider.GetUtcNow().Returns(new DateTimeOffset(2026, 11, 6, 0, 0, 0, TimeSpan.Zero));
+        _sut = new BriefingBuilder(_promptProvider, _promptBuilder, _timeProvider);
     }
 
     private static AgentResult Result(string agentName, string output)
@@ -270,7 +272,8 @@ public sealed class BriefingBuilderTests
 
         Assert.Equal(
             "=== School record ===\n\n--- establishment_index Evidence 1 ---\nestablishment_name: Test Academy\n\n" +
-            "=== Its trust's record ===\n\n--- trust_index Evidence 2 ---\ntrust_name: Test Trust",
+            "=== Its trust's record ===\n\n--- trust_index Evidence 2 ---\ntrust_name: Test Trust\n\n" +
+            "=== Rise concerns ===\n\nNo records were found.\n\n=== Recast concerns ===\n\nNo records were found.",
             evidence.Text);
         Assert.Equal(
             [new EvidenceSource(1, "Test Academy", new Uri("https://test.example.org/")), new EvidenceSource(2, "Test Trust")],
@@ -286,7 +289,8 @@ public sealed class BriefingBuilderTests
         var evidence = _sut.BuildBriefingEvidence(new BriefingParameters("TR12345", "Test Trust", IsTrust: true), new BriefingRecords(trust, none, none, none));
 
         Assert.StartsWith("=== Trust record ===\n\n[Evidence 1]\ntrust_name: Test Trust\n\n=== Its academies' records ===", evidence.Text, StringComparison.Ordinal);
-        Assert.EndsWith("=== Its academies' records ===\n\nNo records were found.", evidence.Text, StringComparison.Ordinal);
+        Assert.Contains("=== Its academies' records ===\n\nNo records were found.", evidence.Text, StringComparison.Ordinal);
+        Assert.EndsWith("=== Recast concerns ===\n\nNo records were found.", evidence.Text, StringComparison.Ordinal);
         Assert.DoesNotContain("=== Academy counts ===", evidence.Text, StringComparison.Ordinal);
     }
 
@@ -312,28 +316,49 @@ public sealed class BriefingBuilderTests
         Assert.Contains("=== Its academies' records ===\n\n[Evidence 2]\nestablishment_urn: 900001", evidence.Text, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void BuildBriefingEvidence_ForATrust_CountsOnlyTheConcernsTheAgentIsGiven()
+    {
+        var trust = new ContextResult("[Evidence 1]\ntrust_name: Test Trust", HasEvidence: true);
+        var academies = new ContextResult("[Evidence 1]\nestablishment_urn: 900001\n\n[Evidence 2]\nestablishment_urn: 900002", HasEvidence: true);
+        var rise = new ContextResult(
+            "[Evidence 1]\nestablishment_urn: 900001\nlatest_review_date: 2026-07-08 00:00:00\n\n" +
+            "[Evidence 2]\nestablishment_urn: 900002\nlatest_review_date: 2019-01-10 00:00:00", HasEvidence: true);
+        var recast = new ContextResult("[Evidence 1]\ncase_id: 10\ncase_open_date: 2025-01-15\ncase_risk_rating: Red", HasEvidence: true);
+
+        var evidence = _sut.BuildBriefingEvidence(new BriefingParameters("TR12345", "Test Trust", IsTrust: true), new BriefingRecords(trust, academies, rise, recast));
+
+        Assert.Contains("academies_with_rise_support: 1\nrecast_cases: 1\nrecast_cases_by_risk_rating: Red 1\n", evidence.Text, StringComparison.Ordinal);
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void BuildBriefingEvidence_NeverGivesTheAgentRiseOrRecastConcerns_AsNoBriefingReportsThem(bool isTrust)
+    public void BuildBriefingEvidence_GivesRecentRiseAndRecastConcerns_RedactedAndWithTheirSources(bool isTrust)
     {
         var own = new ContextResult("[Evidence 1]\nestablishment_urn: 123456", HasEvidence: true);
         var related = new ContextResult("[Evidence 1]\ntrust_name: Test Trust", HasEvidence: true);
-        var rise = new ContextResult("[Evidence 1]\nconcern_date: 2025-02-10\nsummary: Pupil Casey Madeup bullied", HasEvidence: true)
+        var rise = new ContextResult(
+            "[Evidence 1]\nconcern_date: 2025-02-10\nsummary: Pupil UPN A900001250017, DOB 2014-03-04, parent@example.co.uk called 01234 567890\n\n" +
+            "[Evidence 2]\nconcern_date: 2020-02-10\nsummary: Outside the date window", HasEvidence: true)
         {
-            Sources = [new EvidenceSource(1, "Rise concern")]
+            Sources = [new EvidenceSource(1, "Recent Rise concern"), new EvidenceSource(2, "Old Rise concern")]
         };
-        var recast = new ContextResult("[Evidence 1]\nconcern_date: 2025-03-03\nconcern: Falling roll", HasEvidence: true);
+        var recast = new ContextResult("[Evidence 1]\nconcern_date: 2025-03-03\nconcern: Falling roll", HasEvidence: true)
+        {
+            Sources = [new EvidenceSource(1, "Recast concern")]
+        };
         var parameters = isTrust ? new BriefingParameters("TR12345", "Test Trust", IsTrust: true) : Subject;
 
         var evidence = _sut.BuildBriefingEvidence(parameters, new BriefingRecords(own, related, rise, recast));
 
-        Assert.DoesNotContain("concerns ===", evidence.Text, StringComparison.Ordinal);
-        Assert.DoesNotContain("Casey Madeup", evidence.Text, StringComparison.Ordinal);
-        Assert.DoesNotContain("Falling roll", evidence.Text, StringComparison.Ordinal);
-        Assert.DoesNotContain(evidence.Sources, source => source.Name == "Rise concern");
-        // The related records number straight on from the subject's, as no concern took a number.
-        Assert.Contains("[Evidence 2]", evidence.Text, StringComparison.Ordinal);
+        Assert.Contains("=== Rise concerns ===\n\n[Evidence 3]\nconcern_date: 10 February 2025\n" +
+            "summary: Pupil UPN (removed), DOB (removed), (removed) called (removed)", evidence.Text, StringComparison.Ordinal);
+        Assert.DoesNotContain("Outside the date window", evidence.Text, StringComparison.Ordinal);
+        Assert.Contains("=== Recast concerns ===\n\n[Evidence 4]\nconcern_date: 3 March 2025\nconcern: Falling roll", evidence.Text, StringComparison.Ordinal);
+        Assert.Equal(
+            [new EvidenceSource(3, "Recent Rise concern"), new EvidenceSource(4, "Recast concern")],
+            evidence.Sources);
     }
 
     [Fact]
@@ -378,7 +403,7 @@ public sealed class BriefingBuilderTests
         Assert.Contains("\"academic_year\": \"2023/24\", \"attainment_8_score\": \"47.3\"", evidence.Text, StringComparison.Ordinal);
         // The school's second record is a less complete copy of its first, so its trust's record numbers on from 1.
         Assert.DoesNotContain("[Evidence 2]\nestablishment_urn", evidence.Text, StringComparison.Ordinal);
-        Assert.EndsWith("=== Its trust's record ===\n\n[Evidence 2]\ntrust_name: Test Trust", evidence.Text, StringComparison.Ordinal);
+        Assert.Contains("=== Its trust's record ===\n\n[Evidence 2]\ntrust_name: Test Trust", evidence.Text, StringComparison.Ordinal);
     }
 
     [Fact]

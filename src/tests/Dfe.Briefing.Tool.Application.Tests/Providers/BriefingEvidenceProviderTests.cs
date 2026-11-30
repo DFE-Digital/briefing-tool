@@ -74,35 +74,84 @@ public sealed class BriefingEvidenceProviderTests
         await ReceivedFilteredSearch(EvidenceCategory.Establishment, "associated_trust_name eq 'EXAMPLE TRUST'", AcademiesPerTrust);
     }
 
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task RiseAndRecastConcerns_AreNeverSearched_AsNoBriefingReportsThem(bool isTrust)
+    [Fact]
+    public async Task School_RiseConcerns_AreSearchedByItsUrn_AndRecastConcernsByItsTrustsTrn()
     {
-        IndexReturns(isTrust ? EvidenceCategory.Trust : EvidenceCategory.Establishment, "trust_name: EXAMPLE TRUST\nassociated_trust_name: EXAMPLE TRUST");
+        IndexReturns(EvidenceCategory.Establishment, "establishment_urn: 123456\nassociated_trust_name: EXAMPLE TRUST");
+        IndexReturns(EvidenceCategory.Trust, "trust_name: EXAMPLE TRUST\ntrust_reference_number: TR05678");
 
-        var records = await _sut.GetRecordsAsync(isTrust ? TrustSubject : School, progress: null, _cancellationToken);
+        var records = await _sut.GetRecordsAsync(School, progress: null, _cancellationToken);
+
+        Assert.True(records!.RiseConcerns.HasEvidence);
+        Assert.True(records.RecastConcerns.HasEvidence);
+        await ReceivedFilteredSearch(EvidenceCategory.RiseConcerns, "establishment_urn eq '123456'");
+        await ReceivedFilteredSearch(EvidenceCategory.RecastConcerns, "trust_reference_number eq 'TR05678'");
+    }
+
+    [Fact]
+    public async Task School_NotInATrust_HasNoRecastConcerns_WithoutSearchingForThem()
+    {
+        IndexReturns(EvidenceCategory.Establishment, "establishment_urn: 123456\nestablishment_type: Community school");
+
+        var records = await _sut.GetRecordsAsync(School, progress: null, _cancellationToken);
+
+        Assert.False(records!.RecastConcerns.HasEvidence);
+        await _contextRetriever.DidNotReceive().GetContextAsync(EvidenceCategory.RecastConcerns, Arg.Any<string>(), Arg.Any<int>(), Arg.Any<ODataFilter>(), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task Trust_RecastConcerns_AreSearchedByItsTrn_AndRiseConcernsByItsAcademiesUrns()
+    {
+        IndexReturns(EvidenceCategory.Trust, "trust_name: EXAMPLE TRUST\ntrust_reference_number: TR01234");
+        IndexReturns(EvidenceCategory.Establishment,
+            "[Evidence 1]\nestablishment_urn: 900001\n\n[Evidence 2]\nestablishment_urn: 900002\n\n[Evidence 3]\nestablishment_urn: 900001");
+
+        var records = await _sut.GetRecordsAsync(TrustSubject, progress: null, _cancellationToken);
+
+        Assert.True(records!.RiseConcerns.HasEvidence);
+        Assert.True(records.RecastConcerns.HasEvidence);
+        await ReceivedFilteredSearch(EvidenceCategory.RecastConcerns, "trust_reference_number eq 'TR01234'");
+        await ReceivedFilteredSearch(EvidenceCategory.RiseConcerns, "search.in(establishment_urn, '900001,900002')", AcademiesPerTrust);
+    }
+
+    [Fact]
+    public async Task Trust_WithNoAcademies_HasNoRiseConcerns_WithoutSearchingForThem()
+    {
+        IndexReturns(EvidenceCategory.Trust, "trust_name: EXAMPLE TRUST\ntrust_reference_number: TR01234");
+        IndexReturns(EvidenceCategory.Establishment, "No match.", hasEvidence: false);
+
+        var records = await _sut.GetRecordsAsync(TrustSubject, progress: null, _cancellationToken);
+
+        Assert.False(records!.RiseConcerns.HasEvidence);
+        await _contextRetriever.DidNotReceive().GetContextAsync(EvidenceCategory.RiseConcerns, Arg.Any<string>(), Arg.Any<int>(), Arg.Any<ODataFilter>(), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task AFailedConcernSearch_GivesNoConcerns_AndTheBriefingStillHasItsOtherRecords()
+    {
+        IndexReturns(EvidenceCategory.Establishment, "establishment_urn: 123456\nassociated_trust_name: EXAMPLE TRUST");
+        _contextRetriever.GetContextAsync(EvidenceCategory.RiseConcerns, Arg.Any<string>(), Arg.Any<int>(), Arg.Any<ODataFilter>(), Arg.Any<CancellationToken>())
+            .Returns(Task.FromException<ContextResult>(new InvalidOperationException("Search failed")));
+
+        var records = await _sut.GetRecordsAsync(School, progress: null, _cancellationToken);
 
         Assert.NotNull(records);
-        Assert.True(records.Subject.HasEvidence);
-        Assert.All([records.RiseConcerns, records.RecastConcerns], set =>
-        {
-            Assert.False(set.HasEvidence);
-            Assert.Empty(set.Text);
-        });
-        await _contextRetriever.DidNotReceive().GetContextAsync(EvidenceCategory.RiseConcerns, Arg.Any<string>(), Arg.Any<int>(), Arg.Any<ODataFilter>(), Arg.Any<CancellationToken>());
-        await _contextRetriever.DidNotReceive().GetContextAsync(EvidenceCategory.RecastConcerns, Arg.Any<string>(), Arg.Any<int>(), Arg.Any<ODataFilter>(), Arg.Any<CancellationToken>());
+        Assert.False(records.RiseConcerns.HasEvidence);
+        Assert.True(records.Related.HasEvidence);
     }
 
     [Fact]
     public async Task EachSearch_GivesItsOwnSetOfRecords()
     {
         IndexReturns(EvidenceCategory.Trust, "trust_name: EXAMPLE TRUST");
-        IndexReturns(EvidenceCategory.Establishment, "academies");
+        IndexReturns(EvidenceCategory.Establishment, "establishment_urn: 900001");
+        IndexReturns(EvidenceCategory.RiseConcerns, "rise concerns");
+        IndexReturns(EvidenceCategory.RecastConcerns, "recast concerns");
 
         var records = await _sut.GetRecordsAsync(TrustSubject, progress: null, _cancellationToken);
 
-        Assert.Equal(("trust_name: EXAMPLE TRUST", "academies"), (records!.Subject.Text, records.Related.Text));
+        Assert.Equal(("trust_name: EXAMPLE TRUST", "establishment_urn: 900001", "rise concerns", "recast concerns"),
+            (records!.Subject.Text, records.Related.Text, records.RiseConcerns.Text, records.RecastConcerns.Text));
     }
 
     [Theory]
@@ -126,12 +175,14 @@ public sealed class BriefingEvidenceProviderTests
             {
                 Sources = [new EvidenceSource(1, "Test Academy")]
             }));
+        IndexReturns(EvidenceCategory.Trust, "trust_reference_number: TR01234");
         var steps = new List<string>();
 
         await _sut.GetRecordsAsync(School, new SynchronousProgress(steps.Add), _cancellationToken);
 
         Assert.Equal(["Collecting the school's record...", "Collected the school's record (1 record)",
-            "Collecting its trust's record...", "Collected its trust's record"], steps);
+            "Collecting its trust's record...", "Collecting Rise concerns...", "Collecting Recast concerns...",
+            "Collected its trust's record", "Collected Rise concerns", "Collected Recast concerns"], steps);
     }
 
     [Fact]

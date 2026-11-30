@@ -51,6 +51,19 @@ public sealed class ConcernWindowTests
     }
 
     [Fact]
+    public void Recent_DatesARiseRecordByItsLatestReview_AndARecastRecordByTheDayItsCaseOpened()
+    {
+        var concerns = new ContextResult(
+            "[Evidence 1]\ndate_started: 2019-04-17 09:43:28.193333\nlatest_review_date: 2026-07-08 00:00:00\n\n" +
+            "[Evidence 2]\ncase_open_date: 2020-01-10\n\n" +
+            "[Evidence 3]\ndate_started: 2018-01-01 00:00:00", HasEvidence: true);
+
+        var recent = ConcernWindow.Recent(concerns, Today);
+
+        Assert.Equal("[Evidence 1]\ndate_started: 2019-04-17 09:43:28.193333\nlatest_review_date: 2026-07-08 00:00:00", recent.Text);
+    }
+
+    [Fact]
     public void Recent_SaysNoneWereFound_WhenEveryConcernIsOlderThanTheWindow()
     {
         var concerns = new ContextResult(Concern(1, "2020-01-10", "Old"), HasEvidence: true) { Sources = [new EvidenceSource(1, "Old")] };

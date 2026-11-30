@@ -72,7 +72,7 @@ public sealed class BriefingOrchestratorTests
     }
 
     [Fact]
-    public async Task GetBriefing_RunsTheBriefingAgentOnce_WithItsPrompt_AndItsRecordsAsEvidence_ButNoConcerns()
+    public async Task GetBriefing_RunsTheBriefingAgentOnce_WithItsPrompt_AndItsRecordsAndConcernsAsEvidence()
     {
         await _sut.GetBriefing(School, cancellationToken: cancellationToken);
 
@@ -81,7 +81,8 @@ public sealed class BriefingOrchestratorTests
                 && evidence.Text.Contains("=== School record ===", StringComparison.Ordinal)
                 && evidence.Text.Contains("establishment_name: Test Academy", StringComparison.Ordinal)
                 && evidence.Text.Contains("This school is not part of a trust.", StringComparison.Ordinal)
-                && !evidence.Text.Contains("Rise concern", StringComparison.Ordinal)),
+                && evidence.Text.Contains("=== Rise concerns ===", StringComparison.Ordinal)
+                && evidence.Text.Contains("summary: Rise concern", StringComparison.Ordinal)),
             Arg.Any<CancellationToken>());
     }
 

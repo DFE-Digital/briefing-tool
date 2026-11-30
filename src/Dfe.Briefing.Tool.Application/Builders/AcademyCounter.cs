@@ -28,7 +28,7 @@ internal static partial class AcademyCounter
 
     // After the overall grades (and any other wording the records use for one) come the outcomes that aren't one.
     private static readonly string[] NotOverallGrades = [ReportCard, NotJudged, NotAvailable];
-
+    private static readonly string[] NtiStages = ["NTI", "NTI warning letter", "NTI under consideration", "No NTI"];
     private static readonly string[] NoOverallGrade = ["No Judgement", NotJudged];
     private const string InspectionsField = "ofsted_all_inspections";
     private const string InspectionDetailsName = "inspection_details";
@@ -36,11 +36,14 @@ internal static partial class AcademyCounter
     private const string ReportCardSystem = "report_cards";
 
     /// <summary>
-    /// Counts the academies in a trust's academies' records, each academy once however many records it has.
+    /// Counts the academies in a trust's academies' records, each academy once however many records it has, with the
+    /// trust's Rise and Recast concerns.
     /// </summary>
     /// <param name="academyRecords">The academies' records, as the search gives them.</param>
+    /// <param name="riseConcerns">The academies' Rise concerns, as the agent is given them, or <see langword="null"/> when there are none.</param>
+    /// <param name="recastConcerns">The trust's Recast concerns, as the agent is given them, or <see langword="null"/> when there are none.</param>
     /// <returns>The counts, one per line, or <see langword="null"/> when the records hold no academy.</returns>
-    public static string? Count(string? academyRecords)
+    public static string? Count(string? academyRecords, string? riseConcerns = null, string? recastConcerns = null)
     {
         var academies = ReadAcademies(academyRecords);
         if (academies.Count == 0)
@@ -53,8 +56,63 @@ internal static partial class AcademyCounter
             AppendInspectionCounts(text, academies);
 
         text.Append("by_local_authority: ").Append(Tally(academies.Select(academy => academy.LocalAuthority), ByCountThenName));
+        AppendRiseCounts(text, riseConcerns);
+        AppendRecastCounts(text, recastConcerns);
         return text.ToString();
     }
+
+    // Each academy once, however many Rise support projects it has.
+    private static void AppendRiseCounts(StringBuilder text, string? riseConcerns)
+    {
+        var urns = ReadConcernRecords(riseConcerns)
+            .Select(fields => FieldValue(fields, "establishment_urn"))
+            .OfType<string>()
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Count();
+        if (urns > 0)
+            text.Append(CultureInfo.InvariantCulture, $"\nacademies_with_rise_support: {urns}");
+    }
+
+    // Each case once, however many records it has, each field from the first record that gives it.
+    private static void AppendRecastCounts(StringBuilder text, string? recastConcerns)
+    {
+        var cases = ReadConcernRecords(recastConcerns)
+            .Select((fields, index) => (Key: FieldValue(fields, "case_id") ?? $"#{index}", Fields: fields))
+            .GroupBy(record => record.Key, StringComparer.OrdinalIgnoreCase)
+            .Select(group => (Func<string, string?>)(name => group.Select(record => FieldValue(record.Fields, name)).OfType<string>().FirstOrDefault()))
+            .ToList();
+        if (cases.Count == 0)
+            return;
+
+        text.Append(CultureInfo.InvariantCulture, $"\nrecast_cases: {cases.Count}");
+        text.Append("\nrecast_cases_by_risk_rating: ").Append(Tally(cases.Select(field => field("case_risk_rating") ?? NotAvailable), ByCountThenName));
+        text.Append("\nrecast_cases_by_concerns_type: ").Append(Tally(cases.Select(field => field("case_concerns_type") ?? NotAvailable), ByCountThenName));
+        text.Append("\nrecast_nti_stage: ").Append(Tally(cases.Select(NtiStage), ByNtiStage));
+    } 
+
+    // The furthest a case has gone towards a notice to improve.
+    private static string NtiStage(Func<string, string?> field)
+        => (IsYes(field("nti_live")), IsYes(field("nti_warning_letter_live")), IsYes(field("nti_under_consideration"))) switch
+        {
+            (true, _, _) => NtiStages[0],
+            (_, true, _) => NtiStages[1],
+            (_, _, true) => NtiStages[2],
+            _ => NtiStages[3],
+        };
+
+    private static bool IsYes(string? value)
+        => value is not null && (value.Equals("true", StringComparison.OrdinalIgnoreCase)
+            || value.Equals("yes", StringComparison.OrdinalIgnoreCase)
+            || value.Equals("y", StringComparison.OrdinalIgnoreCase)
+            || value == "1");
+
+    private static IEnumerable<(string Value, int Count)> ByNtiStage(IEnumerable<(string Value, int Count)> counts)
+        => counts.OrderBy(count => IndexOf(NtiStages, count.Value));
+
+    private static List<Dictionary<string, string>> ReadConcernRecords(string? concerns)
+        => string.IsNullOrWhiteSpace(concerns)
+            ? []
+            : [.. RecordStartRegex().Split(concerns).Select(ReadFields).Where(static fields => fields.Count > 0)];
 
     /// <summary>
     /// Appends inspection counts for the given academies to the provided text builder.

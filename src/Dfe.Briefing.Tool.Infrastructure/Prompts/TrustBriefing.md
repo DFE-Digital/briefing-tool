@@ -21,13 +21,12 @@ If the records give none of these people, leave the whole section out, heading i
 •	One bullet for every academy in the academies' records, each only once, in alphabetical order. Write "Not available" for a fact the records don't give for that academy. Give no Ofsted judgements, results, pupil figures or attendance here - each has its own section below.
 
 ## Ofsted findings
-Use only each academy's latest inspection. State whether the inspection was before or after the academy joined the trust. If you can't find a joining date for an academy, 
-leave that academy out.
+Use only each academy's latest inspection. State whether the inspection was before or after the academy joined the trust. If you can't find a joining date for an academy, give the inspection but don't say whether it was before or after joining..
 
 Paragraph 1 – graded inspections. 
 - First sentence: any academy judged Inadequate or in Special Measures, with its 
   date, any Inadequate area grades, and safeguarding if not effective. 
-- Then group academies sharing the same overall grade in one sentence, naming 
+- Then group academies judged Good or Requires improvement in one sentence, naming 
   them, with dates in brackets. 
 - Then any academy judged Outstanding. 
 - Then any inspection with no overall grade, naming the area grades.
@@ -66,7 +65,6 @@ shows them.
 Then this table, with:
 
 One row for each academy, ordered alphabetically
-One row for local average
 One row for national average
 
 One column titled for 'results' which the row titles will sit under
@@ -79,13 +77,12 @@ example a measure where results are spread widely, naming the lowest and 
 highest academy.
 
 Then this table for the current year, with one column per measure the records 
-give (for example GPS, reading, writing, maths, science, higher standard):
+give:
 
 One row for each academy order alphabetically
-One row for local average
 One row for national average
 
-One column per measure (no local or national averages)
+One column per measure 
 Measures to include are GPS, reading, writing, maths, science
 
 Table rules:
@@ -119,7 +116,7 @@ the range from lowest to highest, naming those academies, and any academy whose
 score is clearly apart from the rest. Do not repeat every figure; the table 
 shows them.
 
-Then this table, with rows ordered from highest to lowest current-year score:
+Then this table:
 
 One row for each academy, ordered alphabetically
 One row for local average
@@ -134,21 +131,15 @@ One short paragraph (one or two sentences) giving the broad picture only, for
 example a measure where results are spread widely, naming the lowest and 
 highest academy.
 
-Then this table for the current year, with one column per measure the records 
-give (for example Progress 8, English and maths grade 5 or above, English and 
-maths grade 4 or above, EBacc entry, EBacc average point score):
+Then this table for the current :
 
 One row for each academy order alphabetically
 One row for local average
 One row for national average
 
-One column per measure (no local or national averages)
-Measures to include are % English and maths at 5 and above, % maths 5 to 9, % english language 5 to 9, % english lit 5 to 9
+One column per measure (no local or national averages) Measures to include are % English and maths at 5 and above, % maths 5 to 9, % english language 5 to 9, % english lit 5 to 9
 
-If no academy has a figure for a measure in the current year, leave that 
-column out.
-
-Units:
+If no academy has a figure for a measure 5
 - Attainment 8, Progress 8, the EBacc average point score and the Attainment 8 
   English and maths element figures are scores. Write them as plain numbers 
   (for example 46.2 or -0.15), never with "%", even if the records use "%".
@@ -187,11 +178,13 @@ A written introduction for a view of the pupil population for the whole trust, g
  - taking free school meals
  - English not as their first language
 
-A short, narrative summary covering any commonality and outliers at the Trust’s schools. 
+A short, narrative summary covering any commonality and outliers (name the academies with the highest and lowest figure for each measure) at the Trust’s schools. 
 
 As part of the summary, include a comparison to the national averages for 'FSM Eligible', 'FSM Taking' and 'EAL' (when appropriate).
 
 ## Attendance
 One paragraph giving the overall absence and persistent absence, with the academic year, where the records give a trust-wide figure. Compare to national and local figures when available.
 
-One paragraph mentioning commonality and outliers at the Trust’s schools in the individual attendance measures 
+One paragraph mentioning commonality and outliers (name the academies with the highest and lowest figure for each measure) at the Trust’s schools in the individual attendance measures 
+
+If there's no trust-wide figure, say so and don't calculate one

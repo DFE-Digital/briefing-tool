@@ -59,12 +59,23 @@ internal static partial class ConcernWindow
         return ordered.SequenceEqual(records) ? concerns : EvidenceRecords.Rebuild(concerns, preamble, records, ordered);
     }
 
-    private static DateOnly? ConcernDate(string record)
-        => ConcernDateRegex().Match(record) is { Success: true } match
-            && DateOnly.TryParseExact(match.Groups["date"].Value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
-            ? date
-            : null;
+    // A concern's date, from the first of these it gives: a Rise support project is dated by its latest review, or the
+    // day it started; a Recast case by the day it opened.
+    private static readonly string[] DateFields = ["concern_date", "latest_review_date", "date_started", "case_open_date"];
 
-    [GeneratedRegex(@"^concern_date:[ \t]*(?<date>\d{4}-\d{2}-\d{2})", RegexOptions.Multiline, matchTimeoutMilliseconds: 1000)]
+    private static DateOnly? ConcernDate(string record)
+        => ConcernDateRegex().Matches(record)
+            .Select(match => (Rank: Array.IndexOf(DateFields, match.Groups["field"].Value), Date: ParseDate(match.Groups["date"].Value)))
+            .Where(field => field.Date is not null)
+            .OrderBy(field => field.Rank)
+            .Select(field => field.Date)
+            .FirstOrDefault();
+
+    private static DateOnly? ParseDate(string text)
+        => DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : null;
+
+    // The date may be followed by a time, e.g. "2026-07-08 00:00:00".
+    [GeneratedRegex(@"^(?<field>concern_date|latest_review_date|date_started|case_open_date):[ \t]*(?<date>\d{4}-\d{2}-\d{2})",
+        RegexOptions.Multiline, matchTimeoutMilliseconds: 1000)]
     private static partial Regex ConcernDateRegex();
 }

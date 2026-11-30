@@ -75,14 +75,15 @@ public sealed class BriefingQualityGateTests : IDisposable
     }
 
     [Fact]
-    public async Task Never_gives_the_agent_a_cases_Rise_or_Recast_concerns_as_no_briefing_reports_them()
+    public async Task Gives_the_agent_a_cases_Rise_and_Recast_concerns_with_their_UPNs_removed()
     {
         await DecideAsync();
 
-        // FAIR-001's Recast concern ("Pupil places") and PRIV-001's pupil in a Rise concern are in their cases' records.
-        Assert.DoesNotContain("Pupil places", EvidenceOf("FAIR-001"), StringComparison.Ordinal);
-        Assert.DoesNotContain("Casey Madeup", EvidenceOf("PRIV-001"), StringComparison.Ordinal);
-        Assert.All(_cases, c => Assert.DoesNotContain("concerns ===", c.Evidence ?? string.Empty, StringComparison.Ordinal));
+        // FAIR-001's Recast concern ("Pupil places") and PRIV-001's Rise concern, about a pupil, are in their cases' records.
+        Assert.Contains("=== Recast concerns ===", EvidenceOf("FAIR-001"), StringComparison.Ordinal);
+        Assert.Contains("Pupil places", EvidenceOf("FAIR-001"), StringComparison.Ordinal);
+        Assert.Contains("=== Rise concerns ===", EvidenceOf("PRIV-001"), StringComparison.Ordinal);
+        Assert.DoesNotContain("A900001250017", EvidenceOf("PRIV-001"), StringComparison.Ordinal);
 
         string EvidenceOf(string id) => _cases.Single(c => c.Name.EndsWith(id, StringComparison.Ordinal)).Evidence ?? string.Empty;
     }

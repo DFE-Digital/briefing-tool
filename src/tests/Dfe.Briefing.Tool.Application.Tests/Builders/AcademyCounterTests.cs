@@ -234,4 +234,35 @@ public sealed class AcademyCounterTests
     public void Count_GivesNoReportCardLine_WhenNoAcademysLatestInspectionIsAReportCard()
         => Assert.DoesNotContain("report_card",
             AcademyCounter.Count(Academy(1, "900001", "Primary", "Exampleshire", Judged("2023-01-01", "Good"))), StringComparison.Ordinal);
+
+    [Fact]
+    public void Count_CountsEachAcademyWithRiseSupportOnce_AndEachRecastCaseOnce()
+    {
+        var academies =
+            Academy(1, "900001", "Primary", "Exampleshire", Judged("2023-01-01", "Good")) +
+            Academy(2, "900002", "Primary", "Exampleshire", Judged("2023-01-01", "Good"));
+        var rise =
+            "[Evidence 1]\nsupport_project_id: 1\nestablishment_urn: 900001\n\n" +
+            "[Evidence 2]\nsupport_project_id: 2\nestablishment_urn: 900001";
+        var recast =
+            "[Evidence 1]\ncase_id: 10\ncase_risk_rating: Red\ncase_concerns_type: Financial\nnti_live: true\n\n" +
+            "[Evidence 2]\ncase_id: 10\ncase_risk_rating: Red\ncase_concerns_type: Financial\n\n" +
+            "[Evidence 3]\ncase_id: 11\ncase_risk_rating: Amber\ncase_concerns_type: Governance\nnti_live: false\nnti_warning_letter_live: Yes\n\n" +
+            "[Evidence 4]\ncase_id: 12\ncase_concerns_type: Governance";
+
+        Assert.EndsWith(
+            "by_local_authority: Exampleshire 2\n" +
+            "academies_with_rise_support: 1\n" +
+            "recast_cases: 3\n" +
+            "recast_cases_by_risk_rating: Amber 1, Red 1, Not available 1\n" +
+            "recast_cases_by_concerns_type: Governance 2, Financial 1\n" +
+            "recast_nti_stage: NTI 1, NTI warning letter 1, No NTI 1",
+            AcademyCounter.Count(academies, rise, recast), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Count_GivesNoConcernLines_WhenThereAreNoConcerns()
+        => Assert.EndsWith("by_local_authority: Exampleshire 1",
+            AcademyCounter.Count(Academy(1, "900001", "Primary", "Exampleshire", Judged("2023-01-01", "Good")), null, "No records found."),
+            StringComparison.Ordinal);
 }

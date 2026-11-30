@@ -15,7 +15,7 @@ namespace Dfe.Briefing.Tool.Application.Builders;
 /// The one place the agents' prompts and evidence are built - the app and the release gate both use it, so the gate
 /// tests what the app sends.
 /// </summary>
-internal partial class BriefingBuilder(IPromptProvider promptProvider, IPromptTemplateBuilder promptBuilder)
+internal partial class BriefingBuilder(IPromptProvider promptProvider, IPromptTemplateBuilder promptBuilder, TimeProvider? timeProvider = null)
     : IBriefingBuilder
 {
     private const string EstablishmentUrnField = "establishment_urn";
@@ -49,18 +49,24 @@ internal partial class BriefingBuilder(IPromptProvider promptProvider, IPromptTe
         });
 
     /// <summary>
-    /// Builds briefing evidence text and source mappings from the subject's and related records.
+    /// Builds briefing evidence text and source mappings from the subject's, related, Rise, and Recast records.
     /// </summary>
     /// <param name="parameters">Defines briefing context, including subject type and identifiers used to label and shape evidence sections.</param>
-    /// <param name="records">Provides the subject and related record sets used to compose evidence content and sources.</param>
+    /// <param name="records">Provides the subject, related, Rise, and Recast records used to compose evidence content and sources.</param>
     /// <returns>An AgentEvidence instance containing merged, labeled evidence text and renumbered sources with consistent
     /// offsets.</returns>
     public AgentEvidence BuildBriefingEvidence(BriefingParameters parameters, BriefingRecords records)
     {
         ArgumentNullException.ThrowIfNull(parameters);
         ArgumentNullException.ThrowIfNull(records);
-         
-        var academyCounts = parameters.IsTrust && records.Related.HasEvidence ? AcademyCounter.Count(records.Related.Text) : null;
+
+        var today = DateOnly.FromDateTime((timeProvider ?? TimeProvider.System).GetUtcNow().UtcDateTime);
+        var riseConcerns = Concerns(records.RiseConcerns, today);
+        var recastConcerns = Concerns(records.RecastConcerns, today);
+        // Counted from the concerns as the agent is given them, so the counts and the concerns agree.
+        var academyCounts = parameters.IsTrust && records.Related.HasEvidence
+            ? AcademyCounter.Count(records.Related.Text, EvidenceText(riseConcerns), EvidenceText(recastConcerns))
+            : null;
         var keyStageResults = parameters.IsTrust ? null : KeyStageResults.NotApplicable(records.Subject, parameters.SchoolUrnOrTrustTrn, parameters.SchoolOrTrustName);
         (string Label, ContextResult Result)[] sets =
         [
@@ -69,7 +75,9 @@ internal partial class BriefingBuilder(IPromptProvider promptProvider, IPromptTe
             .. academyCounts is null ? [] : new[] { (EvidenceLabels.AcademyCounts, new ContextResult(academyCounts, HasEvidence: true)) },
             .. keyStageResults is null ? [] : new[] { (EvidenceLabels.KeyStageResults, new ContextResult(keyStageResults, HasEvidence: true)) },
             (parameters.IsTrust ? EvidenceLabels.AcademyRecords : EvidenceLabels.SchoolsTrustRecord,
-                Records(records.Related, parameters.IsTrust ? EstablishmentUrnField : TrustReferenceNumberField))
+                Records(records.Related, parameters.IsTrust ? EstablishmentUrnField : TrustReferenceNumberField)),
+            (EvidenceLabels.RiseConcerns, riseConcerns),
+            (EvidenceLabels.RecastConcerns, recastConcerns)
         ];
 
         var text = new StringBuilder();
@@ -78,7 +86,7 @@ internal partial class BriefingBuilder(IPromptProvider promptProvider, IPromptTe
         foreach (var (label, result) in sets)
         {
             text.Append($"=== {label} ===\n\n");
-            // A search can find nothing, or report evidence with no text: either way the set says no records were found.
+            // A search can find nothing, or report evidence with no text: keep its message when it has one.
             if (!result.HasEvidence || string.IsNullOrWhiteSpace(result.Text))
             {
                 text.Append(string.IsNullOrWhiteSpace(result.Text) ? EvidenceLabels.NoRecords : result.Text.Trim()).Append("\n\n");
@@ -105,6 +113,12 @@ internal partial class BriefingBuilder(IPromptProvider promptProvider, IPromptTe
     /// <returns>A processed result with duplicates removed, records formatted, and website addresses normalized with a scheme.</returns>
     private static ContextResult Records(ContextResult records, string keyField)
         => WebsiteAddress.WithScheme(RecordFormatter.Format(EvidenceRecords.WithoutDuplicates(records, keyField)));
+
+    private static ContextResult Concerns(ContextResult concerns, DateOnly today)
+        => RecordFormatter.Format(ConcernRedactor.Redact(ConcernWindow.NewestFirst(
+            ConcernWindow.Recent(EvidenceRecords.WithoutDuplicates(concerns, keyField: null), today))));
+
+    private static string? EvidenceText(ContextResult result) => result.HasEvidence ? result.Text : null;
 
     private static int Number(string digits) => int.Parse(digits, CultureInfo.InvariantCulture);
 

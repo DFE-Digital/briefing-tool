@@ -78,3 +78,11 @@ Below the table, as bulleted items, list the school’s percentages in that same
 -	Severe absence
 -	Illness
   
+## RISE Activity
+
+If the academy has a live RISE engagement, show this information:
+A paragraph stating that the academy is recieving RISE support, the date support  started,  the name of the supporting organisation and finally the current RAG rating.
+
+The 4 bullet points, each one with a summary of the free text updates.
+
+If the academy has no RISE activity, say so.

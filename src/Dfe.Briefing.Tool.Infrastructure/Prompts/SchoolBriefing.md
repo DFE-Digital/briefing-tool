@@ -24,7 +24,7 @@ One line saying when the last inspection took place, what type of inspection it 
 •	If the latest inspection was a Report Card inspection: a bullet point for the name of each area and the grade it was given
 
 End this section with this line, exactly as written:
-More detail is on the school's Ofsted page: https://reports.ofsted.gov.uk/inspection-reports/find-inspection-report/provider/ELS/{{SchoolOrTrustURN}}
+More detail is on the school's Ofsted page: https://reports.ofsted.gov.uk/inspection-reports/find-inspection-report/provider/ELS/{{SchoolUrnOrTrustTrn}}
 
 One line for the the inspection before that, saying when that took place and whether it was before or after it joined its current trust. Then:
 •	If the previous inspection was a graded inspection: Give the overall effectiveness grade 

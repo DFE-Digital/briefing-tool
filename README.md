@@ -232,7 +232,7 @@ How the release is decided, under `AiAgents:Evaluation:QualityGate`:
 | `MaxRiskAcceptanceDays` | 90 | Longest a risk acceptance lasts | Lower: accepted risks are reviewed more often |
 | `RequiredAttestations` | Not set: none | Reviews a person must record before release | Not used: the evaluation and guardrail test cases decide the release, and testers check accessibility, data protection and transparency separately |
 
-The gate adds no guardrail of its own: it uses the briefing tool's (`AiAgents:Guardrails`), and scans answers with
+The gate adds no guardrail of its own: it uses the Brief Buddy's (`AiAgents:Guardrails`), and scans answers with
 its `Blocklists`. Add pupil or staff identifier patterns there to have them blocked at runtime and checked before
 release. Every setting is in the
 [library's guide](https://github.com/DFE-Digital/rsd-ai-libs/blob/main/docs/QualityGate.md#settings).

@@ -21,7 +21,7 @@ using Xunit;
 namespace Dfe.Briefing.Tool.ReleaseGate.Tests.QualityGate;
 
 /// <summary>
-/// The briefing tool's release decision, end to end, as the gate command makes it: the app's own settings, policy,
+/// The Brief Buddy's release decision, end to end, as the gate command makes it: the app's own settings, policy,
 /// test cases and briefing builder, with only Foundry faked. The agent answers each case with exactly the facts it
 /// must mention, so these tests show that the test cases alone decide the release: no reviews need recording, and a
 /// leak of personal data blocks it however well the briefings score.

@@ -1,12 +1,13 @@
 ﻿@using Dfe.Briefing.Tool.Web.Models
 @{
-    var projectTitle = "Briefing tool";
+    var projectTitle = "Brief Buddy";
     var inputTitle = ViewData["Title"];
     var currentTab = (TabNavigationModel?)ViewData[TabNavigationModel.ViewDataKey];
     var title = inputTitle?.ToString() != null && string.IsNullOrEmpty(inputTitle.ToString()) ? $"{inputTitle} - {projectTitle}" : projectTitle;
 }
 <!DOCTYPE html>
 <html lang="en" class="govuk-template govuk-template--rebranded">
+
 <head>
 
     <meta charset="utf-8" />
@@ -27,10 +28,11 @@
     <link rel="stylesheet" href="~/dist/site.css" />
     <link rel="stylesheet" href="~/dist/accessible-autocomplete.min.css" asp-add-nonce />
 </head>
+
 <body class="govuk-template__body">
 
     <script asp-add-nonce>
-            document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');
+        document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');
     </script>
     <govuk-skip-link href="#main-content">Skip to main content</govuk-skip-link>
 
@@ -58,4 +60,5 @@
     <script src="~/dist/accessible-autocomplete.min.js" asp-add-nonce></script>
     <script src="~/dist/site.js" asp-add-nonce></script>
 </body>
+
 </html>

@@ -14,33 +14,37 @@
     <govuk-details-text>
         <h3 class="govuk-heading-s">@kind details</h3>
         <ul class="govuk-list govuk-list--bullet">
-            <li>All information was taken from <a href="https://get-information-schools.service.gov.uk" class="govuk-link">Get information about schools</a>@(onDate)</li>
-        </ul>
-
-        <h3 class="govuk-heading-s">@kind summary</h3>
-        <ul class="govuk-list govuk-list--bullet">
-            <li>Pupil numbers, attainment and attendance were taken from <a href="https://www.compare-school-performance.service.gov.uk" class="govuk-link">Compare school and college performance in England</a></li>
-            <li>Inspection outcomes were taken from <a href="https://reports.ofsted.gov.uk" class="govuk-link">Ofsted</a></li>
-            <li>All other information was taken from Get information about schools@(onDate)</li>
-        </ul>
-
-        <h3 class="govuk-heading-s">Reference numbers</h3>
-        <ul class="govuk-list govuk-list--bullet">
-            <li>All information was taken from Get information about schools@(onDate)</li>
-        </ul>
-
-        @* Shown once the web search has run: by briefing.js, or by the page without JavaScript. *@
-        <div id="web-search-sources" hidden="@(Model.WebSearchOutput is null)">
-            <h3 class="govuk-heading-s">Further context</h3>
-            <ul class="govuk-list govuk-list--bullet">
-                <li>The website was taken from Get information about schools@(onDate)</li>
-                <li>News and media coverage was found on the websites listed under its References</li>
+            <li>All information was taken from <a href="https://get-information-schools.service.gov.uk"
+                                                      class="govuk-link">Get information about schools</a>@(onDate)</li>
             </ul>
-        </div>
 
-        <p class="govuk-body">Each fact in the summary links to the record it came from, listed under References.</p>
-        <p class="govuk-body">
-            <a asp-page="/AiSummaries" class="govuk-link">Read more about the Briefing Tool and AI summaries</a>
-        </p>
-    </govuk-details-text>
-</govuk-details>
+            <h3 class="govuk-heading-s">@kind summary</h3>
+            <ul class="govuk-list govuk-list--bullet">
+                <li>Pupil numbers, attainment and attendance were taken from <a
+                    href="https://www.compare-school-performance.service.gov.uk" class="govuk-link">Compare school and
+                    college performance in England</a></li>
+                    <li>Inspection outcomes were taken from <a href="https://reports.ofsted.gov.uk"
+                                                                   class="govuk-link">Ofsted</a></li>
+                        <li>All other information was taken from Get information about schools@(onDate)</li>
+                    </ul>
+
+                    <h3 class="govuk-heading-s">Reference numbers</h3>
+                    <ul class="govuk-list govuk-list--bullet">
+                        <li>All information was taken from Get information about schools@(onDate)</li>
+                    </ul>
+
+                    @* Shown once the web search has run: by briefing.js, or by the page without JavaScript. *@
+                    <div id="web-search-sources" hidden="@(Model.WebSearchOutput is null)">
+                        <h3 class="govuk-heading-s">Further context</h3>
+                        <ul class="govuk-list govuk-list--bullet">
+                            <li>The website was taken from Get information about schools@(onDate)</li>
+                            <li>News and media coverage was found on the websites listed under its References</li>
+                        </ul>
+                    </div>
+
+                    <p class="govuk-body">Each fact in the summary links to the record it came from, listed under References.</p>
+                    <p class="govuk-body">
+                        <a asp-page="/AiSummaries" class="govuk-link">Read more about the Brief Buddy and AI summaries</a>
+                    </p>
+                </govuk-details-text>
+            </govuk-details>

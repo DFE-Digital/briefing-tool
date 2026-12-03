@@ -16,7 +16,7 @@ using System.Threading.Channels;
 namespace Dfe.Briefing.Tool.Web.Pages.Briefing;
 
 /// <summary>
-/// The last step: the person accepts the AI disclaimer and generates the Briefing Tool summary of the school or trust
+/// The last step: the person accepts the AI disclaimer and generates the Brief Buddy summary of the school or trust
 /// they confirmed. The briefing streams in through <see cref="OnGetStreamAsync"/>, and the web search runs through
 /// <see cref="OnPostWebSearchAsync"/>; <see cref="OnPostAsync"/> and <see cref="OnPostMoreInformationAsync"/> are the
 /// same without JavaScript.

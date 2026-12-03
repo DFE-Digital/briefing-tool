@@ -1,6 +1,8 @@
+using AngleSharp.Dom;
 using Ganss.Xss;
 using Markdig;
 using Markdig.Extensions.AutoLinks;
+using System.Text.RegularExpressions;
 
 namespace Dfe.Briefing.Tool.Web.Sanitization;
 
@@ -9,7 +11,7 @@ namespace Dfe.Briefing.Tool.Web.Sanitization;
 /// </summary>
 /// <remarks>Supports pipe tables and automatic links for web addresses. The output permits a restricted set of
 /// HTML elements and attributes, and only HTTP and HTTPS links.</remarks>
-public static class BriefingHtmlSanitizer
+public static partial class BriefingHtmlSanitizer
 {
     /// <summary>
     /// The Markdown pipeline used to parse pipe tables and automatically detect links, using HTTPS for www links.
@@ -49,6 +51,17 @@ public static class BriefingHtmlSanitizer
         sanitizer.AllowedSchemes.Add("http");
         sanitizer.AllowedSchemes.Add("https");
 
+        // Only the reference list's own anchors keep their id: any other, written by the model or found on the web,
+        // could take the name of one of the page's elements.
+        sanitizer.PostProcessNode += (_, e) =>
+        {
+            if (e.Node is IElement element && element.GetAttribute("id") is { } id && !ReferenceId().IsMatch(id))
+                element.RemoveAttribute("id");
+        };
+
         return sanitizer;
     }
+
+    [GeneratedRegex(@"^(?:web-)?reference-\d+$")]
+    private static partial Regex ReferenceId();
 }

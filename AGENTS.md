@@ -8,7 +8,7 @@
 - Target framework: .NET 10
 - C# version: C# 14.0
 - Evidence source: Azure AI Search (no database in use)
-- AI: DfE agent libraries (`GovUK.Dfe.AI.Agents`, `.Guardrails`, `.AISearch`, `.Evaluation`) from the DfE GitHub NuGet feed
+- AI: DfE agent libraries (`GovUK.Dfe.AI.Agents`, `.Guardrails`, `.AISearch`, `.Evaluation`) from nuget.org
 - Architecture: Clean Architecture
 - Test framework: xUnit v3 with NSubstitute
 

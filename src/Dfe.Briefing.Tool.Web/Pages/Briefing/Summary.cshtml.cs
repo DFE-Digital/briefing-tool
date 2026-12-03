@@ -92,9 +92,17 @@ public class SummaryModel(IBriefingOrchestrator briefingOrchestrator, IBriefingS
     /// </remarks>
     public async Task<IActionResult> OnGetStreamAsync(CancellationToken cancellationToken)
     {
+        // A GET can't carry the anti-forgery token, so a page on another site could start a paid run with the
+        // person's sign-in: browsers say where the request came from, and only this site's own pages may start one.
+        if (IsFromAnotherSite())
+            return StatusCode(StatusCodes.Status403Forbidden);
+
         await StreamBriefingAsync(cancellationToken);
         return new EmptyResult();
     }
+
+    private bool IsFromAnotherSite()
+        => Request.Headers["Sec-Fetch-Site"].ToString() is "cross-site" or "same-site";
 
     private async Task StreamBriefingAsync(CancellationToken cancellationToken)
     {
@@ -147,20 +155,20 @@ public class SummaryModel(IBriefingOrchestrator briefingOrchestrator, IBriefingS
             return BadRequest(new { error = ErrorMessages.BriefingNotSearchable });
         }
 
+        // The name and website come from the school's or trust's record, not the browser, as the name goes into the
+        // web search agent's instructions. The type is the one chosen, passed on in the page's URL.
+        UrnOrTrn = request.SchoolUrnOrTrustTrn;
         try
         {
-            // The website comes from the school's or trust's record, not the browser. The type is the one chosen,
-            // passed on in the page's URL.
-            UrnOrTrn = request.SchoolUrnOrTrustTrn;
-            var website = await LoadSubjectAsync(cancellationToken) ? Subject!.Website : null;
+            if (!await LoadSubjectAsync(cancellationToken))
+                return BadRequest(new { error = ErrorMessages.SubjectNotFound(SubjectNoun) });
 
-            var parameters = new BriefingParameters(request.SchoolUrnOrTrustTrn, request.SchoolOrTrustName, IsTrust);
-            var result = await briefingOrchestrator.GetWebSearchFindings(parameters, evidence.Briefing, evidence.City, website, cancellationToken);
+            var result = await briefingOrchestrator.GetWebSearchFindings(Subject!.ToParameters(), evidence.Briefing, evidence.City, Subject.Website, cancellationToken);
             return new JsonResult(new { html = BriefingHtmlSanitizer.Sanitize(result.Output, WebSearchReferenceIdPrefix) ?? string.Empty });
         }
         catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
-            logger.LogError(ex, "Failed to search the web for {SchoolOrTrustName}", request.SchoolOrTrustName);
+            logger.LogError(ex, "Failed to search the web for {SchoolOrTrustName}", Subject?.Name ?? request.SchoolUrnOrTrustTrn);
             return StatusCode(StatusCodes.Status500InternalServerError, new { error = WebSearchFailedMessage(ex) });
         }
     }

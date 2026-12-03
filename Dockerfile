@@ -26,8 +26,8 @@ RUN npx webpack --config webpack.assets.config.js --mode=production && \
 FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}-azurelinux3.0 AS build
 WORKDIR /build
 
-# Mount GitHub Token as a Docker secret so that NuGet Feed can be accessed
-RUN --mount=type=secret,id=github_token dotnet nuget add source --username USERNAME --password $(cat /run/secrets/github_token) --store-password-in-clear-text --name github "https://nuget.pkg.github.com/DFE-Digital/index.json"
+# - The repo's NuGet.Config, so the build restores from nuget.org only, as everywhere else
+COPY ./src/NuGet.Config /build/
 
 # - Copy over csprojs and restore nuget packages separately so they can be cached by Docker
 COPY ./src/Dfe.Briefing.Tool.Domain/Dfe.Briefing.Tool.Domain.csproj                 /build/Dfe.Briefing.Tool.Domain/

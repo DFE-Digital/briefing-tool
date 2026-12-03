@@ -1,4 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [ "github>DFE-Digital/rsd-renovate-config" ]
+  "extends": [ "github>DFE-Digital/rsd-renovate-config" ],
+  "packageRules": [
+    {
+      "matchDatasources": [ "docker" ],
+      "pinDigests": true
+    }
+  ]
 }

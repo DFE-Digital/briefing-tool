@@ -28,6 +28,9 @@ public static class ErrorMessages
             "APPLICATIONINSIGHTS_CONNECTION_STRING isn't set, so token usage, logs and release-gate results can't be sent to " +
             "Application Insights. Set it to the Application Insights connection string, or, for local development " +
             "only, set AiAgents:RequireTokenUsageTelemetry to false.";
+    public const string GuardrailsMissing =
+            "AiAgents:Guardrails:SubscriptionId isn't set, so the guardrails can't screen prompts and evidence. Set the " +
+            "AiAgents:Guardrails settings, or, for local development only, set AiAgents:RequireGuardrails to false.";
 
     public static string BriefingTimedOut(int runTimeoutSeconds)
     {

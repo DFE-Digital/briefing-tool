@@ -4,9 +4,11 @@ using Dfe.Briefing.Tool.Infrastructure.Extensions;
 using Dfe.Briefing.Tool.Web.Constants;
 using Dfe.Briefing.Tool.Web.Services;
 using GovUk.Frontend.AspNetCore;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Dfe.Briefing.Tool.Web.Extensions;
 
+[ExcludeFromCodeCoverage]
 public static class InfrastructureExtension
 {
     private const string RequireTelemetryKey = "AiAgents:RequireTokenUsageTelemetry";

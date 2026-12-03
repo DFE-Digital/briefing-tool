@@ -50,4 +50,10 @@ module "azure_container_apps_hosting" {
   enable_init_container  = local.enable_init_container
   init_container_image   = local.init_container_image
   init_container_command = local.init_container_command
+
+  container_apps_infra_subnet_service_endpoints = local.container_apps_infra_subnet_service_endpoints
+
+  enable_container_app_blob_storage = local.enable_container_app_blob_storage
+  storage_account_ipv4_allow_list       = local.storage_account_ipv4_allow_list
+  storage_account_public_access_enabled = local.storage_account_public_access_enabled
 }

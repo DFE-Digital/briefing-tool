@@ -54,6 +54,54 @@ variable "foundry_ipv4_allow_list" {
   type        = list(string)
 }
 
+variable "container_apps_infra_subnet_service_endpoints" {
+  description = "Endpoints to assign to infra subnet"
+  type        = list(string)
+  default     = []
+}
+
+variable "foundry_storage_account_id" {
+  description = "ID of the storage account to be used by the Azure Foundry instance"
+  type        = string
+}
+
+variable "foundry_connection_target" {
+  description = "The target url for the Azure foundry connection."
+  type        = string
+}
+
+variable "foundry_connection_api_key" {
+  description = "An API key for an Azure foundry connection"
+  type        = string
+}
+
+variable "foundry_connection_auth_config" {
+  description = "Auth config for the default Foundry connection"
+  type        = string
+}
+variable "foundry_connection_header_format" {
+  description = "Header format for the default Foundry connection"
+  type        = string
+}
+variable "foundry_connection_header_name" {
+  description = "Header name for the default Foundry connection"
+  type        = string
+}
+variable "foundry_connection_models" {
+  description = "An encoded list of models for the Foundry connection"
+  type        = string
+}
+
+variable "foundry_custom_domain" {
+  description = "A custom subdomain for the Azure Foundry"
+  type        = string
+}
+
+variable "foundry_connection_name" {
+  description = "A name for the Foundry connection"
+  type        = string
+}
+
 variable "virtual_network_address_space" {
   description = "Virtual network address space CIDR"
   type        = string
@@ -285,6 +333,22 @@ variable "container_scale_http_concurrency" {
   description = "When the number of concurrent HTTP requests exceeds this value, then another replica is added. Replicas continue to add to the pool up to the max-replicas amount."
   type        = number
   default     = 10
+}
+
+variable "enable_container_app_blob_storage" {
+  description = "Create an Azure Storage Account for the Container Apps"
+  type        = bool
+  default     = false
+}
+
+variable "storage_account_ipv4_allow_list" {
+  description = "A list of public IPv4 address to grant access to the Blob Storage Account"
+  type        = list(string)
+}
+
+variable "storage_account_public_access_enabled" {
+  description = "Should the Azure Storage Account have Public visibility?"
+  type        = bool
 }
 
 variable "tags" {

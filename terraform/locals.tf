@@ -51,12 +51,23 @@ locals {
   init_container_image   = var.init_container_image
   init_container_command = var.init_container_command
 
+  enable_container_app_blob_storage = var.enable_container_app_blob_storage
+  storage_account_ipv4_allow_list                 = var.storage_account_ipv4_allow_list
+  storage_account_public_access_enabled           = var.storage_account_public_access_enabled
 
+  foundry_ipv4_allow_list                       = var.foundry_ipv4_allow_list
+  foundry_storage_account_id                    = var.foundry_storage_account_id
+  foundry_connection_target                     = var.foundry_connection_target
+  foundry_connection_api_key                    = var.foundry_connection_api_key
+  foundry_connection_auth_config                = var.foundry_connection_auth_config
+  foundry_connection_header_format              = var.foundry_connection_header_format
+  foundry_connection_header_name                = var.foundry_connection_header_name
+  foundry_connection_models                     = var.foundry_connection_models
+  foundry_custom_domain                         = var.foundry_custom_domain
+  foundry_connection_name                       = var.foundry_connection_name
+  
+  container_apps_infra_subnet_service_endpoints = var.container_apps_infra_subnet_service_endpoints
 
-
-
-
-  foundry_ipv4_allow_list = var.foundry_ipv4_allow_list
   tfvars_access_ipv4      = var.tfvars_access_ipv4
 
   is_windows = can(regex("^[A-Za-z]:", abspath(path.root)))

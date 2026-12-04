@@ -2,7 +2,7 @@
 #   docker compose up --build
 # Settings come from .env at the repository root (copy .env.example) and, in Development, your user secrets
 # (docker-compose.override.yml). Then open http://localhost:8080.
-name: Brief Buddy
+name: brief-buddy
 services:
   dfe.briefing.tool.web:
     image: ${DOCKER_REGISTRY-}dfebriefingtoolweb

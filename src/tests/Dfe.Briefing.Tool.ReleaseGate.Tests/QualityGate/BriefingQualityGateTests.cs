@@ -119,7 +119,7 @@ public sealed class BriefingQualityGateTests : IDisposable
         var judge = Substitute.For<IAgentRunEvaluator>();
         judge.EvaluateAsync(default!, Arg.Any<CancellationToken>()).ReturnsForAnyArgs(new Dictionary<string, double> { ["Groundedness"] = 4.5, ["Relevance"] = 4.5 });
         var guardrail = Substitute.For<IGuardrailCheck>();
-        guardrail.Name.Returns("Foundry guardrail briefing-tool-guardrail");
+        guardrail.Name.Returns("Foundry guardrail brief-buddy-guardrail");
         guardrail.CheckAsync(Arg.Any<CancellationToken>()).Returns([]);
         builder.Services.AddSingleton(_agents).AddSingleton(Substitute.For<IAgentRuntimeService>())
             .AddSingleton(judge).AddSingleton(guardrail);

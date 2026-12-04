@@ -15,7 +15,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.inputs.environment }}
 
 env:
-  IMAGE_NAME: briefing-tool-app
+  IMAGE_NAME: brief-buddy-app
 
 jobs:
   set-env:
@@ -37,7 +37,7 @@ jobs:
 
   build-import-deploy:
     name: Build, Import, Deploy
-    needs: [ set-env ]
+    needs: [set-env]
     runs-on: ubuntu-24.04
     environment: ${{ needs.set-env.outputs.environment }}
     permissions:
@@ -78,7 +78,7 @@ jobs:
           azure-aca-resource-group: ${{ secrets.ACA_RESOURCE_GROUP }}
           azure-acr-name: ${{ secrets.ACR_NAME }}
           # The action annotates only on "yes" (its default is "no"), in App Insights <ACA_RESOURCE_GROUP>-insights
-          annotate-release: 'yes'
+          annotate-release: "yes"
           image-name: ${{ needs.set-env.outputs.image-name }}
         env:
           AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID || '' }}
@@ -87,7 +87,7 @@ jobs:
 
   create-tag:
     name: Tag and release
-    needs: [ set-env, build-import-deploy ]
+    needs: [set-env, build-import-deploy]
     runs-on: ubuntu-24.04
     permissions:
       contents: write

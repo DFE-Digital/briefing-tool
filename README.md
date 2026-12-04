@@ -1,4 +1,4 @@
-# briefing-tool
+# Brief Buddy
 
 Generates school and trust briefings for ministers from DfE records, using AI agents in Azure AI Foundry.
 
@@ -272,7 +272,7 @@ days, and requires the commit in the manifest.
 ## Telemetry
 
 Logs, traces and metrics go to Application Insights when `APPLICATIONINSIGHTS_CONNECTION_STRING` is set. Every
-metric is tagged with `dfe.ai_agents.application` (`AiAgents:ApplicationName`, "briefing-tool"), so apps sharing a
+metric is tagged with `dfe.ai_agents.application` (`AiAgents:ApplicationName`, "brief-buddy"), so apps sharing a
 resource never mix. The console tool's telemetry has `cloud_RoleInstance` "release-gate". Metrics arrive a few minutes
 after a run.
 
@@ -309,7 +309,7 @@ growing, adjust `MaxRunsPerInstance` or `GlobalConcurrency:MaxRunsAcrossInstance
 | Over 5 seconds | Critical | Consider increasing capacity |
 
 ```kusto
-let app = "briefing-tool";
+let app = "brief-buddy";
 let since = ago(30d);
 let sourceOf = (instance: string) { iff(instance == "release-gate", "release gate", "app") };
 let agents = customMetrics
@@ -366,7 +366,7 @@ including the release gate's (`releaseGateTokens`).
 | Other error | Any other error | See query 4 |
 
 ```kusto
-let app = "briefing-tool";
+let app = "brief-buddy";
 let since = ago(7d);
 let tokenLimit = 140000;   // the model gateway's tokens per minute
 let slowRunSec = 180.0;
@@ -428,7 +428,7 @@ before HTTP 429s, so `throttled` shows whether calls in the same minute were the
 no minute met the thresholds below; remove the final threshold filter before checking for missing remaining-token headers:
 
 ```kusto
-let app = "briefing-tool";
+let app = "brief-buddy";
 let since = ago(7d);
 let tokenLimit = 140000;   // the model gateway's tokens per minute
 customMetrics
@@ -467,7 +467,7 @@ customMetrics
 is busy" shows its cause here. To follow one briefing from start to end, filter on its `operation`:
 
 ```kusto
-let app = "briefing-tool";
+let app = "brief-buddy";
 union
     (union traces, exceptions
     | where timestamp > ago(24h)
@@ -500,7 +500,7 @@ union
 **6. Release gate result per agent**, newest first, with the tokens and cost of the run:
 
 ```kusto
-let app = "briefing-tool";
+let app = "brief-buddy";
 customMetrics
 | where timestamp > ago(30d) and tostring(customDimensions["dfe.ai_agents.application"]) == app
 | extend run = tostring(customDimensions["dfe.ai_agents.release_gate.run_id"])
@@ -535,7 +535,7 @@ a warning or an accepted risk is a warning:
 ```kusto
 let runId = "<run id>";
 traces
-| where timestamp > ago(30d) and cloud_RoleName == "briefing-tool"
+| where timestamp > ago(30d) and cloud_RoleName == "brief-buddy"
 | where tostring(customDimensions.ReleaseRunId) == runId
 | where isnotempty(customDimensions.ReleaseSection) or isnotempty(customDimensions.CheckId)
 | extend isFinding = isnotempty(customDimensions.CheckId)

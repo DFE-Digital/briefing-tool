@@ -21,7 +21,10 @@ If the records give none of these people, leave the whole section out, heading i
 •	One bullet for every academy in the academies' records, each only once, in alphabetical order. Write "Not available" for a fact the records don't give for that academy. Give no Ofsted judgements, results, pupil figures or attendance here - each has its own section below.
 
 ## Ofsted findings
-Use only each academy's latest inspection. State whether the inspection was before or after the academy joined the trust. If you can't find a joining date for an academy, give the inspection but don't say whether it was before or after joining..
+
+Use only each academy's latest inspection.
+
+If the Academy counts set gives 6 or fewer academies, write this section as prose:
 
 Paragraph 1 – graded inspections. 
 - First sentence: any academy judged Inadequate or in Special Measures, with its 
@@ -36,18 +39,29 @@ Paragraph 2 – report cards.
 - Then, for each academy, only the areas where it differs from the others.
 - Mention safeguarding only if 'Not met'. Otherwise do not mention it.
 
-Never write text from a field label, such as "(where applicable)".
-Only use a number of academies if the Academy counts set gives it; otherwise 
-name the academies.
-If every academy has an inspection since joining, do not say so.
+If the Academy counts set gives more than 6 academies, or gives no count, use this layout instead:
 
-Example of the style (made-up data):
-"Birch Academy was judged Inadequate and placed in special measures on 
-14 June 2024, after it joined the trust on 1 September 2021, with safeguarding 
-not effective. Oak Primary, Ash Primary and Elm Academy were judged Good 
-(5 March 2023, 12 October 2022 and 9 May 2024), all after joining the trust. 
-Willow Academy was judged Outstanding on 3 March 2015, before it joined the 
-trust on 1 April 2019."
+One or two sentences naming only:
+- any academy judged Inadequate or placed in special measures, or with any area graded Inadequate, Needs attention or Urgent improvement, with its inspection date
+- any academy where safeguarding was not effective or not met
+- any academy judged Outstanding, or with any area graded Exceptional
+If none of these apply, write one sentence saying the tables give each academy's latest inspection.
+
+### Graded inspections
+
+Leave this out if no academy's latest inspection was graded.
+A table with one row per academy, in alphabetical order, and these columns:
+Academy | Inspection date | Overall effectiveness | Other area grades | Safeguarding | Before or after joining
+
+- Overall effectiveness: exactly as the records give it, for example "Not judged".
+- Other area grades: each area whose grade differs from the overall grade, as "Behaviour and attitudes: Good". If there is no overall grade, list every area grade. If all areas match the overall grade, write "All match".
+- Before or after joining: "Before" or "After", or "Not available" if there is no joining date.
+
+### Report card inspections
+
+Leave this out if no academy's latest inspection was a report card.
+A table with one row per academy, in alphabetical order, and these columns:
+Academy | Inspection date | one column for each area graded | Safeguarding | Before or after joining
 
 ## KS2 summary
 Only include this section if at least one academy has KS2 results. Use only 
@@ -198,7 +212,8 @@ One bullet point with school name and date case created
 One nested bullet point under the main bullet for
 •	Overall risk rating for case
 •	Each live concern type
-•	A (maximum) three sentence summary of the narrative for the case taken from the Issue and Current Status
+•	A summary from the Issue section 
+•	A summary from the Current status section (maximum of three sentences)
 •	Live NTI case action at the trust, including type, date created, and a summary of any narrative (do not show if no live NTI activity)
 
 Repeat structure for any further live cases at that academy

@@ -1,8 +1,8 @@
-# Repository Instructions — Briefing-tool
+# Repository Instructions — Brief Buddy
 
 ## 1. Project Context
 
-- Project: Briefing-tool
+- Project: Brief Buddy
 - Purpose: Generates school and trust briefings for ministers from DfE records using AI agents in Azure AI Foundry, with an optional web search for missing information.
 - Primary technology: .NET / C# / ASP.NET Core Razor Pages with GOV.UK Frontend
 - Target framework: .NET 10

@@ -70,7 +70,7 @@ public sealed class GateCommandTests
             Manifest = new ReleaseManifest
             {
                 RunId = "run-1",
-                ApplicationName = "briefing-tool",
+                ApplicationName = "brief-buddy",
                 GeneratedAt = DateTimeOffset.UnixEpoch,
                 EvaluationFrameworkVersion = "test",
                 PolicyFingerprint = "sha256:test",

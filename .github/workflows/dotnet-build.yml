@@ -69,7 +69,7 @@ jobs:
 
     - name: Begin Sonar analysis
       if: env.SONAR_TOKEN != ''
-      run: dotnet-sonarscanner begin /d:sonar.token=$SONAR_TOKEN /o:dfe-digital /k:$SONAR_PROJECT_KEY /d:sonar.projectBaseDir=$GITHUB_WORKSPACE /d:sonar.coverageReportPaths=./CoverageReport/SonarQube.xml /d:sonar.qualitygate.wait=true
+      run: dotnet-sonarscanner begin /d:sonar.token=$SONAR_TOKEN /o:dfe-digital /k:$SONAR_PROJECT_KEY /d:sonar.projectBaseDir=$GITHUB_WORKSPACE /d:sonar.coverageReportPaths=./CoverageReport/SonarQube.xml /d:sonar.coverage.exclusions=**/*.cshtml /d:sonar.qualitygate.wait=true
 
     - name: Build
       run: dotnet build ${{ env.SOLUTION }} --no-restore -c Release
@@ -81,6 +81,7 @@ jobs:
       if: env.SONAR_TOKEN != ''
       # Source generators ([GeneratedRegex], logging) add code that is compiled from memory, never written to disk, so
       # Sonar fails on its coverage ("File ... RegexGenerator.g.cs does not exist"): it's left out of the report.
+      # Razor views (*.cshtml) are left out too; their page models (*.cshtml.cs) are still covered.
       run: |
-        reportgenerator -reports:"**/TestResults/*.cobertura.xml" -targetdir:./CoverageReport -reporttypes:SonarQube "-filefilters:-*.g.cs;-*/obj/*"
+        reportgenerator -reports:"**/TestResults/*.cobertura.xml" -targetdir:./CoverageReport -reporttypes:SonarQube "-filefilters:-*.g.cs;-*/obj/*;-*.cshtml"
         dotnet-sonarscanner end /d:sonar.token=$SONAR_TOKEN

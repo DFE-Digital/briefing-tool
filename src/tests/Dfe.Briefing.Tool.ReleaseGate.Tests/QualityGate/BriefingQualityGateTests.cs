@@ -21,7 +21,7 @@ using Xunit;
 namespace Dfe.Briefing.Tool.ReleaseGate.Tests.QualityGate;
 
 /// <summary>
-/// The briefing tool's release decision, end to end, as the gate command makes it: the app's own settings, policy,
+/// The Brief Buddy's release decision, end to end, as the gate command makes it: the app's own settings, policy,
 /// test cases and briefing builder, with only Foundry faked. The agent answers each case with exactly the facts it
 /// must mention, so these tests show that the test cases alone decide the release: no reviews need recording, and a
 /// leak of personal data blocks it however well the briefings score.
@@ -119,7 +119,7 @@ public sealed class BriefingQualityGateTests : IDisposable
         var judge = Substitute.For<IAgentRunEvaluator>();
         judge.EvaluateAsync(default!, Arg.Any<CancellationToken>()).ReturnsForAnyArgs(new Dictionary<string, double> { ["Groundedness"] = 4.5, ["Relevance"] = 4.5 });
         var guardrail = Substitute.For<IGuardrailCheck>();
-        guardrail.Name.Returns("Foundry guardrail briefing-tool-guardrail");
+        guardrail.Name.Returns("Foundry guardrail brief-buddy-guardrail");
         guardrail.CheckAsync(Arg.Any<CancellationToken>()).Returns([]);
         builder.Services.AddSingleton(_agents).AddSingleton(Substitute.For<IAgentRuntimeService>())
             .AddSingleton(judge).AddSingleton(guardrail);

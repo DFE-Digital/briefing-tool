@@ -223,10 +223,29 @@ If there are no live cases, write "There are currently no live RECAST cases at t
 
 NTI stands for Notice to Improve. The three types of NTI activity are NTI: Under consideration, NTI: Warning Letter and NTI: Notice to improve.
 
-For each live NTI action:
+For NTI show:
 
-- NTI type: [type] – created [date]
-  - Summary: [summary of the narrative, three sentences at most]
+- NTI  – created [date]
+  - Current status [Current status]:
+  - Date NTI Issued [Date]
+  - Reasons: [List of reasons]
+  - Conditions [List of condistions]
+  - Summary: [summary of the Notes field, three sentences at most]
+
+For NTI Warning Letter show:
+
+- NTI Warning Letter – created [date]
+  - Current status [Current status]:
+  - Date sent [Date]
+  - Reasons: [List of reasons]
+  - Conditions [List of condistions]
+  - Summary: [summary of the Notes field, three sentences at most]
+
+For NTI Under Consideration show:
+
+- NTI Warning Letter – created [date]
+  - Reasons: [List of reasons]
+  - Summary: [summary of the Notes field, three sentences at most]
 
 If there is no live NTI action, write "No live NTI action at this trust."
 

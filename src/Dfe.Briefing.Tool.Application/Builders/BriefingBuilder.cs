@@ -99,6 +99,15 @@ internal partial class BriefingBuilder(IPromptProvider promptProvider, IPromptTe
             (EvidenceLabels.RecastConcerns, recastConcerns)
         ];
 
+        return Merge(sets);
+    }
+
+    /// <summary>
+    /// The sets, each under its label, with their records numbered on from the set before so every record and source
+    /// keeps one number across the whole evidence.
+    /// </summary>
+    private static AgentEvidence Merge(IEnumerable<(string Label, ContextResult Result)> sets)
+    {
         var text = new StringBuilder();
         var sources = new List<EvidenceSource>();
         var offset = 0;

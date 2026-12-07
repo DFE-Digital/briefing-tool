@@ -32,6 +32,10 @@ internal static class TrustTables
     private const string DataNotApplicable = "Data not applicable";
     private const string Grade5EnglishAndMaths = "percentage_achieving_grade_5_or_above_in_english_and_maths";
     private const string Grade5EnglishAndMathsCode = "engmath_95_percent";
+    private const string ExpectedStandard = "expected_standard";
+    private const string FiveToNinePercent = "5_to_9_percent";
+    private const string SafeguardingIsEffective = "safeguarding_is_effective";
+    private const string SafeguardingStandards = "safeguarding_standards";
 
     private static readonly CultureInfo EnglishCulture = CultureInfo.GetCultureInfo("en-GB");
 
@@ -39,7 +43,7 @@ internal static class TrustTables
     private static readonly HashSet<string> NotAreas = new(StringComparer.Ordinal)
     {
         "category_of_concern", "inspection_start_date", "inspection_date", "inspection_type", "ofsted_system", "publication_date",
-        "relative_to_joining_trust_date", "safeguarding_standards", "safeguarding_is_effective", "overall_effectiveness",
+        "relative_to_joining_trust_date", SafeguardingStandards, SafeguardingIsEffective, "overall_effectiveness",
     };
 
     // Graded inspection areas, in the order Ofsted gives them.
@@ -72,23 +76,23 @@ internal static class TrustTables
     // for the current year follows them. A path is the keys under key_stage_2_measure or key_stage_4_measure.
     private static readonly string[][] Ks2Listed =
     [
-        ["expected_standard", "grammar_punctuation_spelling", AllPupils],
-        ["expected_standard", "reading", AllPupils],
-        ["expected_standard", "writing", AllPupils],
-        ["expected_standard", "maths", AllPupils],
-        ["expected_standard", "science", AllPupils],
+        [ExpectedStandard, "grammar_punctuation_spelling", AllPupils],
+        [ExpectedStandard, "reading", AllPupils],
+        [ExpectedStandard, "writing", AllPupils],
+        [ExpectedStandard, "maths", AllPupils],
+        [ExpectedStandard, "science", AllPupils],
     ];
 
     private static readonly string[][] Ks4Listed =
     [
         [Grade5EnglishAndMaths, Grade5EnglishAndMaths],
-        ["5_to_9_percent", "maths_5_to_9_pct"],
-        ["5_to_9_percent", "eng_lang_5_to_9_pct"],
-        ["5_to_9_percent", "eng_lit_5_to_9_pct"],
+        [FiveToNinePercent, "maths_5_to_9_pct"],
+        [FiveToNinePercent, "eng_lang_5_to_9_pct"],
+        [FiveToNinePercent, "eng_lit_5_to_9_pct"],
     ];
 
     // Each in its own table, so not repeated in the other measures.
-    private static readonly string[] Ks2Main = ["expected_standard", "reading_writing_maths", AllPupils];
+    private static readonly string[] Ks2Main = [ExpectedStandard, "reading_writing_maths", AllPupils];
     private static readonly string[] Ks4Main = ["attainment8_average", "total_average"];
 
     // What a measure is, by the key that names it.
@@ -114,8 +118,8 @@ internal static class TrustTables
     // Keys that group measures: blank when they add nothing to a measure's name.
     private static readonly Dictionary<string, string> MeasureGroups = new(StringComparer.Ordinal)
     {
-        ["expected_standard"] = string.Empty,
-        ["5_to_9_percent"] = string.Empty,
+        [ExpectedStandard] = string.Empty,
+        [FiveToNinePercent] = string.Empty,
         ["attainment8_average"] = string.Empty,
         [AllPupils] = string.Empty,
         ["higher_standard"] = "higher standard",
@@ -190,7 +194,7 @@ internal static class TrustTables
             row.Name,
             Value(row.Inspection.Date),
             .. areas.Select(area => Value(row.Inspection.Grades.GetValueOrDefault(area.Key))),
-            Value(row.Inspection.Text("safeguarding_standards") ?? row.Inspection.Text("safeguarding_is_effective")),
+            Value(row.Inspection.Text(SafeguardingStandards) ?? row.Inspection.Text(SafeguardingIsEffective)),
             Joining(row.Inspection),
         ]).ToList();
         return Table(["Academy", "Inspection date", .. areas.Select(area => area.Label), "Safeguarding", "Before or after joining"], rows);
@@ -277,9 +281,9 @@ internal static class TrustTables
             if (!inspection.IsReportCard)
                 facts.Add($"overall effectiveness {Value(inspection.Text("overall_effectiveness"))}");
             facts.AddRange(inspection.Grades.Select(grade => $"{Label(grade.Key).ToLower(EnglishCulture)} {Value(grade.Value)}"));
-            if (inspection.Text("safeguarding_standards") is { } standards)
+            if (inspection.Text(SafeguardingStandards) is { } standards)
                 facts.Add($"safeguarding standards {standards}");
-            if (inspection.Text("safeguarding_is_effective") is { } effective)
+            if (inspection.Text(SafeguardingIsEffective) is { } effective)
                 facts.Add($"safeguarding effective {effective}");
             if (inspection.Text("category_of_concern") is { } concern)
                 facts.Add($"category of concern {concern}");
@@ -304,7 +308,7 @@ internal static class TrustTables
             : NotAvailable;
 
         return [name, Value(inspection.Date), Value(inspection.Text("overall_effectiveness")), areaGrades,
-            Value(inspection.Text("safeguarding_is_effective")), Joining(inspection)];
+            Value(inspection.Text(SafeguardingIsEffective)), Joining(inspection)];
     }
 
     // The academy's latest inspection: the one that started last, a report card winning a tie, so the two grading

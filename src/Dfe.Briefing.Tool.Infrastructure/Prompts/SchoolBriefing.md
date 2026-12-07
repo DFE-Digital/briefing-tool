@@ -30,6 +30,7 @@ One line for the the inspection before that, saying when that took place and whe
 •	If the previous inspection was a graded inspection: Give the overall effectiveness grade 
 •	If the previous inspection was a Report Card inspection: a bullet point for the name of each area and the grade it was given
 
+End this section with this line, replacing URN with the school URN given above: More detail is on the school's Ofsted page: https://reports.ofsted.gov.uk/inspection-reports/find-inspection-report/provider/ELS/URN
 
 ## KS2 Summary
 

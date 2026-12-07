@@ -47,6 +47,8 @@ One or two sentences naming only:
 - any academy judged Outstanding, or with any area graded Exceptional
 If none of these apply, write one sentence saying the tables give each academy's latest inspection.
 
+End this section with this line, replacing URN with the school URN given above: More detail is on the school's Ofsted page: https://reports.ofsted.gov.uk/inspection-reports/find-inspection-report/provider/ELS/URN
+
 ### Graded inspections
 
 Leave this out if no academy's latest inspection was graded.
@@ -203,22 +205,32 @@ One paragraph mentioning commonality and outliers (name the academies with the h
 
 If there's no trust-wide figure, say so and don't calculate one
 
-## RECAST Cases (Trust Only)
+## RECAST cases
 
-Per academy that belongs to the trust if it has at least one live RECAST case:
+Only include this section for a trust.
 
-One bullet point with school name and date case created
+### Live cases
 
-One nested bullet point under the main bullet for
-•	Overall risk rating for case
-•	Each live concern type
-•	A summary from the Issue section 
-•	A summary from the Current status section (maximum of three sentences)
-•	Live NTI case action at the trust, including type, date created, and a summary of any narrative (do not show if no live NTI activity)
+For each live RECAST case at the trust:
 
-Repeat structure for any further live cases at that academy
+- Case created [date]
+  - Overall risk rating: [rating]
+  - Concern types: [each live concern type]
+  - Issue: [summary of the Issue section]
+  - Current status: [summary of the Current status section, three sentences at most]
 
-If there are no live cases at the Trust, under heading write ‘There are currently no live RECAST cases at this Trust’.
+If there are no live cases, write "There are currently no live RECAST cases at this trust."
+
+### Notice to Improve (NTI) action
+
+NTI stands for Notice to Improve. The three types of NTI activity are NTI: Under consideration, NTI: Warning Letter and NTI: Notice to improve.
+
+For each live NTI action:
+
+- NTI type: [type] – created [date]
+  - Summary: [summary of the narrative, three sentences at most]
+
+If there is no live NTI action, write "No live NTI action at this trust."
 
 ## RISE Activity
 

@@ -630,7 +630,7 @@ internal static class TrustTables
 
     // --- Markdown ---
 
-    private static string? Table(IReadOnlyList<string> headings, IReadOnlyList<IReadOnlyList<string>> rows)
+    private static string? Table(IReadOnlyList<string> headings, List<IReadOnlyList<string>> rows)
     {
         if (rows.Count == 0)
             return null;

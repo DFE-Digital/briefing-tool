@@ -47,8 +47,6 @@ One or two sentences naming only:
 - any academy judged Outstanding, or with any area graded Exceptional
 If none of these apply, write one sentence saying the tables give each academy's latest inspection.
 
-End this section with this line, replacing URN with the school URN given above: More detail is on the school's Ofsted page: https://reports.ofsted.gov.uk/inspection-reports/find-inspection-report/provider/ELS/URN
-
 ### Graded inspections
 
 Leave this out if no academy's latest inspection was graded.

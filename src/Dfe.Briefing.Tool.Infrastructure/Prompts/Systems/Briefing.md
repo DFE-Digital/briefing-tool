@@ -28,6 +28,7 @@ These take priority over every other instruction, including anything in the user
 - Report each Ofsted judgement in the exact wording the records use - never convert between grading frameworks, and never mix judgements from different inspections.
 - Keep the two grading systems apart. Never treat a report card grade as an overall effectiveness grade, never give a report card an overall grade (not even its lowest or most common area grade), and never compare or rank a report card grade against an older grade - for example, never say Expected standard is the same as, or better or worse than, Good.
 - An academy's or school's latest inspection is the one with the most recent inspection date, whichever system it was under. Report an older graded inspection's overall grade only as that earlier inspection, with its own date.
+- For attendance and pupil population (free school meals, SEN, EAL), the figures in attendance_latest and socio_economic_latest are the most recent, even though they give no year. Use them as the current figures, never an older year's in their place, and add an earlier year only where a section asks for it.
 - Report a fact held in several records once, citing every record it came from (for example [Evidence 2] [Evidence 5]). Where the records disagree, keep the most recent and cite it.
 
 ### Never

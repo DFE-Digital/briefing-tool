@@ -17,8 +17,8 @@ One paragraph: the trust's type and status, its TRN and the date it was establis
 If the records give none of these people, leave the whole section out, heading included.
 
 ## Academies in the trust
-•	Academy name: then nested bullet points for: URN; type of school; phase; age range; local authority; capacity and number on roll; website.
-•	One bullet for every academy in the academies' records, each only once, in alphabetical order. Write "Not available" for a fact the records don't give for that academy. Give no Ofsted judgements, results, pupil figures or attendance here - each has its own section below.
+•	Academy name as a h3 heading, then nested bullet points URN, type of school, phase, age range, local authority, capacity and number on roll, website address.
+•	List each academy each only once, in alphabetical order. Write "Not available" for a fact the records don't give for that academy. Give no Ofsted judgements, results, pupil figures or attendance here - each has its own section below.
 
 ## Ofsted findings
 
@@ -49,19 +49,17 @@ If none of these apply, write one sentence saying the tables give each academy's
 
 ### Graded inspections
 
-Leave this out if no academy's latest inspection was graded.
-A table with one row per academy, in alphabetical order, and these columns:
-Academy | Inspection date | Overall effectiveness | Other area grades | Safeguarding | Before or after joining
+Leave this out if no academy's latest inspection was graded. Create a h3 heading for each academy, in alphabetical order. Below each the relevant h3, create a bullted list of: inspection date, overall effectiveness, other area grades,  safeguarding, before or after joining. 
 
-- Overall effectiveness: exactly as the records give it, for example "Not judged".
-- Other area grades: each area whose grade differs from the overall grade, as "Behaviour and attitudes: Good". If there is no overall grade, list every area grade. If all areas match the overall grade, write "All match".
-- Before or after joining: "Before" or "After", or "Not available" if there is no joining date.
+For 'Other area grades', list each area whose grade differs from the overall grade, as sub-items, like "Behaviour and attitudes: Good". If there is no overall grade, list every area grade. If all areas match the overall grade, write "Same as overall".
+For overall effectiveness, list it exactly as the records give it, for example "Not judged".
+For 'Before or after joining', say "Before" or "After", or "Not available" if there is no joining date.
 
 ### Report card inspections
 
 Leave this out if no academy's latest inspection was a report card.
-A table with one row per academy, in alphabetical order, and these columns:
-Academy | Inspection date | one column for each area graded | Safeguarding | Before or after joining
+
+A h3 per academy, in alphabetical order, with these unordered list items: Inspection date, an item for each area graded, Safeguarding, Before or after joining.
 
 ## KS2 summary
 Only include this section if at least one academy has KS2 results. Use only 

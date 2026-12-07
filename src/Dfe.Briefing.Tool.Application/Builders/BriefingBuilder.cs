@@ -40,6 +40,14 @@ internal partial class BriefingBuilder(IPromptProvider promptProvider, IPromptTe
             : briefing;
     }
 
+    public string? AddTrustTables(string? output, BriefingParameters parameters, AgentEvidence evidence)
+    {
+        ArgumentNullException.ThrowIfNull(parameters);
+        ArgumentNullException.ThrowIfNull(evidence);
+
+        return parameters.IsTrust ? TrustBriefingTables.Add(output, evidence) : output;
+    }
+
     public string BuildBriefingPrompt(BriefingParameters parameters)
         => promptBuilder.Build(parameters.IsTrust ? UserPromptType.TrustBriefing : UserPromptType.SchoolBriefing, new Dictionary<string, string>
         {
@@ -68,14 +76,25 @@ internal partial class BriefingBuilder(IPromptProvider promptProvider, IPromptTe
             ? AcademyCounter.Count(records.Related.Text, EvidenceText(riseConcerns), EvidenceText(recastConcerns))
             : null;
         var keyStageResults = parameters.IsTrust ? null : KeyStageResults.NotApplicable(records.Subject, parameters.SchoolUrnOrTrustTrn, parameters.SchoolOrTrustName);
+        var subject = Records(records.Subject, parameters.IsTrust ? TrustReferenceNumberField : EstablishmentUrnField);
+        var related = Records(records.Related, parameters.IsTrust ? EstablishmentUrnField : TrustReferenceNumberField);
+        // A trust's record repeats each academy's own figures; the repeats are taken out so nothing has to be cut.
+        if (parameters.IsTrust)
+            subject = TrustRecordCopies.Remove(subject, related);
+
+        // Each academy's latest inspection, worked out in code as the Ofsted tables are, so the agent's sentences about
+        // them use the same inspection and date as the tables.
+        var latestInspections = parameters.IsTrust && related.HasEvidence
+            ? TrustTables.LatestInspections(TrustEvidenceAcademies.ReadRecords(related.Text))
+            : null;
+
         (string Label, ContextResult Result)[] sets =
         [
-            (parameters.IsTrust ? EvidenceLabels.TrustRecord : EvidenceLabels.SchoolRecord,
-                Records(records.Subject, parameters.IsTrust ? TrustReferenceNumberField : EstablishmentUrnField)),
+            (parameters.IsTrust ? EvidenceLabels.TrustRecord : EvidenceLabels.SchoolRecord, subject),
             .. academyCounts is null ? [] : new[] { (EvidenceLabels.AcademyCounts, new ContextResult(academyCounts, HasEvidence: true)) },
             .. keyStageResults is null ? [] : new[] { (EvidenceLabels.KeyStageResults, new ContextResult(keyStageResults, HasEvidence: true)) },
-            (parameters.IsTrust ? EvidenceLabels.AcademyRecords : EvidenceLabels.SchoolsTrustRecord,
-                Records(records.Related, parameters.IsTrust ? EstablishmentUrnField : TrustReferenceNumberField)),
+            (parameters.IsTrust ? EvidenceLabels.AcademyRecords : EvidenceLabels.SchoolsTrustRecord, related),
+            .. latestInspections is null ? [] : new[] { (EvidenceLabels.LatestInspections, new ContextResult(latestInspections, HasEvidence: true)) },
             (EvidenceLabels.RiseConcerns, riseConcerns),
             (EvidenceLabels.RecastConcerns, recastConcerns)
         ];

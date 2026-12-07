@@ -112,4 +112,15 @@ public interface IBriefingBuilder
     /// <param name="records">The records the briefing was written from.</param>
     /// <returns>The briefing with its academy bullets in order.</returns>
     string? OrderAcademies(string? briefing, BriefingParameters parameters, BriefingRecords records);
+
+    /// <summary>
+    /// For a trust, writes the Academies in the trust list and the Ofsted, KS2 and KS4 tables in code, from every
+    /// academy's record in the evidence the agent was given, under the headings the agent wrote. A school's briefing is
+    /// returned as it is.
+    /// </summary>
+    /// <param name="output">The briefing agent's answer.</param>
+    /// <param name="parameters">The school or trust the briefing is about.</param>
+    /// <param name="evidence">The evidence the agent was given.</param>
+    /// <returns>The briefing with the trust's lists and tables.</returns>
+    string? AddTrustTables(string? output, BriefingParameters parameters, AgentEvidence evidence);
 }

@@ -407,6 +407,36 @@ public sealed class BriefingBuilderTests
     }
 
     [Fact]
+    public void AddTrustTables_ForASchool_ReturnsTheAgentsAnswerAsItIs()
+    {
+        const string output = "# Test Academy\n\n## Academies in the trust\n";
+        var evidence = new AgentEvidence("=== Its academies' records ===\n\n[Evidence 1]\nestablishment_urn: 900001\nestablishment_name: Oak Primary", []);
+
+        Assert.Equal(output, _sut.AddTrustTables(output, Subject, evidence));
+    }
+
+    [Fact]
+    public void BuildBriefingEvidence_ForATrust_GivesEachAcademysLatestInspection_WithTheDateItStarted()
+    {
+        var none = new ContextResult(string.Empty, HasEvidence: false);
+        var trust = new ContextResult("[Evidence 1]\ntrust_name: Test Trust", HasEvidence: true);
+        var academies = new ContextResult(
+            "[Evidence 1]\nestablishment_urn: 900002\nestablishment_name: Elm Academy\nofsted_all_inspections: {" +
+            "\"2022-09-21\":{\"inspection_details\":{\"inspection_start_date\":\"2022-06-21\",\"ofsted_system\":\"old\",\"overall_effectiveness\":\"Inadequate\"}}," +
+            "\"2026-06-09\":{\"inspection_details\":{\"inspection_start_date\":\"2026-03-24\",\"ofsted_system\":\"report_cards\",\"achievement\":\"Needs attention\"," +
+            "\"safeguarding_standards\":\"Met\",\"relative_to_joining_trust_date\":\"inspection started after joining trust\"}}}\n\n" +
+            "[Evidence 2]\nestablishment_urn: 900003\nestablishment_name: Ash School", HasEvidence: true);
+
+        var evidence = _sut.BuildBriefingEvidence(new BriefingParameters("TR12345", "Test Trust", IsTrust: true), new BriefingRecords(trust, academies, none, none));
+
+        Assert.Contains(
+            "=== Latest Ofsted inspections ===\n\n- Ash School: no inspection in its records\n" +
+            "- Elm Academy: latest inspection a report card, started 24 March 2026; achievement Needs attention; safeguarding standards Met; after joining the trust\n\n" +
+            "=== Rise concerns ===",
+            evidence.Text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void BuildBriefingEvidence_ForASchool_GivesNoAcademyCounts()
     {
         var school = new ContextResult("[Evidence 1]\nestablishment_urn: 123456\nphase_of_education: Primary", HasEvidence: true);

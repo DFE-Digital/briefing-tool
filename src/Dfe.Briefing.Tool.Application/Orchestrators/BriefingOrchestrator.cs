@@ -30,11 +30,13 @@ public class BriefingOrchestrator(IBriefingEvidenceProvider evidenceProvider, IA
             return briefingBuilder.BuildNoEvidenceResult(parameters);
 
         progress?.Report("Writing the summary...");
-        var result = await agentService.RunAsync(BriefingAgents.Briefing, briefingBuilder.BuildBriefingPrompt(parameters),
-            briefingBuilder.BuildBriefingEvidence(parameters, records), cancellationToken);
+        var evidence = briefingBuilder.BuildBriefingEvidence(parameters, records);
+        var result = await agentService.RunAsync(BriefingAgents.Briefing, briefingBuilder.BuildBriefingPrompt(parameters), evidence, cancellationToken);
 
-        // The academies' order and the town for a later web search come from the records, not the agent's answer.
-        var briefing = briefingBuilder.OrderAcademies(briefingBuilder.PresentBriefing(result.Output), parameters, records);
+        // The academies' order, a trust's lists and tables, and the town for a later web search come from the records,
+        // not the agent's answer.
+        var briefing = briefingBuilder.OrderAcademies(
+            briefingBuilder.PresentBriefing(briefingBuilder.AddTrustTables(result.Output, parameters, evidence)), parameters, records);
         return new AIResult(briefing, result.TotalTokens, briefingBuilder.FindTown(parameters, records));
     }
 

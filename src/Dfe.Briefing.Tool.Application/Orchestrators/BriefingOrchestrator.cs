@@ -31,10 +31,11 @@ public class BriefingOrchestrator(IBriefingEvidenceProvider evidenceProvider, IA
 
         progress?.Report("Writing the summary...");
         var evidence = briefingBuilder.BuildBriefingEvidence(parameters, records);
-        var result = await agentService.RunAsync(BriefingAgents.Briefing, briefingBuilder.BuildBriefingPrompt(parameters), evidence, cancellationToken);
+        var result = await agentService.RunAsync(BriefingAgents.Briefing, briefingBuilder.BuildBriefingPrompt(parameters),
+            briefingBuilder.ForAgent(parameters, evidence), cancellationToken);
 
         // The academies' order, a trust's lists and tables, and the town for a later web search come from the records,
-        // not the agent's answer.
+        // not the agent's answer: the tables from the full evidence, which keeps what the agent wasn't sent.
         var briefing = briefingBuilder.OrderAcademies(
             briefingBuilder.PresentBriefing(briefingBuilder.AddTrustTables(result.Output, parameters, evidence)), parameters, records);
         return new AIResult(briefing, result.TotalTokens, briefingBuilder.FindTown(parameters, records));

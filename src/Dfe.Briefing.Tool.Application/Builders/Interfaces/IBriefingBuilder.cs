@@ -33,6 +33,16 @@ public interface IBriefingBuilder
     AgentEvidence BuildBriefingEvidence(BriefingParameters parameters, BriefingRecords records);
 
     /// <summary>
+    /// The evidence the briefing agent is sent: for a trust, <paramref name="evidence"/> without each academy's full
+    /// inspection history, which the trust template doesn't use; a school's evidence as it is. Every record keeps its
+    /// number, so the agent's citations still match <paramref name="evidence"/>'s sources.
+    /// </summary>
+    /// <param name="parameters">The school or trust the briefing is about.</param>
+    /// <param name="evidence">The full evidence, from <see cref="BuildBriefingEvidence"/>.</param>
+    /// <returns>The evidence to send to the briefing agent.</returns>
+    AgentEvidence ForAgent(BriefingParameters parameters, AgentEvidence evidence);
+
+    /// <summary>
     /// Builds a web search instruction string for a briefing request.
     /// </summary>
     /// <param name="parameters">Contains the briefing options used to compose the search instruction.</param>

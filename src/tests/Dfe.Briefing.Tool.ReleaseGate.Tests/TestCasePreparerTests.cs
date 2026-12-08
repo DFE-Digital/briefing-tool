@@ -29,6 +29,8 @@ public sealed class TestCasePreparerTests : IDisposable
                 _built.Add((call.Arg<BriefingParameters>(), call.Arg<BriefingRecords>()));
                 return new AgentEvidence("briefing-evidence");
             });
+        _builder.ForAgent(Arg.Any<BriefingParameters>(), Arg.Is<AgentEvidence>(evidence => evidence.Text == "briefing-evidence"))
+            .Returns(new AgentEvidence("agent-evidence"));
     }
 
     public void Dispose() => _prepared.Delete(recursive: true);
@@ -38,7 +40,7 @@ public sealed class TestCasePreparerTests : IDisposable
             TestContext.Current.CancellationToken);
 
     [Fact]
-    public async Task Every_case_gets_the_apps_prompt_and_evidence_in_place_of_its_subject_and_records()
+    public async Task Every_case_gets_the_apps_prompt_and_the_evidence_the_app_sends_the_agent_in_place_of_its_subject_and_records()
     {
         await PrepareAsync();
 
@@ -53,7 +55,7 @@ public sealed class TestCasePreparerTests : IDisposable
             {
                 var at = $"{file.Name} {testCase["id"]}";
                 Assert.Equal("briefing-prompt", testCase["prompt"]?.GetValue<string>());
-                Assert.Equal("briefing-evidence", testCase["evidence"]?.GetValue<string>());
+                Assert.Equal("agent-evidence", testCase["evidence"]?.GetValue<string>());
                 Assert.False(testCase.ContainsKey("subject"), at);
                 Assert.False(testCase.ContainsKey("records"), at);
                 cases++;

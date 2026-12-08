@@ -88,19 +88,36 @@ internal partial class BriefingBuilder(IPromptProvider promptProvider, IPromptTe
             ? TrustTables.LatestInspections(TrustEvidenceAcademies.ReadRecords(related.Text))
             : null;
 
+        var relatedSet = (parameters.IsTrust ? EvidenceLabels.AcademyRecords : EvidenceLabels.SchoolsTrustRecord, related);
+        var riseSet = (EvidenceLabels.RiseConcerns, riseConcerns);
+        var recastSet = (EvidenceLabels.RecastConcerns, recastConcerns);
+        // A trust's academies' records are by far its largest set, so they go last: evidence too long for the model is
+        // cut from the end, and then only academy detail is lost, never the concerns.
+        (string Label, ContextResult Result)[] rest = parameters.IsTrust ? [riseSet, recastSet, relatedSet] : [relatedSet, riseSet, recastSet];
+
         (string Label, ContextResult Result)[] sets =
         [
             (parameters.IsTrust ? EvidenceLabels.TrustRecord : EvidenceLabels.SchoolRecord, subject),
-            .. academyCounts is null ? [] : new[] { (EvidenceLabels.AcademyCounts, new ContextResult(academyCounts, HasEvidence: true)) },
-            .. keyStageResults is null ? [] : new[] { (EvidenceLabels.KeyStageResults, new ContextResult(keyStageResults, HasEvidence: true)) },
-            (parameters.IsTrust ? EvidenceLabels.AcademyRecords : EvidenceLabels.SchoolsTrustRecord, related),
-            .. latestInspections is null ? [] : new[] { (EvidenceLabels.LatestInspections, new ContextResult(latestInspections, HasEvidence: true)) },
-            (EvidenceLabels.RiseConcerns, riseConcerns),
-            (EvidenceLabels.RecastConcerns, recastConcerns)
+            .. Computed(EvidenceLabels.AcademyCounts, academyCounts),
+            .. Computed(EvidenceLabels.KeyStageResults, keyStageResults),
+            .. Computed(EvidenceLabels.LatestInspections, latestInspections),
+            .. rest
         ];
 
         return Merge(sets);
     }
+
+    public AgentEvidence ForAgent(BriefingParameters parameters, AgentEvidence evidence)
+    {
+        ArgumentNullException.ThrowIfNull(parameters);
+        ArgumentNullException.ThrowIfNull(evidence);
+
+        return parameters.IsTrust ? AgentTrustEvidence.Trim(evidence) : evidence;
+    }
+
+    // A set worked out in code, given only when there is one.
+    private static (string Label, ContextResult Result)[] Computed(string label, string? text)
+        => text is null ? [] : [(label, new ContextResult(text, HasEvidence: true))];
 
     /// <summary>
     /// The sets, each under its label, with their records numbered on from the set before so every record and source

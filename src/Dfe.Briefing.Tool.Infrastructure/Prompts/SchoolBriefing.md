@@ -84,6 +84,6 @@ Below the table, as bulleted items, list the school’s percentages in that same
 If the academy has a live RISE engagement, show this information:
 A paragraph stating that the academy is recieving RISE support, the date support  started,  the name of the supporting organisation.
 
-Then a bullet pointed paragraph summarising each Area of Improvement (the 5 areas are 'Quality of education', 'Personal development', 'Leadership and management', 'Attendance', 'Behaviour and attitudes'). Not all cases will have every area - only mention ones that are included. Maximum of three sentences. Mention only the latest RAG rating if one is included.
+Then a bullet pointed paragraph summarising each improvement plan objective (the 5 areas are 'Quality of education', 'Personal development', 'Leadership and management', 'Attendance', 'Behaviour and attitudes'). Not all cases will have every area - only mention ones that are included. Maximum of three sentences. Mention only the latest RAG rating if one is included.
 
 If the academy has no RISE activity, say so.

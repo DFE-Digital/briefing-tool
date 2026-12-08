@@ -36,6 +36,7 @@ Rules:
 ### Application Layer
 
 Rules:
+
 - Depends on Domain.
 - Does not depend on Infrastructure implementations.
 - Follow the existing folders (`Builders`, `Providers`, `Orchestrators`, `Services`, each with `Interfaces`).
@@ -44,6 +45,7 @@ Rules:
 ### Infrastructure Layer
 
 Rules:
+
 - Implements abstractions defined by inner layers.
 - Must not own business rules.
 - Agent prompts live in `Prompts/`; shared settings in `appsettings.shared.json`.
@@ -51,6 +53,7 @@ Rules:
 ### Presentation Layer
 
 Rules:
+
 - Delegates briefing workflows to Application.
 - Keep Razor `PageModel`s thin.
 

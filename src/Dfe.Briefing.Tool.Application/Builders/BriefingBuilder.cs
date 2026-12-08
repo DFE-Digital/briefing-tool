@@ -122,7 +122,8 @@ internal partial class BriefingBuilder(IPromptProvider promptProvider, IPromptTe
             }
 
             var setOffset = offset;
-            text.Append(EvidenceNumberRegex().Replace(result.Text.Trim(), match => (Number(match.Value) + setOffset).ToString(CultureInfo.InvariantCulture))).Append("\n\n");
+            // Internal ids are taken out only here, after the concerns are counted by their case_id.
+            text.Append(EvidenceNumberRegex().Replace(InternalIds.Remove(result.Text).Trim(), match => (Number(match.Value) + setOffset).ToString(CultureInfo.InvariantCulture))).Append("\n\n");
             sources.AddRange(result.Sources.Select(source => source with { Number = source.Number + setOffset }));
 
             offset += Math.Max(

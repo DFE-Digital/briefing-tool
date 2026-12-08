@@ -331,6 +331,25 @@ public sealed class BriefingBuilderTests
         Assert.Contains("academies_with_rise_support: 1\nrecast_cases: 1\nrecast_cases_by_risk_rating: Red 1\n", evidence.Text, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void BuildBriefingEvidence_ForATrust_CountsConcernsByTheirIds_ButNeverGivesTheAgentAnInternalId()
+    {
+        var trust = new ContextResult("[Evidence 1]\nid: t1\ntrust_name: Test Trust", HasEvidence: true);
+        var academies = new ContextResult("[Evidence 1]\nestablishment_urn: 900001", HasEvidence: true);
+        var rise = new ContextResult("[Evidence 1]\nsupport_project_id: 7\nestablishment_urn: 900001\nlatest_review_date: 2026-07-08 00:00:00", HasEvidence: true);
+        var recast = new ContextResult(
+            "[Evidence 1]\ncase_id: 10\ncase_open_date: 2025-01-15\ncase_risk_rating: Red\n\n" +
+            "[Evidence 2]\ncase_id: 10\ncase_open_date: 2025-01-15\ncase_risk_rating: Red", HasEvidence: true);
+
+        var evidence = _sut.BuildBriefingEvidence(new BriefingParameters("TR12345", "Test Trust", IsTrust: true), new BriefingRecords(trust, academies, rise, recast));
+
+        Assert.Contains("recast_cases: 1\n", evidence.Text, StringComparison.Ordinal);
+        Assert.DoesNotContain("case_id", evidence.Text, StringComparison.Ordinal);
+        Assert.DoesNotContain("support_project_id", evidence.Text, StringComparison.Ordinal);
+        Assert.DoesNotContain("id: t1", evidence.Text, StringComparison.Ordinal);
+        Assert.Contains("establishment_urn: 900001", evidence.Text, StringComparison.Ordinal);
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

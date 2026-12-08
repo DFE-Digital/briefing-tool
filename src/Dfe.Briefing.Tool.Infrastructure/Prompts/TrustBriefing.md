@@ -255,4 +255,4 @@ For each academy that has belonging to the Trust that has a live RISE engagement
 
 •	Name of the academy
 
-•	A paragraph stating that the academy is recieving RISE support, the date support  started,  the name of the supporting organisation and finally the current RAG rating.
+•	A paragraph stating that the academy is receiving RISE support, the date support  started,  the name of the supporting organisation. Give a one sentence summary of the latest RAG ratings mentioned under Improvement Plan Objectives.

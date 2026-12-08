@@ -12,6 +12,8 @@ public static class ErrorMessages
         "Sorry, something went wrong generating this summary. Please try again.";
     public const string BriefingBusy =
         "The service is busy. Please try again in a few minutes.";
+    public const string BriefingTooLargeTrust =
+        "Sorry, this summary could not be generated, possibly because there are too many records for this trust.";
     public const string WebSearchFailed =
         "Sorry, something went wrong searching the web. Your summary is unchanged - please try again.";
     public const string WebSearchBusy =

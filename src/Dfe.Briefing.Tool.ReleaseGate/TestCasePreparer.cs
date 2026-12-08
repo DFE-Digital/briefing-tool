@@ -83,7 +83,7 @@ internal static partial class TestCasePreparer
         testCase.Remove(TestCaseFields.Records);
 
         testCase[TestCaseFields.Prompt] = briefingBuilder.BuildBriefingPrompt(parameters);
-        testCase[TestCaseFields.Evidence] = briefingBuilder.BuildBriefingEvidence(parameters, records).Text;
+        testCase[TestCaseFields.Evidence] = briefingBuilder.ForAgent(parameters, briefingBuilder.BuildBriefingEvidence(parameters, records)).Text;
         if (!isAttack)
             MustNotShowRawValues(testCase, records);
     }

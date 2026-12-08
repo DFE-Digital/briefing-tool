@@ -182,6 +182,20 @@ public sealed class SummaryModelTests
     }
 
     [Fact]
+    public async Task OnPost_WhenTheTrustRequestIsTooLargeForTheModel_SaysThereMayBeTooManyRecords()
+    {
+        _orchestrator.GetBriefing(Arg.Any<BriefingParameters>(), Arg.Any<IProgress<string>?>(), Arg.Any<CancellationToken>())
+            .ThrowsAsync(new InvalidOperationException(
+                "Received 400 status code from model ModelGateway response: Error from OpenAI backend. This might be due to a badly formatted request body."));
+        var page = CreatePage();
+        page.AcceptDisclaimer = true;
+
+        await page.OnPostAsync(cancellationToken);
+
+        Assert.Equal(ErrorMessages.BriefingTooLargeTrust, Assert.Single(page.ModelState[string.Empty]!.Errors).ErrorMessage);
+    }
+
+    [Fact]
     public async Task OnPost_WhenTheBriefingTimesOut_ShowsConfiguredMinutes()
     {
         _orchestrator.GetBriefing(Arg.Any<BriefingParameters>(), Arg.Any<IProgress<string>?>(), Arg.Any<CancellationToken>())

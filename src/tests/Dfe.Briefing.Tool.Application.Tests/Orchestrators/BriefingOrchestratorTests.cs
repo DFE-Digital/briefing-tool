@@ -150,6 +150,26 @@ public sealed class BriefingOrchestratorTests
     }
 
     [Fact]
+    public async Task GetBriefing_ForATrust_SendsTheAgentNoInspectionHistories_ButWritesTheOfstedTablesFromThem()
+    {
+        var academies = new ContextResult(
+            "[Evidence 1]\nestablishment_name: Oak Academy\nestablishment_urn: 900001\n" +
+            "ofsted_all_inspections: [{\"inspection_date\": \"2023-03-14\", \"overall_effectiveness\": \"Good\"}]", HasEvidence: true);
+        _evidenceProvider.GetRecordsAsync(Arg.Any<BriefingParameters>(), Arg.Any<IProgress<string>?>(), Arg.Any<CancellationToken>())
+            .Returns(Records with { Related = academies });
+        BriefingAgentReturns("# Test Trust\n\n## Ofsted findings\n\nThe tables give each academy's latest inspection.\n\n### Graded inspections\n\nThe table gives each graded inspection.", 10);
+
+        var result = await _sut.GetBriefing(Trust, cancellationToken: cancellationToken);
+
+        await _agentService.Received(1).RunAsync(BriefingAgents.Briefing, "briefing-prompt",
+            Arg.Is<AgentEvidence?>(evidence => evidence != null
+                && !evidence.Text.Contains("ofsted_all_inspections", StringComparison.Ordinal)
+                && evidence.Text.Contains("establishment_urn: 900001", StringComparison.Ordinal)),
+            Arg.Any<CancellationToken>());
+        Assert.Contains("| Oak Academy | 14 March 2023 | Good |", result.Output, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task GetBriefing_PropagatesAFailedRun()
     {
         _agentService.RunAsync(Arg.Any<AgentDefinition>(), Arg.Any<string>(), Arg.Any<AgentEvidence?>(), Arg.Any<CancellationToken>())

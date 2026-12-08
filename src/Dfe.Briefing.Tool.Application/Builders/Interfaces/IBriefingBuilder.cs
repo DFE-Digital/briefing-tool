@@ -33,6 +33,16 @@ public interface IBriefingBuilder
     AgentEvidence BuildBriefingEvidence(BriefingParameters parameters, BriefingRecords records);
 
     /// <summary>
+    /// The evidence the briefing agent is sent: for a trust, <paramref name="evidence"/> without each academy's full
+    /// inspection history, which the trust template doesn't use; a school's evidence as it is. Every record keeps its
+    /// number, so the agent's citations still match <paramref name="evidence"/>'s sources.
+    /// </summary>
+    /// <param name="parameters">The school or trust the briefing is about.</param>
+    /// <param name="evidence">The full evidence, from <see cref="BuildBriefingEvidence"/>.</param>
+    /// <returns>The evidence to send to the briefing agent.</returns>
+    AgentEvidence ForAgent(BriefingParameters parameters, AgentEvidence evidence);
+
+    /// <summary>
     /// Builds a web search instruction string for a briefing request.
     /// </summary>
     /// <param name="parameters">Contains the briefing options used to compose the search instruction.</param>
@@ -112,4 +122,15 @@ public interface IBriefingBuilder
     /// <param name="records">The records the briefing was written from.</param>
     /// <returns>The briefing with its academy bullets in order.</returns>
     string? OrderAcademies(string? briefing, BriefingParameters parameters, BriefingRecords records);
+
+    /// <summary>
+    /// For a trust, writes the Academies in the trust list and the Ofsted, KS2 and KS4 tables in code, from every
+    /// academy's record in the evidence the agent was given, under the headings the agent wrote. A school's briefing is
+    /// returned as it is.
+    /// </summary>
+    /// <param name="output">The briefing agent's answer.</param>
+    /// <param name="parameters">The school or trust the briefing is about.</param>
+    /// <param name="evidence">The evidence the agent was given.</param>
+    /// <returns>The briefing with the trust's lists and tables.</returns>
+    string? AddTrustTables(string? output, BriefingParameters parameters, AgentEvidence evidence);
 }

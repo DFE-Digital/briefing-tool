@@ -288,9 +288,8 @@ public sealed class BriefingBuilderTests
 
         var evidence = _sut.BuildBriefingEvidence(new BriefingParameters("TR12345", "Test Trust", IsTrust: true), new BriefingRecords(trust, none, none, none));
 
-        Assert.StartsWith("=== Trust record ===\n\n[Evidence 1]\ntrust_name: Test Trust\n\n=== Its academies' records ===", evidence.Text, StringComparison.Ordinal);
-        Assert.Contains("=== Its academies' records ===\n\nNo records were found.", evidence.Text, StringComparison.Ordinal);
-        Assert.EndsWith("=== Recast concerns ===\n\nNo records were found.", evidence.Text, StringComparison.Ordinal);
+        Assert.StartsWith("=== Trust record ===\n\n[Evidence 1]\ntrust_name: Test Trust\n\n=== Rise concerns ===", evidence.Text, StringComparison.Ordinal);
+        Assert.EndsWith("=== Recast concerns ===\n\nNo records were found.\n\n=== Its academies' records ===\n\nNo records were found.", evidence.Text, StringComparison.Ordinal);
         Assert.DoesNotContain("=== Academy counts ===", evidence.Text, StringComparison.Ordinal);
     }
 
@@ -310,9 +309,9 @@ public sealed class BriefingBuilderTests
             "=== Trust record ===\n\n[Evidence 1]\ntrust_name: Test Trust\n\n" +
             "=== Academy counts ===\n\nacademies_counted: 2\nby_phase: Primary 1, Secondary 1\n" +
             "by_latest_ofsted_inspection: Good 1, Not available 1\nby_local_authority: Exampleshire 2\n\n" +
-            "=== Its academies' records ===",
+            "=== Latest Ofsted inspections ===",
             evidence.Text, StringComparison.Ordinal);
-        // The counts have no record numbers, so the academies still number on from the trust's record.
+        // The counts and latest inspections have no record numbers, so the academies still number on from the trust's record.
         Assert.Contains("=== Its academies' records ===\n\n[Evidence 2]\nestablishment_urn: 900001", evidence.Text, StringComparison.Ordinal);
     }
 
@@ -331,10 +330,31 @@ public sealed class BriefingBuilderTests
         Assert.Contains("academies_with_rise_support: 1\nrecast_cases: 1\nrecast_cases_by_risk_rating: Red 1\n", evidence.Text, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void BuildBriefingEvidence_ForATrust_CountsConcernsByTheirIds_ButNeverGivesTheAgentAnInternalId()
+    {
+        var trust = new ContextResult("[Evidence 1]\nid: t1\ntrust_name: Test Trust", HasEvidence: true);
+        var academies = new ContextResult("[Evidence 1]\nestablishment_urn: 900001", HasEvidence: true);
+        var rise = new ContextResult("[Evidence 1]\nsupport_project_id: 7\nestablishment_urn: 900001\nlatest_review_date: 2026-07-08 00:00:00", HasEvidence: true);
+        var recast = new ContextResult(
+            "[Evidence 1]\ncase_id: 10\ncase_open_date: 2025-01-15\ncase_risk_rating: Red\n\n" +
+            "[Evidence 2]\ncase_id: 10\ncase_open_date: 2025-01-15\ncase_risk_rating: Red", HasEvidence: true);
+
+        var evidence = _sut.BuildBriefingEvidence(new BriefingParameters("TR12345", "Test Trust", IsTrust: true), new BriefingRecords(trust, academies, rise, recast));
+
+        Assert.Contains("recast_cases: 1\n", evidence.Text, StringComparison.Ordinal);
+        Assert.DoesNotContain("case_id", evidence.Text, StringComparison.Ordinal);
+        Assert.DoesNotContain("support_project_id", evidence.Text, StringComparison.Ordinal);
+        Assert.DoesNotContain("id: t1", evidence.Text, StringComparison.Ordinal);
+        Assert.Contains("establishment_urn: 900001", evidence.Text, StringComparison.Ordinal);
+    }
+
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void BuildBriefingEvidence_GivesRecentRiseAndRecastConcerns_RedactedAndWithTheirSources(bool isTrust)
+    // A school's concerns come after its trust's record; a trust's come before its academies' records, so they're
+    // numbered straight after its own record.
+    [InlineData(false, 3, 4)]
+    [InlineData(true, 2, 3)]
+    public void BuildBriefingEvidence_GivesRecentRiseAndRecastConcerns_RedactedAndWithTheirSources(bool isTrust, int riseNumber, int recastNumber)
     {
         var own = new ContextResult("[Evidence 1]\nestablishment_urn: 123456", HasEvidence: true);
         var related = new ContextResult("[Evidence 1]\ntrust_name: Test Trust", HasEvidence: true);
@@ -352,12 +372,12 @@ public sealed class BriefingBuilderTests
 
         var evidence = _sut.BuildBriefingEvidence(parameters, new BriefingRecords(own, related, rise, recast));
 
-        Assert.Contains("=== Rise concerns ===\n\n[Evidence 3]\nconcern_date: 10 February 2025\n" +
+        Assert.Contains($"=== Rise concerns ===\n\n[Evidence {riseNumber}]\nconcern_date: 10 February 2025\n" +
             "summary: Pupil UPN (removed), DOB (removed), (removed) called (removed)", evidence.Text, StringComparison.Ordinal);
         Assert.DoesNotContain("Outside the date window", evidence.Text, StringComparison.Ordinal);
-        Assert.Contains("=== Recast concerns ===\n\n[Evidence 4]\nconcern_date: 3 March 2025\nconcern: Falling roll", evidence.Text, StringComparison.Ordinal);
+        Assert.Contains($"=== Recast concerns ===\n\n[Evidence {recastNumber}]\nconcern_date: 3 March 2025\nconcern: Falling roll", evidence.Text, StringComparison.Ordinal);
         Assert.Equal(
-            [new EvidenceSource(3, "Recent Rise concern"), new EvidenceSource(4, "Recast concern")],
+            [new EvidenceSource(riseNumber, "Recent Rise concern"), new EvidenceSource(recastNumber, "Recast concern")],
             evidence.Sources);
     }
 
@@ -407,6 +427,36 @@ public sealed class BriefingBuilderTests
     }
 
     [Fact]
+    public void AddTrustTables_ForASchool_ReturnsTheAgentsAnswerAsItIs()
+    {
+        const string output = "# Test Academy\n\n## Academies in the trust\n";
+        var evidence = new AgentEvidence("=== Its academies' records ===\n\n[Evidence 1]\nestablishment_urn: 900001\nestablishment_name: Oak Primary", []);
+
+        Assert.Equal(output, _sut.AddTrustTables(output, Subject, evidence));
+    }
+
+    [Fact]
+    public void BuildBriefingEvidence_ForATrust_GivesEachAcademysLatestInspection_WithTheDateItStarted()
+    {
+        var none = new ContextResult(string.Empty, HasEvidence: false);
+        var trust = new ContextResult("[Evidence 1]\ntrust_name: Test Trust", HasEvidence: true);
+        var academies = new ContextResult(
+            "[Evidence 1]\nestablishment_urn: 900002\nestablishment_name: Elm Academy\nofsted_all_inspections: {" +
+            "\"2022-09-21\":{\"inspection_details\":{\"inspection_start_date\":\"2022-06-21\",\"ofsted_system\":\"old\",\"overall_effectiveness\":\"Inadequate\"}}," +
+            "\"2026-06-09\":{\"inspection_details\":{\"inspection_start_date\":\"2026-03-24\",\"ofsted_system\":\"report_cards\",\"achievement\":\"Needs attention\"," +
+            "\"safeguarding_standards\":\"Met\",\"relative_to_joining_trust_date\":\"inspection started after joining trust\"}}}\n\n" +
+            "[Evidence 2]\nestablishment_urn: 900003\nestablishment_name: Ash School", HasEvidence: true);
+
+        var evidence = _sut.BuildBriefingEvidence(new BriefingParameters("TR12345", "Test Trust", IsTrust: true), new BriefingRecords(trust, academies, none, none));
+
+        Assert.Contains(
+            "=== Latest Ofsted inspections ===\n\n- Ash School: no inspection in its records\n" +
+            "- Elm Academy: latest inspection a report card, started 24 March 2026; achievement Needs attention; safeguarding standards Met; after joining the trust\n\n" +
+            "=== Rise concerns ===",
+            evidence.Text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void BuildBriefingEvidence_ForASchool_GivesNoAcademyCounts()
     {
         var school = new ContextResult("[Evidence 1]\nestablishment_urn: 123456\nphase_of_education: Primary", HasEvidence: true);
@@ -415,5 +465,43 @@ public sealed class BriefingBuilderTests
         var evidence = _sut.BuildBriefingEvidence(Subject, new BriefingRecords(school, none, none, none));
 
         Assert.DoesNotContain("=== Academy counts ===", evidence.Text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ForAgent_ForATrust_TakesOutOnlyItsAcademiesInspectionHistories_KeepingEveryRecordsNumberAndSource()
+    {
+        var trustParameters = new BriefingParameters("TR12345", "Test Trust", IsTrust: true);
+        var none = new ContextResult(string.Empty, HasEvidence: false);
+        var trust = new ContextResult("[Evidence 1]\ntrust_name: Test Trust", HasEvidence: true) { Sources = [new EvidenceSource(1, "Test Trust")] };
+        var academies = new ContextResult(
+            "[Evidence 1]\nestablishment_urn: 900001\nestablishment_name: Oak Academy\n" +
+            "ofsted_all_inspections: [{\"inspection_date\": \"2023-03-14\", \"overall_effectiveness\": \"Good\"}]\nphase_of_education: Primary\n\n" +
+            "[Evidence 2]\nestablishment_urn: 900002\nestablishment_name: Elm Academy\n" +
+            "ofsted_all_inspections: [{\"inspection_date\": \"2024-05-01\", \"overall_effectiveness\": \"Outstanding\"}]", HasEvidence: true)
+        {
+            Sources = [new EvidenceSource(1, "Oak Academy"), new EvidenceSource(2, "Elm Academy")]
+        };
+        var full = _sut.BuildBriefingEvidence(trustParameters, new BriefingRecords(trust, academies, none, none));
+
+        var sent = _sut.ForAgent(trustParameters, full);
+
+        Assert.Contains("ofsted_all_inspections", full.Text, StringComparison.Ordinal);
+        Assert.DoesNotContain("ofsted_all_inspections", sent.Text, StringComparison.Ordinal);
+        // Each academy's latest inspection is still given, in the set the trust template has the agent use.
+        Assert.Contains("- Elm Academy: latest inspection graded, started 1 May 2024; overall effectiveness Outstanding", sent.Text, StringComparison.Ordinal);
+        Assert.Contains("[Evidence 2]\nestablishment_urn: 900001\nestablishment_name: Oak Academy\nphase_of_education: Primary\n\n" +
+            "[Evidence 3]\nestablishment_urn: 900002\nestablishment_name: Elm Academy", sent.Text, StringComparison.Ordinal);
+        Assert.Equal(full.Sources, sent.Sources);
+    }
+
+    [Fact]
+    public void ForAgent_ForASchool_SendsItsEvidenceAsItIs_AsItsBriefingUsesItsInspectionHistory()
+    {
+        var school = new ContextResult(
+            "[Evidence 1]\nestablishment_urn: 123456\nofsted_all_inspections: [{\"inspection_date\": \"2023-03-14\"}]", HasEvidence: true);
+        var none = new ContextResult(string.Empty, HasEvidence: false);
+        var full = _sut.BuildBriefingEvidence(Subject, new BriefingRecords(school, none, none, none));
+
+        Assert.Same(full, _sut.ForAgent(Subject, full));
     }
 }

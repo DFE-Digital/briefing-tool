@@ -36,6 +36,7 @@ Rules:
 ### Application Layer
 
 Rules:
+
 - Depends on Domain.
 - Does not depend on Infrastructure implementations.
 - Follow the existing folders (`Builders`, `Providers`, `Orchestrators`, `Services`, each with `Interfaces`).
@@ -44,6 +45,7 @@ Rules:
 ### Infrastructure Layer
 
 Rules:
+
 - Implements abstractions defined by inner layers.
 - Must not own business rules.
 - Agent prompts live in `Prompts/`; shared settings in `appsettings.shared.json`.
@@ -51,6 +53,7 @@ Rules:
 ### Presentation Layer
 
 Rules:
+
 - Delegates briefing workflows to Application.
 - Keep Razor `PageModel`s thin.
 
@@ -73,6 +76,7 @@ Rules:
 - Use `TimeProvider` where time matters.
 - Handle exceptions intentionally; do not swallow exceptions.
 - Maximum seven parameters per method or constructor, in accordance with SonarQube S107.
+- Keep each method's cognitive complexity at 15 or below, in accordance with SonarQube S3776: move a self-contained step (a loop, a set of branches) into a focused private method rather than adding more branches.
 
 ## 4. ASP.NET Core Standards
 
@@ -108,6 +112,8 @@ Rules:
 
 - Aim for zero new SonarQube issues.
 - Respect S107: no more than seven parameters per method or constructor.
+- Respect S3776: cognitive complexity of no more than 15 per method.
+- Respect S1192: define a constant rather than repeating the same string literal in a file.
 - Do not use `NOSONAR` or suppressions to bypass quality rules.
 - Never access secrets to obtain analysis credentials.
 

@@ -212,6 +212,9 @@ public class SummaryModel(IBriefingOrchestrator briefingOrchestrator, IBriefingS
         if (AgentFailureHelper.IsTimedOut(ex))
             return ErrorMessages.BriefingTimedOut(runTimeoutSeconds);
 
+        if (AgentFailureHelper.IsRequestTooLarge(ex))
+            return ErrorMessages.BriefingTooLargeTrust;
+
         return ErrorMessages.BriefingFailed;
     }
 

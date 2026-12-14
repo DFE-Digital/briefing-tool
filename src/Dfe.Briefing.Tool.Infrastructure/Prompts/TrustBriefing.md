@@ -67,7 +67,7 @@ Then one sentence introducing the table of each academy's reading, writing and m
 ### Other KS2 measures
 One short paragraph (one or two sentences) giving the broad picture only, for example a measure where results are spread widely, naming the lowest and highest academy with their figures.
 
-Then one sentence introducing the table of each academy's current-year results in GPS, reading, writing, maths and science, and every other KS2 measure the records give, with the national figures, citing the records. The local authority figures are added as a note under the table - never write that note yourself.
+Then one sentence introducing the table of each academy's current-year results in GPS, reading, writing, maths, science, and and disadvantaged Reading Writing Maths, with the national figures in the bottom row. The local authority figures are added as a note under the table - never write that note yourself.
 
 Never:
 - say whether a figure is above, below or near another

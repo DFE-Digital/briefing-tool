@@ -27,7 +27,9 @@ Only quote, use or refer to results from the latest inspection in the two sectio
 
 ### Graded inspections
 
-Only include this section or its heading if at least one academy's most recent inspection was graded. For any inspection results quoted or referred to in this seciton, take them only from the most recent inspection. Skip this section and do not include the heading if no academy had this.
+Only include this section if at least one academy's most recent inspection was graded. If no academy's most recent inspection was graded, just say "No academy at this trust has a graded report for either of it's last two inspections." 
+
+For any inspection results quoted or referred to in this seciton, take them only from the most recent inspection. Skip this section and do not include the heading if no academy had this.
 
 Do not use the phrasing structure "...graded at [number] academies." as it does not make sense in this context. The number refers to the quantity of academies that received 'graded' type inspections. 
 
@@ -39,7 +41,7 @@ If there were no instances of safeguarding not met, or outstanding ratings, just
 
 ### Report card inspections
 
-Leave this section and heading out if no academy's latest inspection was a report card. 
+Only include this section if at least one academy's most recent inspection was a report card. If no academy's most recent inspection used report cards, just say "No academy at this trust received Ofsted results in 'report card' format for either of its last two inspections."
 
 Do not use the phrasing structure "...graded at [number] academies." as it does not make sense in this context. The number refers to the quantity of academies that received 'report card' type inspections. 
 

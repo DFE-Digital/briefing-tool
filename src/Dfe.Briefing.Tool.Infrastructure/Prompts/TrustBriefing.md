@@ -16,7 +16,7 @@ One paragraph: the trust's type and status, its TRN and the date it was establis
 ## Governance
 •	One bullet for each leader the record names in the following roles: chair of trustees, chief financial officer, accounting officer - with the role, the name and the appointment date, and the term end date where given. If one person holds two roles, give them one bullet naming both roles.
 
-If the records give none of these people, leave the whole section out, heading included.
+If the records give none of these people (for example, the trust record has no governance details), leave the whole section out, heading included.
 
 ## Academies in the trust
 Don't write this section: the heading and the list of academies are added automatically.

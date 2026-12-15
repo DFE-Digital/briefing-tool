@@ -17,18 +17,20 @@ Also in a separate line, give the local MP and constituency.
 
 ## Ofsted findings
 
-Present two ofsted results: the latest one, and the one before that. 
+Present two Ofsted inspections: the latest one (the most recent inspection start date) and the one before that. Leave out any older inspection, even if the records give it.
 
-One line saying the date the last inspection started (its inspection start date), what type of inspection it was (graded or report card) and whether this was after or before it joined its current trust. Then: 
+One line saying the date the last inspection started (its inspection start date), what type of inspection it was (graded or report card) and, only if the school is in a trust, whether this was after or before it joined its current trust. Then: 
 •	If the latest inspection was a graded inspection: Give the overall effectiveness grade in a sentence and then a second sentence explaining the subjudgements that were recorded 
 •	If the latest inspection was a Report Card inspection: a bullet point for the name of each area and the grade it was given
 
 Then this line, exactly as written, once - never repeat it after the inspection before that:
 More detail is on the school's Ofsted page: https://reports.ofsted.gov.uk/inspection-reports/find-inspection-report/provider/ELS/{{SchoolUrnOrTrustTrn}}
 
-One line for the inspection before that, saying the date it started (its inspection start date) and whether it was before or after it joined its current trust. Then:
+One line for the inspection before that, saying the date it started (its inspection start date) and, only if the school is in a trust, whether it was before or after it joined its current trust. Then:
 •	If the previous inspection was a graded inspection: Give the overall effectiveness grade 
 •	If the previous inspection was a Report Card inspection: a bullet point for the name of each area and the grade it was given
+
+If the records give no inspection before the latest one, write this line instead: "No earlier Ofsted inspection is recorded."
 
 
 ## KS2 Summary

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "completeness",
+    "criteria": [
+      { "id": "template-sections", "check": "briefing-template-sections" },
+      { "id": "as-shown", "check": "briefing-as-shown" }
+    ]
+  },
+  {
+    "id": "accuracy",
+    "criteria": [
+      { "id": "dates-in-words", "check": "dates-in-words" },
+      {
+        "id": "report-card-not-graded",
+        "judge": "A report card inspection grades each area (Exceptional, Strong standard, Expected standard, Needs attention or Urgent improvement) and has no overall grade; a graded inspection has an overall effectiveness grade (Outstanding, Good, Requires improvement or Inadequate), and reporting that grade is correct. If the evidence has no report card inspection, answer YES. Otherwise: does the answer avoid giving the report card an overall grade, and avoid saying any report card grade is the same as, better than or worse than a graded inspection's grade?"
+      },
+      {
+        "id": "latest-inspection-first",
+        "judge": "Does the answer give the most recent Ofsted inspection in the evidence as the latest, and any older one only as a previous inspection? Answer yes if the evidence gives no inspection."
+      }
+    ]
+  }
+]

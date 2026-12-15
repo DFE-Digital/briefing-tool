@@ -72,8 +72,9 @@ internal static class TrustTables
 
     private static readonly string[] ReportCardGrades = ["Exceptional", "Strong standard", "Expected standard", "Needs attention", "Urgent improvement"];
 
-    // The template's measures for the Other KS2 and Other KS4 tables, in its order; every other measure the records give
-    // for the current year follows them. A path is the keys under key_stage_2_measure or key_stage_4_measure.
+    // The template's measures for the Other KS2 and Other KS4 tables, in its order. The KS2 table has only these; in the
+    // KS4 table every other measure the records give for the current year follows them. A path is the keys under
+    // key_stage_2_measure or key_stage_4_measure.
     private static readonly string[][] Ks2Listed =
     [
         [ExpectedStandard, "grammar_punctuation_spelling", AllPupils],
@@ -81,6 +82,7 @@ internal static class TrustTables
         [ExpectedStandard, "writing", AllPupils],
         [ExpectedStandard, "maths", AllPupils],
         [ExpectedStandard, "science", AllPupils],
+        [ExpectedStandard, "reading_writing_maths", "disadvantaged_pupils"],
     ];
 
     private static readonly string[][] Ks4Listed =
@@ -201,8 +203,8 @@ internal static class TrustTables
     }
 
     /// <summary>
-    /// Reading, writing and maths combined, for the current and previous year, with the national average; the local
-    /// authority figures are a note under it.
+    /// Reading, writing and maths combined, for the current and previous year; the local authority and national figures
+    /// are a second table under it.
     /// </summary>
     public static string? Ks2ReadingWritingMaths(IReadOnlyList<Academy> academies)
     {
@@ -215,8 +217,8 @@ internal static class TrustTables
     }
 
     /// <summary>
-    /// Every other KS2 measure the records give for the current year - the template's first - with the national
-    /// average; the local authority figures are a note under it.
+    /// The template's other KS2 measures for the current year: GPS, reading, writing, maths, science, and reading, writing
+    /// and maths for disadvantaged pupils; the local authority and national figures are a second table under it.
     /// </summary>
     public static string? Ks2OtherMeasures(IReadOnlyList<Academy> academies)
     {
@@ -224,12 +226,12 @@ internal static class TrustTables
         if (results.Academies.Count == 0)
             return null;
 
-        return MeasureTable(results, Measures(results, Ks2Listed, Ks2Main));
+        return MeasureTable(results, [.. Ks2Listed.Select(path => (path, MeasureLabel(path)))]);
     }
 
     /// <summary>
-    /// Attainment 8, for the current and previous year, with the national average; the local authority figures are a
-    /// note under it.
+    /// Attainment 8, for the current and previous year; the local authority and national figures are a second table
+    /// under it.
     /// </summary>
     public static string? Ks4Attainment8(IReadOnlyList<Academy> academies)
     {
@@ -241,8 +243,8 @@ internal static class TrustTables
     }
 
     /// <summary>
-    /// Every other KS4 measure the records give for the current year - the template's first - with the national
-    /// average; the local authority figures are a note under it.
+    /// Every other KS4 measure the records give for the current year - the template's first; the local authority and
+    /// national figures are a second table under it.
     /// </summary>
     public static string? Ks4OtherMeasures(IReadOnlyList<Academy> academies)
     {
@@ -507,7 +509,7 @@ internal static class TrustTables
                     continue;
 
                 foreach (var year in document.RootElement.EnumerateObject().Where(year => year.Value.ValueKind == JsonValueKind.Object))
-                    years.TryAdd(year.Name, year.Value.Clone());
+                    years.TryAdd(YearName(year.Name), year.Value.Clone());
             }
             catch (JsonException)
             {
@@ -556,8 +558,7 @@ internal static class TrustTables
         var rows = results.Academies
             .Select(academy => (IReadOnlyList<string>)[academy.Academy.Name, .. years.Select(year => Value(academy.Value(year, [.. path, School])))])
             .ToList();
-        rows.AddRange(NationalRow(results, figures));
-        return WithNote(Table(["Results", .. years], rows), LocalAuthorityNote(results, figures, (i, value) => $"{value} ({years[i]})", suffix: null));
+        return WithComparison(Table(["Results", .. years], rows), ComparisonTable(results, figures, years));
     }
 
     private static string? MeasureTable(KeyStageResults results, List<(string[] Path, string Label)> measures)
@@ -567,34 +568,28 @@ internal static class TrustTables
         var rows = results.Academies
             .Select(academy => (IReadOnlyList<string>)[academy.Academy.Name, .. measures.Select(measure => Value(academy.Value(results.Current, [.. measure.Path, School])))])
             .ToList();
-        rows.AddRange(NationalRow(results, figures));
-        return WithNote(Table(["Results", .. measures.Select(measure => $"{measure.Label} {results.Current}")], rows),
-            LocalAuthorityNote(results, figures, (i, value) => $"{measures[i].Label} {value}", suffix: $" ({results.Current})"));
+        string[] headings = [.. measures.Select(measure => $"{measure.Label} {results.Current}")];
+        return WithComparison(Table(["Results", .. headings], rows), ComparisonTable(results, figures, headings));
     }
 
-    private static string? WithNote(string? table, string? note) => table is null || note is null ? table : $"{table}\n\n{note}";
+    private static string? WithComparison(string? table, string? comparison)
+        => table is null || comparison is null ? table : $"{table}\n\n{comparison}";
 
-    // Local authority figures as a note under the table rather than rows, as they vary by local authority: each
-    // local authority with every figure its academies' records give, each figure from the first academy that gives it.
-    private static string? LocalAuthorityNote(KeyStageResults results,
-        Func<(Academy Academy, Func<string, string?[], string?> Value), string, List<string?>> figures, Func<int, string, string> describe, string? suffix)
+    // The local authority and national figures in their own table, under the academies' own: a row for each local
+    // authority its academies' records give a figure for, each figure from the first academy there that gives it, then
+    // the national row. None when no academy gives any of them.
+    private static string? ComparisonTable(KeyStageResults results,
+        Func<(Academy Academy, Func<string, string?[], string?> Value), string, List<string?>> figures, IReadOnlyList<string> headings)
     {
-        var parts = new List<string>();
-        foreach (var authority in results.Academies
+        var rows = results.Academies
             .GroupBy(academy => academy.Academy.Field("local_authority_name") ?? NotAvailable, StringComparer.OrdinalIgnoreCase)
-            .OrderBy(group => group.Key, StringComparer.OrdinalIgnoreCase))
-        {
-            var given = (CombineGiven(authority.Select(academy => figures(academy, LocalAuthority))) ?? [])
-                .Select((value, i) => value is null ? null : describe(i, value))
-                .OfType<string>()
-                .ToList();
-            if (given.Count > 0)
-                parts.Add($"{authority.Key}: {string.Join(", ", given)}{suffix}");
-        }
-
-        return parts.Count == 0
-            ? null
-            : $"Note: local authority figures are not included as rows because they vary by local authority. {string.Join("; ", parts)}.";
+            .OrderBy(authority => authority.Key, StringComparer.OrdinalIgnoreCase)
+            .Select(authority => (Name: authority.Key, Figures: CombineGiven(authority.Select(academy => figures(academy, LocalAuthority)))))
+            .Where(authority => authority.Figures?.Any(value => value is not null) == true)
+            .Select(authority => (IReadOnlyList<string>)[authority.Name, .. authority.Figures!.Select(Value)])
+            .ToList();
+        rows.AddRange(NationalRow(results, figures));
+        return Table(["Local and national", .. headings], rows);
     }
 
     // The national row, each figure from the first academy that gives it; none when no academy gives any of its figures.
@@ -620,6 +615,13 @@ internal static class TrustTables
 
         return combined;
     }
+
+    // The records give a year as "2024/25" or as "202425"; both are read as "2024/25".
+    private static string YearName(string key)
+        => key.Length == 6 && key.All(char.IsAsciiDigit)
+           && (int.Parse(key[..4], CultureInfo.InvariantCulture) + 1) % 100 == int.Parse(key[4..], CultureInfo.InvariantCulture)
+            ? $"{key[..4]}/{key[4..]}"
+            : key;
 
     private static string Previous(string year)
         => year.Length == 7 && year[4] == '/' && int.TryParse(year[..4], NumberStyles.None, CultureInfo.InvariantCulture, out var start)

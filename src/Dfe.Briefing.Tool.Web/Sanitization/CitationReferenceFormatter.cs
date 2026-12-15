@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 namespace Dfe.Briefing.Tool.Web.Sanitization;
 
 /// <summary>
-/// Collects distinct sources cited in a Markdown document into a numbered "References" list, replacing each inline occurrence with a link to its entry.
+/// Collects distinct sources cited in a Markdown document into a numbered "References" list at the end, taking each citation out of the text.
 /// </summary>
 public static partial class CitationReferenceFormatter
 {
@@ -16,7 +16,7 @@ public static partial class CitationReferenceFormatter
     /// </summary>
     /// <param name="markdown">The Markdown content containing source citations and web addresses.</param>
     /// <param name="referenceIdPrefix">The prefix used for generated reference element identifiers.</param>
-    /// <returns>The Markdown content with citations replaced by reference links and a References section appended.</returns>
+    /// <returns>The Markdown content with its citations taken out and a References section appended.</returns>
     public static string CollectReferences(string markdown, string referenceIdPrefix = DefaultReferenceIdPrefix)
     {
         var references = new List<string>();
@@ -26,7 +26,7 @@ public static partial class CitationReferenceFormatter
             return WebAddresses.WithSchemes(markdown);
 
         var items = references.Select((reference, index) => $"""<li id="{referenceIdPrefix}-{index + 1}">{reference}</li>""");
-        return $"{WebAddresses.WithSchemes(GroupCitations(withMarkers, referenceIdPrefix))}\n\n## References\n\n<ol>\n{string.Join('\n', items)}\n</ol>\n";
+        return $"{WebAddresses.WithSchemes(RemoveCitations(withMarkers))}\n\n## References\n\n<ol>\n{string.Join('\n', items)}\n</ol>\n";
     }
 
     /// <summary>
@@ -53,29 +53,28 @@ public static partial class CitationReferenceFormatter
         });
     }
 
-    // Placeholders for a citation's reference number, so citations side by side can be found and grouped.
+    // Placeholders for a citation's reference number, so citations side by side can be found and taken out together.
     private const char MarkerStart = '';
     private const char MarkerEnd = '';
 
+    // Where a run of citations was taken out, so the space before it goes too.
+    private const char Removed = '\u0001';
+
     /// <summary>
-    /// Groups citation markers and replaces them with linked references.
+    /// Takes each run of citation markers out of the text, with the space before it: the sources are listed under
+    /// References at the end, so the text reads without numbers.
     /// </summary>
     /// <param name="text">The text containing citation markers.</param>
-    /// <param name="referenceIdPrefix">The prefix used to construct citation reference IDs.</param>
-    /// <returns>The text with grouped citations replaced by linked references.</returns>
-    private static string GroupCitations(string text, string referenceIdPrefix)
-        => CitationGroupRegex().Replace(text, group =>
-        {
-            var numbers = MarkerRegex().Matches(group.Value).Select(marker => int.Parse(marker.Groups["n"].Value, System.Globalization.CultureInfo.InvariantCulture)).Distinct();
-            return "(" + string.Join(", ", numbers.Select(n => $"""<a href="#{referenceIdPrefix}-{n}">{n}</a>""")) + ")";
-        });
+    /// <returns>The text without its citations.</returns>
+    private static string RemoveCitations(string text)
+        => SpaceBeforeRemovedRegex().Replace(CitationGroupRegex().Replace(text, Removed.ToString()), string.Empty);
+
+    [GeneratedRegex(@"[ \t]*\u0001")]
+    private static partial Regex SpaceBeforeRemovedRegex();
 
     // One citation, or a bracketed run of them, then any more separated by spaces, commas or semicolons.
     [GeneratedRegex(@"(?:\(\s*\d+(?:[\s,;]+\d+)*\s*\)|\d+)(?:[ \t,;]*(?:\(\s*\d+(?:[\s,;]+\d+)*\s*\)|\d+))*")]
     private static partial Regex CitationGroupRegex();
-
-    [GeneratedRegex(@"(?<n>\d+)")]
-    private static partial Regex MarkerRegex();
 
     /// <summary>
     /// Converts names followed by web addresses into Markdown links.

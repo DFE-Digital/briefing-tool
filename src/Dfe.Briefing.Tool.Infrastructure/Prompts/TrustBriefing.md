@@ -11,15 +11,15 @@ Trust template - return the briefing in this layout:
 # The trust's name, in title case (for example "Chorus Education Trust")
 
 ## Trust overview
-One paragraph: the trust's type and status, its TRN and the date it was established; its registered address and its website; how many academies it has, split by phase and by local authority, taken from the Academy counts; its total capacity and number of pupils on roll, as the trust record gives them; and any academies due to join. Name no people here - they go under Governance - and list no academies here - they go under Academies in the trust.
+One paragraph: the trust's type and status, its TRN and the date it was established; its registered address; how many academies it has, split by phase and by local authority, taken from the Academy counts; and any academies due to join. Name no people here - they go under Governance - and list no academies here - they go under Academies in the trust.
 
 ## Governance
 •	One bullet for each leader the record names in the following roles: chair of trustees, chief financial officer, accounting officer - with the role, the name and the appointment date, and the term end date where given. If one person holds two roles, give them one bullet naming both roles.
 
-If the records give none of these people, leave the whole section out, heading included.
+If the records give none of these people (for example, the trust record has no governance details), leave the whole section out, heading included.
 
 ## Academies in the trust
-The heading only: the list of academies is added under it.
+Don't write this section: the heading and the list of academies are added automatically.
 
 ## Ofsted findings
 
@@ -53,7 +53,7 @@ Leave this out if no academy's latest inspection was graded. Otherwise, one sent
 Leave this out if no academy's latest inspection was a report card. Otherwise, one sentence introducing the table of each academy's latest report card inspection, citing the records.
 
 ## KS2 summary
-Only include this section if at least one academy has KS2 results. Use only academies with KS2 results; do not mention academies without them.
+Only include this section if at least one academy has KS2 results; otherwise leave the whole section out, heading included, and don't say it's left out. Use only academies with KS2 results; do not mention academies without them.
 
 Use the most recent academic year in the records as the current year, and the year before it as the previous year.
 
@@ -62,12 +62,12 @@ Start the section, before its first sub-heading, with one or two sentences namin
 ### Reading, writing and maths
 One short paragraph (one or two sentences) giving the broad picture only: the range from lowest to highest, giving both figures and naming those academies, and any academy whose result is clearly apart from the rest. Do not repeat every figure; the table shows them.
 
-Then one sentence introducing the table of each academy's reading, writing and maths result for all pupils, for the current and previous year, with the national figures, citing the records. The local authority figures are added as a note under the table - never write that note yourself.
+Then one sentence introducing the table of each academy's reading, writing and maths result for all pupils, for the current and previous year, citing the records. The local authority and national figures are added as a second table under it - never write them yourself.
 
 ### Other KS2 measures
 One short paragraph (one or two sentences) giving the broad picture only, for example a measure where results are spread widely, naming the lowest and highest academy with their figures.
 
-Then one sentence introducing the table of each academy's current-year results in GPS, reading, writing, maths, science, and and disadvantaged Reading Writing Maths, with the national figures in the bottom row. The local authority figures are added as a note under the table - never write that note yourself.
+Then one sentence introducing the table of each academy's current-year results in GPS, reading, writing, maths, science, and reading, writing and maths for disadvantaged pupils, citing the records. The local authority and national figures are added as a second table under it - never write them yourself.
 
 Never:
 - say whether a figure is above, below or near another
@@ -79,7 +79,7 @@ Example paragraph (made-up data):
 "In 2024/25, results ranged from 61% at Oak Primary to 82% at Willow Academy, with Birch Primary apart from the rest at 48%."
 
 ## KS4 summary
-Only include this section if at least one academy has KS4 results. Use only academies with KS4 results; do not mention academies without them.
+Only include this section if at least one academy has KS4 results; otherwise leave the whole section out, heading included, and don't say it's left out. Use only academies with KS4 results; do not mention academies without them.
 
 Use the most recent academic year in the records as the current year, and the year before it as the previous year.
 
@@ -88,12 +88,12 @@ Start the section, before its first sub-heading, with one or two sentences namin
 ### Attainment 8
 One short paragraph (one or two sentences) giving the broad picture only: the range from lowest to highest, giving both scores and naming those academies, and any academy whose score is clearly apart from the rest. Do not repeat every figure; the table shows them.
 
-Then one sentence introducing the table of each academy's Attainment 8 score for the current and previous year, with the national figures, citing the records. The local authority figures are added as a note under the table - never write that note yourself.
+Then one sentence introducing the table of each academy's Attainment 8 score for the current and previous year, citing the records. The local authority and national figures are added as a second table under it - never write them yourself.
 
 ### Other KS4 measures
 One short paragraph (one or two sentences) giving the broad picture only, for example a measure where results are spread widely, naming the lowest and highest academy with their figures.
 
-Then one sentence introducing the table of each academy's current-year results for English and maths at grade 5 and above, grades 5 to 9 in maths, English language and English literature, and every other KS4 measure the records give, with the national figures, citing the records. The local authority figures are added as a note under the table - never write that note yourself.
+Then one sentence introducing the table of each academy's current-year results for English and maths at grade 5 and above, grades 5 to 9 in maths, English language and English literature, and every other KS4 measure the records give, citing the records. The local authority and national figures are added as a second table under it - never write them yourself.
 
 - Attainment 8, Progress 8, the EBacc average point score and the Attainment 8 
   English and maths element figures are scores. Write them as plain numbers 
@@ -122,6 +122,8 @@ A written introduction for a view of the pupil population for the whole trust, g
  - eligible for free school meals
  - taking free school meals
  - English not as their first language
+
+If the records give none of these figures, say so in one sentence and leave out the bullets - don't calculate any.
 
 A short, narrative summary covering any commonality and outliers (name the academies with the highest and lowest figure for each measure) at the Trust’s schools. 
 

@@ -1,0 +1,807 @@
+{
+  "establishment_index": {
+    "exampleton-primary-school": {
+      "establishment_urn": "900001",
+      "establishment_name": "Exampleton Primary School",
+      "local_authority_name": "Exampleshire",
+      "associated_trust_name": "Example Learning Trust",
+      "establishment_type": "Academy converter",
+      "phase_of_education": "Primary",
+      "open_date": "2015-09-01",
+      "date_joined_trust": "2015-09-01",
+      "establishment_age_range": "4 to 11",
+      "school_capacity": "420",
+      "number_on_roll": "431",
+      "linked_to_diocese": "Not applicable",
+      "parliamentary_constituency": "Exampleton North",
+      "mp_name": "Robin Madeup",
+      "establishment_address": "1 School Lane, Exampleton, ZZ99 1AA",
+      "establishment_website": "www.exampleton-primary.example.org",
+      "ofsted_all_inspections": {
+        "2023-04-20": {
+          "inspection_details": {
+            "category_of_concern": "None",
+            "inspection_start_date": "2023-03-14",
+            "relative_to_joining_trust_date": "inspection completed after joining trust",
+            "inspection_type": "full",
+            "ofsted_system": "old",
+            "overall_effectiveness": "Requires improvement",
+            "quality_of_education": "Requires improvement",
+            "behaviour_and_attitudes": "Good",
+            "personal_development": "Good",
+            "effective_leadership_and_management": "Requires improvement",
+            "early_years_provision": "Good",
+            "publication_date": "2023-04-20",
+            "safeguarding_is_effective": "Yes"
+          }
+        },
+        "2018-06-28": {
+          "inspection_details": {
+            "category_of_concern": "None",
+            "inspection_start_date": "2018-05-22",
+            "relative_to_joining_trust_date": "inspection completed after joining trust",
+            "inspection_type": "full",
+            "ofsted_system": "old",
+            "overall_effectiveness": "Good",
+            "quality_of_education": "Good",
+            "behaviour_and_attitudes": "Good",
+            "personal_development": "Good",
+            "effective_leadership_and_management": "Good",
+            "early_years_provision": "Good",
+            "publication_date": "2018-06-28",
+            "safeguarding_is_effective": "Yes"
+          }
+        }
+      },
+      "ks2_performance_latest": {
+        "202425": {
+          "key_stage_2_measure": {
+            "expected_standard": {
+              "reading": { "all_pupils": { "local_authority": "74.9%", "national": "75.0%", "school": "72%" } },
+              "writing": { "all_pupils": { "local_authority": "71.8%", "national": "72.2%", "school": "69%" } },
+              "maths": { "all_pupils": { "local_authority": "73.5%", "national": "73.6%", "school": "70%" } },
+              "reading_writing_maths": { "all_pupils": { "local_authority": "60.2%", "national": "61%", "school": "58%" } },
+              "grammar_punctuation_spelling": { "all_pupils": { "local_authority": "73.1%", "national": "72.8%", "school": "74%" } }
+            }
+          }
+        }
+      },
+      "attendance_latest": {
+        "pct_authorised_absence": "4.6%",
+        "pct_illness_absence": "3.2%",
+        "pct_overall_absence": "6.1%",
+        "pct_persistent_absence": "17.0%",
+        "pct_severe_absence": "1.1%",
+        "pct_unauthorised_absence": "1.5%"
+      },
+      "socio_economic_latest": {
+        "ehcp_needs_pupil_count": { "All pupils": 9 },
+        "enfl_pct": "9.6%",
+        "fsm_eligible_pct": "21.7%",
+        "fsm_taking_pct": "19.0%",
+        "sen_support_needs_pupil_count": { "All pupils": 53 }
+      }
+    },
+    "example-valley-academy": {
+      "establishment_urn": "900002",
+      "establishment_name": "Example Valley Academy",
+      "local_authority_name": "Exampleshire",
+      "associated_trust_name": "Example Learning Trust",
+      "establishment_type": "Academy converter",
+      "phase_of_education": "Secondary",
+      "open_date": "2016-01-01",
+      "date_joined_trust": "2016-01-01",
+      "establishment_age_range": "11 to 18",
+      "school_capacity": "1200",
+      "number_on_roll": "1104",
+      "linked_to_diocese": "Not applicable",
+      "parliamentary_constituency": "Exampleton North",
+      "mp_name": "Robin Madeup",
+      "establishment_address": "5 Valley Road, Exampleton, ZZ99 3CC",
+      "establishment_website": "www.example-valley.example.org",
+      "ofsted_all_inspections": {
+        "2026-03-03": {
+          "inspection_details": {
+            "achievement": "Expected standard",
+            "attendance_and_behaviour": "Expected standard",
+            "category_of_concern": "None",
+            "curriculum_and_teaching": "Strong standard",
+            "inclusion": "Expected standard",
+            "inspection_start_date": "2026-01-27",
+            "relative_to_joining_trust_date": "inspection started after joining trust",
+            "leadership_and_governance": "Expected standard",
+            "ofsted_system": "report_cards",
+            "personal_development_and_wellbeing": "Strong standard",
+            "post_16_provision_where_applicable": "Expected standard",
+            "publication_date": "2026-03-03",
+            "safeguarding_standards": "Met"
+          }
+        },
+        "2023-01-12": {
+          "inspection_details": {
+            "category_of_concern": "None",
+            "inspection_start_date": "2022-11-28",
+            "relative_to_joining_trust_date": "inspection completed after joining trust",
+            "inspection_type": "full",
+            "ofsted_system": "old",
+            "overall_effectiveness": "Good",
+            "quality_of_education": "Good",
+            "behaviour_and_attitudes": "Good",
+            "personal_development": "Good",
+            "effective_leadership_and_management": "Good",
+            "publication_date": "2023-01-12",
+            "safeguarding_is_effective": "Yes",
+            "sixth_form_provision": "Good"
+          }
+        },
+        "2017-02-20": {
+          "inspection_details": {
+            "category_of_concern": "None",
+            "inspection_start_date": "2017-01-17",
+            "relative_to_joining_trust_date": "inspection completed after joining trust",
+            "inspection_type": "full",
+            "ofsted_system": "old",
+            "overall_effectiveness": "Good",
+            "quality_of_education": "Good",
+            "behaviour_and_attitudes": "Good",
+            "personal_development": "Good",
+            "effective_leadership_and_management": "Good",
+            "publication_date": "2017-02-20",
+            "safeguarding_is_effective": "Yes"
+          }
+        }
+      },
+      "ks4_performance_latest": {
+        "202324": {
+          "key_stage_4_measure": {
+            "5_to_9_percent": {
+              "eng_lang_5_to_9_pct": { "school": "52.1%" },
+              "eng_lit_5_to_9_pct": { "school": "49.0%" },
+              "maths_5_to_9_pct": { "school": "45.3%" }
+            },
+            "attainment8_average": {
+              "ebacc_average": { "local_authority": "12.5", "national": "13.4", "school": "12.8" },
+              "eng_average": { "local_authority": "9.9", "national": "9.8", "school": "9.6" },
+              "mat_average": { "local_authority": "9.0", "national": "9.1", "school": "8.9" },
+              "total_average": { "local_authority": "45.1", "national": "45.9", "school": "46.2" }
+            },
+            "engmath_95_percent": {
+              "engmath_95_percent": { "local_authority": "43.2%", "national": "45.9%", "school": "44%" }
+            }
+          }
+        }
+      },
+      "attendance_latest": {
+        "pct_authorised_absence": "5.1%",
+        "pct_illness_absence": "3.4%",
+        "pct_overall_absence": "7.2%",
+        "pct_persistent_absence": "20.4%",
+        "pct_severe_absence": "1.9%",
+        "pct_unauthorised_absence": "2.1%"
+      },
+      "socio_economic_latest": {
+        "ehcp_needs_pupil_count": { "All pupils": 21 },
+        "enfl_pct": "11.2%",
+        "fsm_eligible_pct": "24.8%",
+        "fsm_taking_pct": "22.1%",
+        "sen_support_needs_pupil_count": { "All pupils": 142 }
+      }
+    },
+    "example-meadow-primary": {
+      "establishment_urn": "900032",
+      "establishment_name": "Example Meadow Primary",
+      "local_authority_name": "Exampleshire",
+      "associated_trust_name": "Example Learning Trust",
+      "establishment_type": "Free schools",
+      "phase_of_education": "Primary",
+      "open_date": "2024-09-01",
+      "date_joined_trust": "2024-09-01",
+      "establishment_age_range": "4 to 11",
+      "school_capacity": "210",
+      "number_on_roll": "96",
+      "linked_to_diocese": "Not applicable",
+      "parliamentary_constituency": "Exampleton South",
+      "mp_name": "Jamie Madeup",
+      "establishment_address": "3 Meadow Close, Exampleton, ZZ99 4DD",
+      "establishment_website": "www.example-meadow.example.org",
+      "attendance_latest": {
+        "pct_authorised_absence": "3.9%",
+        "pct_illness_absence": "2.7%",
+        "pct_overall_absence": "5.0%",
+        "pct_persistent_absence": "13.5%",
+        "pct_severe_absence": "0.6%",
+        "pct_unauthorised_absence": "1.1%"
+      }
+    },
+    "example-ridge-academy": {
+      "establishment_urn": "900031",
+      "establishment_name": "Example Ridge Academy",
+      "local_authority_name": "Exampleshire",
+      "associated_trust_name": "Example Learning Trust",
+      "establishment_type": "Academy sponsor led",
+      "phase_of_education": "Secondary",
+      "open_date": "2019-04-01",
+      "date_joined_trust": "2019-04-01",
+      "establishment_age_range": "11 to 16",
+      "school_capacity": "1050",
+      "number_on_roll": "1012",
+      "linked_to_diocese": "Not applicable",
+      "parliamentary_constituency": "Exampleton South",
+      "mp_name": "Jamie Madeup",
+      "establishment_address": "8 Ridge Way, Exampleton, ZZ99 5EE",
+      "establishment_website": "www.example-ridge.example.org",
+      "ofsted_all_inspections": {
+        "2026-01-20": {
+          "inspection_details": {
+            "achievement": "Needs attention",
+            "attendance_and_behaviour": "Expected standard",
+            "category_of_concern": "None",
+            "curriculum_and_teaching": "Expected standard",
+            "inclusion": "Expected standard",
+            "inspection_start_date": "2025-12-02",
+            "relative_to_joining_trust_date": "inspection started after joining trust",
+            "leadership_and_governance": "Expected standard",
+            "ofsted_system": "report_cards",
+            "personal_development_and_wellbeing": "Strong standard",
+            "publication_date": "2026-01-20",
+            "safeguarding_standards": "Met"
+          }
+        }
+      },
+      "ks4_performance_latest": {
+        "202425": {
+          "key_stage_4_measure": {
+            "attainment8_average": {
+              "total_average": { "local_authority": "46.0", "national": "46.1", "school": "44.8" }
+            },
+            "engmath_95_percent": {
+              "engmath_95_percent": { "local_authority": "43.5%", "national": "46%", "school": "41.2%" }
+            }
+          }
+        }
+      },
+      "attendance_latest": {
+        "pct_authorised_absence": "5.8%",
+        "pct_illness_absence": "3.9%",
+        "pct_overall_absence": "8.0%",
+        "pct_persistent_absence": "23.1%",
+        "pct_severe_absence": "2.4%",
+        "pct_unauthorised_absence": "2.2%"
+      }
+    },
+    "example-brook-special-school": {
+      "establishment_urn": "900003",
+      "establishment_name": "Example Brook Special School",
+      "local_authority_name": "Exampleshire",
+      "establishment_type": "Community special school",
+      "phase_of_education": "Not applicable",
+      "open_date": "1998-09-01",
+      "establishment_age_range": "3 to 19",
+      "school_capacity": "120",
+      "number_on_roll": "118",
+      "linked_to_diocese": "Not applicable",
+      "parliamentary_constituency": "Exampleton North",
+      "mp_name": "Robin Madeup",
+      "establishment_address": "7 Brook Lane, Exampleton, ZZ99 6FF",
+      "establishment_website": "www.example-brook.example.org",
+      "ofsted_all_inspections": {
+        "2026-04-14": {
+          "inspection_details": {
+            "achievement": "Expected standard",
+            "attendance_and_behaviour": "Strong standard",
+            "category_of_concern": "None",
+            "curriculum_and_teaching": "Strong standard",
+            "inclusion": "Exceptional",
+            "inspection_start_date": "2026-03-10",
+            "leadership_and_governance": "Strong standard",
+            "ofsted_system": "report_cards",
+            "personal_development_and_wellbeing": "Strong standard",
+            "post_16_provision_where_applicable": "Strong standard",
+            "publication_date": "2026-04-14",
+            "safeguarding_standards": "Met"
+          }
+        },
+        "2024-07-11": {
+          "inspection_details": {
+            "category_of_concern": "None",
+            "inspection_start_date": "2024-06-05",
+            "inspection_type": "full",
+            "ofsted_system": "old",
+            "overall_effectiveness": "Outstanding",
+            "quality_of_education": "Outstanding",
+            "behaviour_and_attitudes": "Outstanding",
+            "personal_development": "Outstanding",
+            "effective_leadership_and_management": "Outstanding",
+            "publication_date": "2024-07-11",
+            "safeguarding_is_effective": "Yes"
+          }
+        },
+        "2020-01-09": {
+          "inspection_details": {
+            "category_of_concern": "None",
+            "inspection_start_date": "2019-11-12",
+            "inspection_type": "full",
+            "ofsted_system": "old",
+            "overall_effectiveness": "Good",
+            "quality_of_education": "Good",
+            "behaviour_and_attitudes": "Good",
+            "personal_development": "Good",
+            "effective_leadership_and_management": "Good",
+            "publication_date": "2020-01-09",
+            "safeguarding_is_effective": "Yes"
+          }
+        }
+      },
+      "ks2_performance_latest": {
+        "202425": {
+          "key_stage_2_measure": {
+            "expected_standard": {
+              "reading_writing_maths": { "all_pupils": { "local_authority": "60.2%", "national": "61%", "school": "0%" } }
+            }
+          }
+        }
+      },
+      "ks4_performance_latest": {
+        "202425": {
+          "key_stage_4_measure": {
+            "attainment8_average": {
+              "total_average": { "local_authority": "45.1", "national": "46.1", "school": "6.4" }
+            }
+          }
+        }
+      },
+      "attendance_latest": {
+        "pct_authorised_absence": "7.7%",
+        "pct_illness_absence": "5.2%",
+        "pct_overall_absence": "9.8%",
+        "pct_persistent_absence": "26.0%",
+        "pct_severe_absence": "2.9%",
+        "pct_unauthorised_absence": "2.1%"
+      },
+      "socio_economic_latest": {
+        "ehcp_needs_pupil_count": { "All pupils": 118 },
+        "enfl_pct": "1.7%",
+        "fsm_eligible_pct": "39.4%",
+        "fsm_taking_pct": "34.0%",
+        "sen_support_needs_pupil_count": { "All pupils": 3 }
+      }
+    },
+    "example-oak-special-academy": {
+      "establishment_urn": "900021",
+      "establishment_name": "Example Oak Special Academy",
+      "local_authority_name": "Exampleshire",
+      "associated_trust_name": "Example Oak Trust",
+      "establishment_type": "Academy special converter",
+      "phase_of_education": "Not applicable",
+      "open_date": "2017-09-01",
+      "date_joined_trust": "2017-09-01",
+      "establishment_age_range": "4 to 19",
+      "school_capacity": "140",
+      "number_on_roll": "137",
+      "linked_to_diocese": "Not applicable",
+      "parliamentary_constituency": "Exampleton South",
+      "mp_name": "Jamie Madeup",
+      "establishment_address": "4 Oak Avenue, Exampleton, ZZ99 7GG",
+      "establishment_website": "www.example-oak.example.org",
+      "ofsted_all_inspections": {
+        "2026-02-10": {
+          "inspection_details": {
+            "achievement": "Expected standard",
+            "attendance_and_behaviour": "Strong standard",
+            "category_of_concern": "None",
+            "curriculum_and_teaching": "Expected standard",
+            "inclusion": "Strong standard",
+            "inspection_start_date": "2026-01-13",
+            "relative_to_joining_trust_date": "inspection started after joining trust",
+            "leadership_and_governance": "Expected standard",
+            "ofsted_system": "report_cards",
+            "personal_development_and_wellbeing": "Strong standard",
+            "post_16_provision_where_applicable": "Expected standard",
+            "publication_date": "2026-02-10",
+            "safeguarding_standards": "Met"
+          }
+        }
+      },
+      "ks2_performance_latest": {
+        "202425": {
+          "key_stage_2_measure": {
+            "expected_standard": {
+              "reading_writing_maths": { "all_pupils": { "local_authority": "60.2%", "national": "61%", "school": "4%" } }
+            }
+          }
+        }
+      },
+      "ks4_performance_latest": {
+        "202425": {
+          "key_stage_4_measure": {
+            "attainment8_average": {
+              "total_average": { "local_authority": "45.1", "national": "46.1", "school": "11.3" }
+            }
+          }
+        }
+      },
+      "attendance_latest": {
+        "pct_authorised_absence": "6.6%",
+        "pct_illness_absence": "4.8%",
+        "pct_overall_absence": "9.1%",
+        "pct_persistent_absence": "24.3%",
+        "pct_severe_absence": "2.6%",
+        "pct_unauthorised_absence": "2.5%"
+      },
+      "socio_economic_latest": {
+        "ehcp_needs_pupil_count": { "All pupils": 137 },
+        "enfl_pct": "3.6%",
+        "fsm_eligible_pct": "41.6%",
+        "fsm_taking_pct": "37.2%",
+        "sen_support_needs_pupil_count": { "All pupils": 0 }
+      }
+    },
+    "example-birch-school": {
+      "establishment_urn": "900022",
+      "establishment_name": "Example Birch School",
+      "local_authority_name": "Exampleshire",
+      "establishment_type": "Foundation special school",
+      "phase_of_education": "Not applicable",
+      "open_date": "2003-09-01",
+      "establishment_age_range": "5 to 16",
+      "school_capacity": "90",
+      "number_on_roll": "94",
+      "linked_to_diocese": "Not applicable",
+      "parliamentary_constituency": "Exampleton South",
+      "mp_name": "Jamie Madeup",
+      "establishment_address": "6 Birch Road, Exampleton, ZZ99 8HH",
+      "ofsted_all_inspections": {
+        "2026-05-19": {
+          "inspection_details": {
+            "achievement": "Expected standard",
+            "attendance_and_behaviour": "Needs attention",
+            "category_of_concern": "None",
+            "curriculum_and_teaching": "Expected standard",
+            "inclusion": "Strong standard",
+            "inspection_start_date": "2026-04-21",
+            "leadership_and_governance": "Expected standard",
+            "ofsted_system": "report_cards",
+            "personal_development_and_wellbeing": "Expected standard",
+            "publication_date": "2026-05-19",
+            "safeguarding_standards": "Met"
+          }
+        },
+        "2023-06-22": {
+          "inspection_details": {
+            "category_of_concern": "None",
+            "inspection_start_date": "2023-05-16",
+            "inspection_type": "full",
+            "ofsted_system": "old",
+            "overall_effectiveness": "Good",
+            "quality_of_education": "Good",
+            "behaviour_and_attitudes": "Good",
+            "personal_development": "Good",
+            "effective_leadership_and_management": "Good",
+            "publication_date": "2023-06-22",
+            "safeguarding_is_effective": "Yes"
+          }
+        },
+        "2019-04-11": {
+          "inspection_details": {
+            "category_of_concern": "None",
+            "inspection_start_date": "2019-03-05",
+            "inspection_type": "full",
+            "ofsted_system": "old",
+            "overall_effectiveness": "Requires improvement",
+            "quality_of_education": "Requires improvement",
+            "behaviour_and_attitudes": "Good",
+            "personal_development": "Good",
+            "effective_leadership_and_management": "Requires improvement",
+            "publication_date": "2019-04-11",
+            "safeguarding_is_effective": "Yes"
+          }
+        }
+      },
+      "attendance_latest": {
+        "pct_authorised_absence": "8.1%",
+        "pct_illness_absence": "5.5%",
+        "pct_overall_absence": "10.4%",
+        "pct_persistent_absence": "28.2%",
+        "pct_severe_absence": "3.1%",
+        "pct_unauthorised_absence": "2.3%"
+      }
+    },
+    "example-hill-academy": {
+      "establishment_urn": "900005",
+      "establishment_name": "Example Hill Academy",
+      "local_authority_name": "Exampleshire",
+      "associated_trust_name": "Example Hill Trust",
+      "establishment_type": "Academy converter",
+      "phase_of_education": "Secondary",
+      "open_date": "2012-08-01",
+      "date_joined_trust": "2012-08-01",
+      "establishment_age_range": "11 to 18",
+      "school_capacity": "1500",
+      "number_on_roll": "1478",
+      "linked_to_diocese": "Not applicable",
+      "parliamentary_constituency": "Exampleton North",
+      "mp_name": "Robin Madeup",
+      "establishment_address": "9 Hill Top, Exampleton, ZZ99 9JJ",
+      "establishment_website": "www.example-hill.example.org",
+      "ofsted_all_inspections": {
+        "2026-10-20": {
+          "inspection_details": {
+            "achievement": "Exceptional",
+            "attendance_and_behaviour": "Strong standard",
+            "category_of_concern": "None",
+            "curriculum_and_teaching": "Strong standard",
+            "inclusion": "Expected standard",
+            "inspection_start_date": "2026-09-15",
+            "relative_to_joining_trust_date": "inspection started after joining trust",
+            "leadership_and_governance": "Strong standard",
+            "ofsted_system": "report_cards",
+            "personal_development_and_wellbeing": "Strong standard",
+            "post_16_provision_where_applicable": "Strong standard",
+            "publication_date": "2026-10-20",
+            "safeguarding_standards": "Met"
+          }
+        },
+        "2024-06-13": {
+          "inspection_details": {
+            "category_of_concern": "None",
+            "inspection_start_date": "2024-05-08",
+            "relative_to_joining_trust_date": "inspection completed after joining trust",
+            "inspection_type": "full",
+            "ofsted_system": "old",
+            "overall_effectiveness": "Outstanding",
+            "quality_of_education": "Outstanding",
+            "behaviour_and_attitudes": "Outstanding",
+            "personal_development": "Outstanding",
+            "effective_leadership_and_management": "Outstanding",
+            "publication_date": "2024-06-13",
+            "safeguarding_is_effective": "Yes"
+          }
+        }
+      },
+      "ks4_performance_latest": {
+        "202425": {
+          "key_stage_4_measure": {
+            "attainment8_average": {
+              "total_average": { "local_authority": "45.1", "national": "46.1", "school": "72.4" }
+            },
+            "engmath_95_percent": {
+              "engmath_95_percent": { "local_authority": "43.5%", "national": "46%", "school": "81%" }
+            }
+          }
+        }
+      },
+      "attendance_latest": {
+        "pct_authorised_absence": "3.4%",
+        "pct_illness_absence": "2.5%",
+        "pct_overall_absence": "4.2%",
+        "pct_persistent_absence": "11.0%",
+        "pct_severe_absence": "0.5%",
+        "pct_unauthorised_absence": "0.8%"
+      }
+    },
+    "example-fell-academy": {
+      "establishment_urn": "900041",
+      "establishment_name": "Example Fell Academy",
+      "local_authority_name": "Westexampleshire",
+      "associated_trust_name": "Example Upland Trust",
+      "establishment_type": "Academy converter",
+      "phase_of_education": "Secondary",
+      "open_date": "2018-09-01",
+      "date_joined_trust": "2018-09-01",
+      "establishment_age_range": "11 to 16",
+      "school_capacity": "900",
+      "number_on_roll": "874",
+      "ofsted_all_inspections": {
+        "2026-03-31": {
+          "inspection_details": {
+            "achievement": "Strong standard",
+            "attendance_and_behaviour": "Expected standard",
+            "category_of_concern": "None",
+            "curriculum_and_teaching": "Expected standard",
+            "inclusion": "Expected standard",
+            "inspection_start_date": "2026-02-24",
+            "relative_to_joining_trust_date": "inspection started after joining trust",
+            "leadership_and_governance": "Expected standard",
+            "ofsted_system": "report_cards",
+            "personal_development_and_wellbeing": "Expected standard",
+            "post_16_provision_where_applicable": "Expected standard",
+            "publication_date": "2026-03-31",
+            "safeguarding_standards": "Met"
+          }
+        },
+        "2024-03-21": {
+          "inspection_details": {
+            "category_of_concern": "None",
+            "inspection_start_date": "2024-02-14",
+            "relative_to_joining_trust_date": "inspection completed after joining trust",
+            "inspection_type": "full",
+            "ofsted_system": "old",
+            "overall_effectiveness": "Good",
+            "quality_of_education": "Good",
+            "behaviour_and_attitudes": "Good",
+            "personal_development": "Good",
+            "effective_leadership_and_management": "Good",
+            "publication_date": "2024-03-21",
+            "safeguarding_is_effective": "Yes"
+          }
+        }
+      },
+      "ks4_performance_latest": {
+        "202425": {
+          "key_stage_4_measure": {
+            "attainment8_average": {
+              "total_average": { "local_authority": "44.2", "national": "46.1", "school": "47.3" }
+            }
+          }
+        }
+      }
+    },
+    "example-crag-academy": {
+      "establishment_urn": "900042",
+      "establishment_name": "Example Crag Academy",
+      "local_authority_name": "Westexampleshire",
+      "associated_trust_name": "Example Upland Trust",
+      "establishment_type": "Academy sponsor led",
+      "phase_of_education": "Secondary",
+      "open_date": "2020-09-01",
+      "date_joined_trust": "2020-09-01",
+      "establishment_age_range": "11 to 18",
+      "school_capacity": "1100",
+      "number_on_roll": "1063",
+      "ofsted_all_inspections": {
+        "2026-07-14": {
+          "inspection_details": {
+            "achievement": "Expected standard",
+            "attendance_and_behaviour": "Expected standard",
+            "category_of_concern": "None",
+            "curriculum_and_teaching": "Expected standard",
+            "inclusion": "Expected standard",
+            "inspection_start_date": "2026-06-09",
+            "relative_to_joining_trust_date": "inspection started after joining trust",
+            "leadership_and_governance": "Expected standard",
+            "ofsted_system": "report_cards",
+            "personal_development_and_wellbeing": "Expected standard",
+            "post_16_provision_where_applicable": "Needs attention",
+            "publication_date": "2026-07-14",
+            "safeguarding_standards": "Met"
+          }
+        },
+        "2023-11-09": {
+          "inspection_details": {
+            "category_of_concern": "None",
+            "inspection_start_date": "2023-10-03",
+            "relative_to_joining_trust_date": "inspection completed after joining trust",
+            "inspection_type": "full",
+            "ofsted_system": "old",
+            "overall_effectiveness": "Good",
+            "quality_of_education": "Good",
+            "behaviour_and_attitudes": "Good",
+            "personal_development": "Good",
+            "effective_leadership_and_management": "Good",
+            "publication_date": "2023-11-09",
+            "safeguarding_is_effective": "Yes"
+          }
+        }
+      },
+      "ks4_performance_latest": {
+        "202425": {
+          "key_stage_4_measure": {
+            "attainment8_average": {
+              "total_average": { "local_authority": "44.2", "national": "46.1", "school": "44.8" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "trust_index": {
+    "example-learning-trust": {
+      "trust_name": "Example Learning Trust",
+      "trust_reference_number": "TR99001",
+      "date_established": "2014-09-01",
+      "number_in_trust": "4",
+      "trust_type": "Multi-academy trust",
+      "group_status": "Open",
+      "trust_address": "10 Trust Street, Exampleton, ZZ99 1TT",
+      "aggregate_demographic": {
+        "free_school_meals": "23.9%",
+        "english_not_first_language": "10.4%",
+        "sen_support": "13.8%"
+      },
+      "trust_establishments_latest_ofsted_inspections": {
+        "Exampleton Primary School (900001)": { "inspection_start_date": "2023-03-14", "ofsted_system": "old", "overall_effectiveness": "Requires improvement" },
+        "Example Valley Academy (900002)": { "inspection_start_date": "2026-01-27", "ofsted_system": "report_cards", "achievement": "Expected standard", "inclusion": "Expected standard", "safeguarding_standards": "Met" },
+        "Example Ridge Academy (900031)": { "inspection_start_date": "2025-12-02", "ofsted_system": "report_cards", "achievement": "Needs attention", "inclusion": "Expected standard", "safeguarding_standards": "Met" },
+        "Example Meadow Primary (900032)": { "ofsted_system": "not inspected" }
+      },
+      "trust_attendance_totals": {
+        "pct_overall_absence": "7.0%",
+        "pct_persistent_absence": "19.8%"
+      },
+      "establishment_socio_economic": {"Exampleton Primary School (900001)": {"socio_economic_latest": {"202526": {"ehcp_needs_pupil_count": {"All pupils": 9}, "enfl_pct": "9.6%", "fsm_eligible_pct": "21.7%", "fsm_taking_pct": "19.0%", "sen_support_needs_pupil_count": {"All pupils": 53}}}}, "Example Valley Academy (900002)": {"socio_economic_latest": {"202526": {"ehcp_needs_pupil_count": {"All pupils": 21}, "enfl_pct": "11.2%", "fsm_eligible_pct": "24.8%", "fsm_taking_pct": "22.1%", "sen_support_needs_pupil_count": {"All pupils": 142}}}}},
+      "establishment_attendance": {"Exampleton Primary School (900001)": {"attendance_latest": {"202425": {"pct_authorised_absence": "4.6%", "pct_illness_absence": "3.2%", "pct_overall_absence": "6.1%", "pct_persistent_absence": "17.0%", "pct_severe_absence": "1.1%", "pct_unauthorised_absence": "1.5%"}}}, "Example Valley Academy (900002)": {"attendance_latest": {"202425": {"pct_authorised_absence": "5.1%", "pct_illness_absence": "3.4%", "pct_overall_absence": "7.2%", "pct_persistent_absence": "20.4%", "pct_severe_absence": "1.9%", "pct_unauthorised_absence": "2.1%"}}}, "Example Ridge Academy (900031)": {"attendance_latest": {"202425": {"pct_authorised_absence": "5.8%", "pct_illness_absence": "3.9%", "pct_overall_absence": "8.0%", "pct_persistent_absence": "23.1%", "pct_severe_absence": "2.4%", "pct_unauthorised_absence": "2.2%"}}}, "Example Meadow Primary (900032)": {"attendance_latest": {"202425": {"pct_authorised_absence": "3.9%", "pct_illness_absence": "2.7%", "pct_overall_absence": "5.0%", "pct_persistent_absence": "13.5%", "pct_severe_absence": "0.6%", "pct_unauthorised_absence": "1.1%"}}}},
+      "trust_establishments_key_stage_performance": {"trust_establishments_key_stage_2_performance": {"Exampleton Primary School (900001)": {"key_stage_2_performance": {"ks2_performance_latest": {"202425": {"key_stage_2_measure": {"expected_standard": {"reading": {"all_pupils": {"local_authority": "74.9%", "national": "75.0%", "school": "72%"}}, "writing": {"all_pupils": {"local_authority": "71.8%", "national": "72.2%", "school": "69%"}}, "maths": {"all_pupils": {"local_authority": "73.5%", "national": "73.6%", "school": "70%"}}, "reading_writing_maths": {"all_pupils": {"local_authority": "60.2%", "national": "61%", "school": "58%"}}, "grammar_punctuation_spelling": {"all_pupils": {"local_authority": "73.1%", "national": "72.8%", "school": "74%"}}}}}}}}}, "trust_establishments_key_stage_4_performance": {"Example Valley Academy (900002)": {"key_stage_4_performance": {"ks4_performance_latest": {"202324": {"key_stage_4_measure": {"5_to_9_percent": {"eng_lang_5_to_9_pct": {"school": "52.1%"}, "eng_lit_5_to_9_pct": {"school": "49.0%"}, "maths_5_to_9_pct": {"school": "45.3%"}}, "attainment8_average": {"ebacc_average": {"local_authority": "12.5", "national": "13.4", "school": "12.8"}, "eng_average": {"local_authority": "9.9", "national": "9.8", "school": "9.6"}, "mat_average": {"local_authority": "9.0", "national": "9.1", "school": "8.9"}, "total_average": {"local_authority": "45.1", "national": "45.9", "school": "46.2"}}, "engmath_95_percent": {"engmath_95_percent": {"local_authority": "43.2%", "national": "45.9%", "school": "44%"}}}}}}}, "Example Ridge Academy (900031)": {"key_stage_4_performance": {"ks4_performance_latest": {"202425": {"key_stage_4_measure": {"attainment8_average": {"total_average": {"local_authority": "46.0", "national": "46.1", "school": "44.8"}}, "engmath_95_percent": {"engmath_95_percent": {"local_authority": "43.5%", "national": "46%", "school": "41.2%"}}}}}}}}},
+      "trust_governance": {
+        "accounting_officer": { "ao_name": "Morgan Madeup", "ao_appt_date": "2021-09-01" },
+        "chair_of_trustees": { "cot_name": "Riley Madeup", "cot_appt_date": "2020-01-15" },
+        "chief_financial_officer": { "cfo_name": "Taylor Madeup", "cfo_appt_date": "2022-04-01" }
+      }
+    },
+    "example-upland-trust": {
+      "trust_name": "Example Upland Trust",
+      "trust_reference_number": "TR99040",
+      "date_established": "2018-09-01",
+      "number_in_trust": "2",
+      "trust_type": "Multi-academy trust",
+      "group_status": "Open",
+      "trust_address": "12 Fell Road, Westexampleshire, ZZ99 2UU",
+      "trust_establishments_latest_ofsted_inspections": {
+        "Example Fell Academy (900041)": { "inspection_start_date": "2026-02-24", "ofsted_system": "report_cards", "achievement": "Strong standard", "inclusion": "Expected standard", "safeguarding_standards": "Met" },
+        "Example Crag Academy (900042)": { "inspection_start_date": "2026-06-09", "ofsted_system": "report_cards", "achievement": "Expected standard", "inclusion": "Expected standard", "post_16_provision_where_applicable": "Needs attention", "safeguarding_standards": "Met" }
+      },
+      "trust_establishments_key_stage_performance": {"trust_establishments_key_stage_4_performance": {"Example Fell Academy (900041)": {"key_stage_4_performance": {"ks4_performance_latest": {"202425": {"key_stage_4_measure": {"attainment8_average": {"total_average": {"local_authority": "44.2", "national": "46.1", "school": "47.3"}}}}}}}, "Example Crag Academy (900042)": {"key_stage_4_performance": {"ks4_performance_latest": {"202425": {"key_stage_4_measure": {"attainment8_average": {"total_average": {"local_authority": "44.2", "national": "46.1", "school": "44.8"}}}}}}}}},
+      "trust_governance": {
+        "accounting_officer": { "ao_name": "Casey Placeholder", "ao_appt_date": "2019-01-07" },
+        "chair_of_trustees": { "cot_name": "Drew Placeholder", "cot_appt_date": "2018-09-01" }
+      }
+    }
+  },
+  "rise_concerns_index": {
+    "exampleton-primary-rise": {
+      "support_project_id": "90101",
+      "establishment_urn": "900001",
+      "establishment_name": "Exampleton Primary School",
+      "date_started": "2025-01-20",
+      "supporting_org_id": "90501",
+      "supporting_org_name": "Example Improvement Partnership",
+      "supporting_org_type": "Trust",
+      "eligible_for_rise_process": "Yes",
+      "eligibility_notes": "Requires improvement at its latest graded inspection.",
+      "latest_review_title": "Termly review",
+      "latest_review_date": "2025-11-10",
+      "latest_review_overall_progress_details": "Reading plan on track. Attendance improving.",
+      "area_of_improvement_quality_of_education": "Reading curriculum plan in place. RAG: Green",
+      "area_of_improvement_attendance": "Persistent absence plan in place. RAG: Amber"
+    },
+    "example-brook-rise-ended": {
+      "support_project_id": "90102",
+      "establishment_urn": "900003",
+      "establishment_name": "Example Brook Special School",
+      "date_started": "2019-05-01",
+      "supporting_org_name": "Example Improvement Partnership",
+      "supporting_org_type": "Trust",
+      "latest_review_title": "Closing review",
+      "latest_review_date": "2019-12-02",
+      "latest_review_overall_progress_details": "Governing body vacancies filled. Two governors appointed.",
+      "area_of_improvement_leadership_and_management": "Governing body vacancies. RAG: Green"
+    },
+    "example-brook-rise-live": {
+      "support_project_id": "90103",
+      "establishment_urn": "900003",
+      "establishment_name": "Example Brook Special School",
+      "date_started": "2025-06-10",
+      "supporting_org_name": "Example Improvement Partnership",
+      "supporting_org_type": "Trust",
+      "eligible_for_rise_process": "Yes",
+      "latest_review_title": "Termly review",
+      "latest_review_date": "2025-10-06",
+      "latest_review_overall_progress_details": "Positive behaviour plans being written with staff.",
+      "area_of_improvement_behaviour_and_attitudes": "Positive behaviour plans. Behaviour specialist assigned. RAG: Amber"
+    }
+  },
+  "recast_concerns_index": {
+    "example-learning-trust-recast": {
+      "case_id": "90201",
+      "trust_ukprn": "00000001",
+      "trust_name": "Example Learning Trust",
+      "trust_reference_number": "TR99001",
+      "case_concerns_type": "Financial - deficit",
+      "case_risk_rating": "Amber-Green",
+      "case_open_date": "2025-03-03",
+      "case_issue": "The trust forecasts an in-year deficit for 2025/26.",
+      "case_current_status": "A recovery plan has been agreed with the trust.",
+      "case_next_steps": "Review the recovery plan at the next monitoring meeting.",
+      "direction_of_travel": "Improving"
+    }
+  }
+}

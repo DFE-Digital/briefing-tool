@@ -14,13 +14,13 @@ public sealed class CitationReferenceFormatterTests
         => Assert.Equal("Rated good. See https://www.example.org for more.", Collect("Rated good. See www.example.org for more."));
 
     [Fact]
-    public void NumbersEachSourceOnce_InTheOrderFirstCited()
+    public void ListsEachSourceOnce_InTheOrderFirstCited_AndTakesTheCitationsOutOfTheText()
     {
         var output = Collect("Rated good [Evidence A]. Attendance is high [Evidence B]. Pupils are happy [Evidence A].");
 
         Assert.Equal(
             """
-            Rated good (<a href="#reference-1">1</a>). Attendance is high (<a href="#reference-2">2</a>). Pupils are happy (<a href="#reference-1">1</a>).
+            Rated good. Attendance is high. Pupils are happy.
 
             ## References
 
@@ -34,17 +34,19 @@ public sealed class CitationReferenceFormatterTests
     }
 
     [Fact]
-    public void GroupsCitationsSideBySide()
-        => Assert.StartsWith(
-            """Rated good (<a href="#reference-1">1</a>, <a href="#reference-2">2</a>).""",
-            Collect("Rated good [Evidence A] [Evidence B]."));
+    public void TakesOutCitationsSideBySide_WithTheSpaceBeforeThem()
+    {
+        var output = Collect("Rated good [Evidence A] [Evidence B]. | 71% [Evidence A] |");
+
+        Assert.StartsWith("Rated good. | 71% |\n\n## References", output, StringComparison.Ordinal);
+        Assert.Contains("<li id=\"reference-2\">Evidence B</li>", output, StringComparison.Ordinal);
+    }
 
     [Fact]
     public void UsesTheGivenReferenceIdPrefix()
     {
         var output = CitationReferenceFormatter.CollectReferences("In the news [Evidence A].", "web-reference");
 
-        Assert.Contains("""<a href="#web-reference-1">1</a>""", output);
         Assert.Contains("""<li id="web-reference-1">Evidence A</li>""", output);
     }
 

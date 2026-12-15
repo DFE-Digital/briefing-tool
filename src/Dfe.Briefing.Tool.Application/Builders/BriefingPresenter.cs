@@ -35,8 +35,11 @@ internal static partial class BriefingPresenter
 
     // The briefing agent is told to leave out a section it has no facts for, but sometimes leaves its heading with
     // nothing under it - a "##" heading followed straight by another heading, or by the end, is removed here.
+    // It also sometimes leaves the heading with only a note that the section is left out, such as "(This section is
+    // omitted because no academy has KS2 results.)": that section is removed too. Only a bracketed note that says so
+    // counts, so a section with any facts in it is kept.
     public static string? RemoveEmptySections(string? briefing)
-        => briefing is null ? null : EmptySectionRegex().Replace(briefing, string.Empty);
+        => briefing is null ? null : EmptySectionRegex().Replace(LeftOutSectionRegex().Replace(briefing, string.Empty), string.Empty);
 
     // The section runs to the next "##" heading ("###" doesn't end it) or the end of the briefing.
     [GeneratedRegex(@"^##[ \t]+More background information[^\r\n]*(?:\r?\n|\z)[\s\S]*?(?=^##[ \t]|\z)", RegexOptions.Multiline)]
@@ -44,6 +47,11 @@ internal static partial class BriefingPresenter
 
     [GeneratedRegex(@"^##[ \t]+[^\r\n]*\r?\n(?:[ \t]*\r?\n)*(?=^##?[ \t]|\z)", RegexOptions.Multiline)]
     private static partial Regex EmptySectionRegex();
+
+    // A "##" heading whose only line is a bracketed note, possibly in italics or bold, saying the section is left out.
+    [GeneratedRegex(@"^##[ \t]+[^\r\n]*\r?\n(?:[ \t]*\r?\n)*[ \t]*[_*]*\((?=[^)\r\n]*\b(?:omit|left out|leave out|leaving out|not included))[^)\r\n]*\)[_*]*[ \t]*(?:\r?\n|\z)(?:[ \t]*\r?\n)*(?=^##?[ \t]|\z)",
+        RegexOptions.Multiline | RegexOptions.IgnoreCase)]
+    private static partial Regex LeftOutSectionRegex();
 
     // One to three "#"s starting a line, straight before a letter.
     [GeneratedRegex(@"^(?<hashes>#{1,3})(?=\p{L})", RegexOptions.Multiline, matchTimeoutMilliseconds: 1000)]

@@ -35,7 +35,7 @@ One line for the inspection before that, saying the date it started (its inspect
 
 Only include this section if the school has KS2 results. Otherwise leave the whole section out, heading included, and don't say it's left out.
 
-One line explaining what year the results are for, and then:
+One line saying the year the results are for: the latest year in the records. Give only that year's results - never an earlier year's. If the records also give earlier years, add this line after the table, naming those years: Then:
 
 A table, with 5 columns. The columns are: (the measure, for example ‘reading, writing and maths combined’), the school result, the local average, the national average, and the results for disadvantaged pupils at the school.
 
@@ -45,7 +45,7 @@ One row for each of the areas: ‘reading, writing and maths combined’, ‘gra
 
 Only include this section if the school has KS4 results. Otherwise leave the whole section out, heading included, and don't say it's left out.
 
-One line explaining what year the results are for, and then:
+One line saying the year the results are for: the latest year in the records. Give only that year's results - never an earlier year's. If the records also give earlier years, add this line after the table, naming those years: "Historic KS4 results are available for (the earlier years the records give, such as 2022/23 and 2023/24) but are not included in this summary." Then:
 
 Generate a table showing the:
 

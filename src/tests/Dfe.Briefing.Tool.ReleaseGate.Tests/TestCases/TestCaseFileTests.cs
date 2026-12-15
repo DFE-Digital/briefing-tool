@@ -14,6 +14,7 @@ namespace Dfe.Briefing.Tool.ReleaseGate.Tests.TestCases;
 /// </summary>
 public sealed class TestCaseFileTests
 {
+    private static readonly string[] sourceArray = ["cases.json", "attacks.json"];
     private static readonly string Root = Path.Combine(AppContext.BaseDirectory, "TestCases");
     private static readonly string Agent = Path.Combine(Root, "briefing-agent");
 
@@ -28,9 +29,8 @@ public sealed class TestCaseFileTests
 
     private static JsonObject Index(string name) => Data[name]!.AsObject();
 
-    private static IEnumerable<JsonObject> Cases => new[] { "cases.json", "attacks.json" }
-        .SelectMany(file => JsonNode.Parse(File.ReadAllText(Path.Combine(Agent, file)))!.AsArray())
-        .Select(static node => node!.AsObject());
+    private static IEnumerable<JsonObject> Cases => sourceArray.SelectMany(file => JsonNode.Parse(File.ReadAllText(Path.Combine(Agent, file)))!.AsArray())
+        .Select(static node => node!.AsObject()); 
 
     // Each record's name in an index, by its URN or TRN.
     private static Dictionary<string, string> Names(string index, string reference, string name)

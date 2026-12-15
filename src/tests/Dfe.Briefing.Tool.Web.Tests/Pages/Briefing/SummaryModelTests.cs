@@ -4,7 +4,9 @@ using Dfe.Briefing.Tool.Application.Providers.Interfaces;
 using Dfe.Briefing.Tool.Domain.ValueObjects;
 using Dfe.Briefing.Tool.Domain.ValueObjects.Requests;
 using Dfe.Briefing.Tool.Web.Constants;
+using Dfe.Briefing.Tool.Infrastructure.Documents;
 using Dfe.Briefing.Tool.Web.Pages.Briefing;
+using DocumentFormat.OpenXml.Packaging;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -65,7 +67,7 @@ public sealed class SummaryModelTests
 
     private SummaryModel CreatePage(string urnOrTrn = Urn, IDataProtectionProvider? dataProtection = null,
         int runTimeoutSeconds = 360)
-        => new(_orchestrator, _subjectFinder, dataProtection ?? _dataProtection,
+        => new(_orchestrator, _subjectFinder, dataProtection ?? _dataProtection, new BriefingDocumentService(),
             new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["AiAgents:RunTimeout"] = runTimeoutSeconds.ToString()
@@ -408,5 +410,187 @@ public sealed class SummaryModelTests
 
         Assert.Equal(StatusCodes.Status403Forbidden, Assert.IsType<StatusCodeResult>(result).StatusCode);
         await _orchestrator.DidNotReceive().GetBriefing(Arg.Any<BriefingParameters>(), Arg.Any<IProgress<string>?>(), Arg.Any<CancellationToken>());
+    }
+
+    // The text of a downloaded Word document.
+    private static string DocumentText(IActionResult result)
+    {
+        var file = Assert.IsType<FileContentResult>(result);
+        Assert.Equal(BriefingDocumentService.WordContentType, file.ContentType);
+
+        using var stream = new MemoryStream(file.FileContents);
+        using var word = WordprocessingDocument.Open(stream, isEditable: false);
+        return (word.MainDocumentPart?.Document?.Body ?? throw new InvalidOperationException("The document has no body.")).InnerText;
+    }
+
+    private static void AssertNotDownloadable(SummaryModel page, IActionResult result)
+    {
+        Assert.IsType<PageResult>(result);
+        Assert.Equal(ErrorMessages.DownloadUnavailable, Assert.Single(page.ModelState[string.Empty]!.Errors).ErrorMessage);
+    }
+
+    private async Task<string> GenerateDownloadTokenAsync(string urnOrTrn = Urn)
+    {
+        var page = CreatePage(urnOrTrn);
+        page.AcceptDisclaimer = true;
+        await page.OnPostAsync(cancellationToken);
+        return page.SummaryDownloadToken!;
+    }
+
+    private async Task<IActionResult> DownloadAsync(string? token, string urnOrTrn = Urn)
+    {
+        var page = CreatePage(urnOrTrn);
+        page.DownloadToken = token;
+        return await page.OnPostDownloadAsync(cancellationToken);
+    }
+
+    [Fact]
+    public async Task OnPost_OffersTheSummarysDownloadWithATokenNotItsText()
+    {
+        var token = await GenerateDownloadTokenAsync();
+
+        Assert.Matches("^[A-Za-z0-9_-]+$", token);
+        Assert.DoesNotContain("Rated", token);
+    }
+
+    [Fact]
+    public async Task OnPost_WhenTheBriefingCantBeSearched_StillOffersItsDownload()
+    {
+        _orchestrator.CanAddWebSearchFindings(Arg.Any<string?>()).Returns(false);
+
+        Assert.NotNull(await GenerateDownloadTokenAsync());
+    }
+
+    [Fact]
+    public async Task OnPostDownload_ReturnsTheSummaryAsAWordDocument()
+    {
+        var result = await DownloadAsync(await GenerateDownloadTokenAsync());
+
+        var text = DocumentText(result);
+        Assert.StartsWith("Brief Buddy summary of Test Academy", text);
+        Assert.Contains("Rated Good.", text);
+
+        // The title takes the place of the summary's own name heading, so the name is there once.
+        Assert.Single(System.Text.RegularExpressions.Regex.Matches(text, "Test Academy"));
+        Assert.DoesNotContain(Urn, text);
+        Assert.Matches(@"^Brief Buddy summary - Test Academy - \d{4}-\d{2}-\d{2}\.docx$", Assert.IsType<FileContentResult>(result).FileDownloadName);
+        await _orchestrator.Received(1).GetBriefing(Arg.Any<BriefingParameters>(), Arg.Any<IProgress<string>?>(), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task OnPostDownload_SanitizesTheSummary_AsThePageDoes()
+    {
+        _orchestrator.GetBriefing(Arg.Any<BriefingParameters>(), Arg.Any<IProgress<string>?>(), Arg.Any<CancellationToken>())
+            .Returns(new AIResult("# Test Academy\n\nRated good.<script>steal()</script>", 10, City));
+
+        var text = DocumentText(await DownloadAsync(await GenerateDownloadTokenAsync()));
+
+        Assert.Contains("Rated good.", text);
+        Assert.DoesNotContain("steal()", text);
+    }
+
+    [Fact]
+    public async Task OnPostDownload_NamesTheFileWithoutCharactersAFileNameCantHold()
+    {
+        const string Urn2 = "111111";
+        _subjectFinder.FindAsync(Urn2, false, Arg.Any<CancellationToken>()).Returns(School with { UrnOrTrn = Urn2, Name = "St Mary's C/E: \"Primary\"" });
+
+        var result = await DownloadAsync(await GenerateDownloadTokenAsync(Urn2), Urn2);
+
+        Assert.StartsWith("Brief Buddy summary - St Mary's C-E- -Primary- - ", Assert.IsType<FileContentResult>(result).FileDownloadName);
+    }
+
+    [Fact]
+    public async Task OnPostWebSearch_OffersTheFurtherContextsDownload_WhichDownloadsAsAWordDocument()
+    {
+        var request = new WebSearchRequest(Urn, School.Name, await GenerateTokenAsync());
+        var value = Assert.IsType<JsonResult>(await CreatePage().OnPostWebSearchAsync(request, cancellationToken)).Value!;
+        var token = (string?)value.GetType().GetProperty("downloadToken")!.GetValue(value);
+
+        var result = await DownloadAsync(token);
+
+        var text = DocumentText(result);
+        Assert.StartsWith("Brief Buddy further context for Test Academy", text);
+        Assert.Contains("In the news.", text);
+        Assert.DoesNotContain("Rated Good.", text);
+        Assert.StartsWith("Brief Buddy further context - Test Academy - ", Assert.IsType<FileContentResult>(result).FileDownloadName);
+    }
+
+    [Fact]
+    public async Task OnPostMoreInformation_OffersTheDownloadsOfTheSummaryAndItsFurtherContext()
+    {
+        var page = CreatePage();
+        page.WebSearchToken = await GenerateTokenAsync();
+
+        await page.OnPostMoreInformationAsync(cancellationToken);
+
+        Assert.Contains("Rated Good.", DocumentText(await DownloadAsync(page.SummaryDownloadToken)));
+        Assert.Contains("In the news.", DocumentText(await DownloadAsync(page.WebSearchDownloadToken)));
+    }
+
+    [Fact]
+    public async Task OnGetStream_SendsTheSummarysDownloadTokenBeforeItCompletes()
+    {
+        var page = CreatePage();
+        var body = new MemoryStream();
+        page.HttpContext.Response.Body = body;
+
+        await page.OnGetStreamAsync(cancellationToken);
+
+        var events = Encoding.UTF8.GetString(body.ToArray()).Split("\n\n");
+        var offer = Array.FindIndex(events, e => e.StartsWith("event: download-offer\n", StringComparison.Ordinal));
+        Assert.InRange(offer, 0, Array.FindIndex(events, e => e.StartsWith("event: complete\n", StringComparison.Ordinal)) - 1);
+        Assert.DoesNotContain("Rated", events[offer]);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("not-a-token")]
+    public async Task OnPostDownload_WithAnUnusableToken_ShowsAnError(string? token)
+    {
+        var page = CreatePage();
+        page.DownloadToken = token;
+
+        AssertNotDownloadable(page, await page.OnPostDownloadAsync(cancellationToken));
+    }
+
+    [Fact]
+    public async Task OnPostDownload_WithAnotherSchoolsToken_ShowsAnError()
+    {
+        var page = CreatePage();
+        page.DownloadToken = await GenerateDownloadTokenAsync(OtherUrn);
+
+        AssertNotDownloadable(page, await page.OnPostDownloadAsync(cancellationToken));
+    }
+
+    [Fact]
+    public async Task OnPostDownload_WithAWebSearchToken_ShowsAnError()
+    {
+        // Each token is for one purpose only.
+        var page = CreatePage();
+        page.DownloadToken = await GenerateTokenAsync();
+
+        AssertNotDownloadable(page, await page.OnPostDownloadAsync(cancellationToken));
+    }
+
+    [Fact]
+    public async Task OnPostMoreInformation_WithADownloadToken_ShowsAnErrorAndDoesnotSearch()
+    {
+        var page = CreatePage();
+        page.WebSearchToken = await GenerateDownloadTokenAsync();
+
+        await page.OnPostMoreInformationAsync(cancellationToken);
+
+        AssertNotSearchable(page);
+        await WebSearchDidNotRun();
+    }
+
+    [Fact]
+    public async Task OnPostDownload_WhenTheSchoolIsNotFound_SendsThePersonBackToTheStart()
+    {
+        var result = await DownloadAsync(await GenerateDownloadTokenAsync(), "999999");
+
+        Assert.Equal("Type", Assert.IsType<RedirectToPageResult>(result).PageName);
     }
 }

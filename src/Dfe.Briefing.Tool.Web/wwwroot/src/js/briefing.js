@@ -229,6 +229,10 @@ export function initBriefingProgress() {
    var webSearchCopyStatus = document.getElementById('web-search-copy-status');
    var webSearchTitle = document.getElementById('web-search-title');
    var webSearchSources = document.getElementById('web-search-sources');
+   var downloadForm = document.getElementById('briefing-download');
+   var downloadToken = document.getElementById('briefing-download-token');
+   var webSearchDownloadForm = document.getElementById('web-search-download');
+   var webSearchDownloadToken = document.getElementById('web-search-download-token');
    var disclaimer = document.getElementById('AcceptDisclaimer');
    var disclaimerGroup = document.getElementById('briefing-disclaimer-group');
    var disclaimerFieldset = disclaimerGroup.querySelector('fieldset');
@@ -270,7 +274,14 @@ export function initBriefingProgress() {
       sourcesRegion.hidden = !isShown;
    }
 
+   // Download in Word sends back the token the server gave with the summary or further context: shown once there is one.
+   function offerDownload(form, input, token) {
+      input.value = token || '';
+      form.hidden = !token;
+   }
+
    function clearWebSearch() {
+      offerDownload(webSearchDownloadForm, webSearchDownloadToken, null);
       webSearchOutput.innerHTML = '';
       webSearchCopyStatus.textContent = '';
       webSearchResult.hidden = true;
@@ -278,6 +289,7 @@ export function initBriefingProgress() {
    }
 
    function clearBriefing() {
+      offerDownload(downloadForm, downloadToken, null);
       outputContainer.innerHTML = '';
       copyStatus.textContent = '';
       webSearchStatus.hidden = true;
@@ -367,6 +379,7 @@ export function initBriefingProgress() {
          completeTimeline(webSearchStatusList);
          webSearchStatus.hidden = true;
          renderWebSearchFindings(result.html);
+         offerDownload(webSearchDownloadForm, webSearchDownloadToken, result.downloadToken);
       } catch (error) {
          // A network failure: the summary on the page is untouched, so the person can simply try again.
          console.error(error);
@@ -448,6 +461,11 @@ export function initBriefingProgress() {
       // Arrives just before "complete": the token for the briefing, to send back if the person asks for a web search.
       source.addEventListener('web-search-offer', function (e) {
          offer = JSON.parse(e.data);
+      });
+
+      // Arrives just before "complete": the token for the summary's Download in Word form.
+      source.addEventListener('download-offer', function (e) {
+         offerDownload(downloadForm, downloadToken, e.data);
       });
 
       source.addEventListener('complete', function (e) {

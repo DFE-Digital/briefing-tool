@@ -314,6 +314,11 @@ $app-panel-colour: govuk-colour("blue", $variant: "tint-80");
   }
 }
 
+// The green Download in Word button, under Copy this summary to clipboard.
+.app-download-form {
+  margin-top: govuk-spacing(4);
+}
+
 // The "Read more" link under the warning's text, on a line of its own and in normal weight.
 .app-briefing-warning__link {
   display: block;

@@ -8,6 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- The Word documents a summary downloads as (Documents/): AngleSharp reads the summary's sanitized HTML, and
+         OpenXML writes the .docx. -->
+    <PackageReference Include="AngleSharp" Version="1.10.0" />
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.5.1" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
     <PackageReference Include="Azure.Monitor.OpenTelemetry.Exporter" Version="1.10.0" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.16" />
@@ -29,6 +33,10 @@
     <!-- The agents' prompts, found through AiAgents:SystemPrompts and AiAgents:UserPrompts in appsettings.shared.json, so
          the web app and the release gate run the agents with the same prompts. -->
     <None Update="Prompts\**\*.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Dfe.Briefing.Tool.Infrastructure.Tests" />
   </ItemGroup>
 
 </Project>

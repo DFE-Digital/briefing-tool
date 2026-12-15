@@ -91,6 +91,6 @@ Output exactly this, and nothing before or after it:
 
 - Copy each figure exactly as the records give it.
 - Put the year in each column heading, as "2024/25".
-- Put the Local authority and National rows last. Leave them out if the records don't give them.
+- If asked to include local or national averages, place them at the end unless explicitly told otherwise.
 - Cite the records once, in the sentence before each table, never inside the table.
 - Never add a "Source" or "Reference" row or note to a table.

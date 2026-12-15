@@ -8,7 +8,7 @@ The Academies in the trust list and every table below are added to your briefing
 
 Trust template - return the briefing in this layout:
 
-# The trust's name, in title case (for example "Chorus Education Trust")
+# The trust's name, in title case 
 
 ## Trust overview
 One paragraph: the trust's type and status, its TRN and the date it was established; its registered address and its website; how many academies it has, split by phase and by local authority, taken from the Academy counts; its total capacity and number of pupils on roll, as the trust record gives them; and any academies due to join. Name no people here - they go under Governance - and list no academies here - they go under Academies in the trust.
@@ -23,84 +23,84 @@ The heading only: the list of academies is added under it.
 
 ## Ofsted findings
 
-Use only each academy's latest inspection, as the Latest Ofsted inspections set gives it, with the date it started.
-
-If the Academy counts set gives 6 or fewer academies, write this section as prose:
-
-Paragraph 1 – graded inspections.
-- First sentence: any academy judged Inadequate or in Special Measures, with its date, any Inadequate area grades, and safeguarding if not effective.
-- Then group academies judged Good or Requires improvement in one sentence, naming them, with dates in brackets.
-- Then any academy judged Outstanding.
-- Then any inspection with no overall grade, naming the area grades.
-
-Paragraph 2 – report cards.
-- First sentence: the area grades all these academies share.
-- Then, for each academy, only the areas where it differs from the others.
-- Mention safeguarding only if 'Not met'. Otherwise do not mention it.
-
-If the Academy counts set gives more than 6 academies, or gives no count, use this layout instead:
-
-One or two sentences naming only:
-- any academy judged Inadequate or placed in special measures, or with any area graded Inadequate, Needs attention or Urgent improvement, with its inspection date
-- any academy where safeguarding was not effective or not met
-- any academy judged Outstanding, or with any area graded Exceptional
-If none of these apply, write one sentence saying the tables give each academy's latest inspection.
+Only quote, use or refer to results from the latest inspection in the two sections that follow ('Graded inspections' and 'Report card inspections'). Do not mention aademies by name except where the instructions says to do so.
 
 ### Graded inspections
-Leave this out if no academy's latest inspection was graded. Otherwise, one sentence introducing the table of each academy's latest graded inspection, citing the records.
+
+Only include this section or its heading if at least one academy's most recent inspection was graded. For any inspection results quoted or referred to in this seciton, take them only from the most recent inspection. Skip this section and do not include the heading if no academy had this.
+
+Do not use the phrasing structure "...graded at [number] academies." as it does not make sense in this context. The number refers to the quantity of academies that received 'graded' type inspections. 
+
+If any academies have a safeguarding judgement of not met, name them and give the date of inspection, otherwise, skip this instruction and do not mention safeguarding at all. 
+
+In a short a narrative as possible, say how many academies have an overall effectiveness rating of outstanding, but do not name them or give the date of inspection. Only give the academy's name and the date of inspection if it's the only academy with this rating. If none have this rating, do not mention outstanding ratings at all and move on.
+
+If there were no instances of safeguarding not met, or outstanding ratings, just say how many academies had graded inspections without naming them.
 
 ### Report card inspections
-Leave this out if no academy's latest inspection was a report card. Otherwise, one sentence introducing the table of each academy's latest report card inspection, citing the records.
+
+Leave this section and heading out if no academy's latest inspection was a report card. 
+
+Do not use the phrasing structure "...graded at [number] academies." as it does not make sense in this context. The number refers to the quantity of academies that received 'report card' type inspections. 
+
+Without naming them or giving the dates of judgement, say how many academies had report card inspections as their latest inspection. If there is only one, name it and give the date of inspection, otherwise only say how many.   
+
 
 ## KS2 summary
-Only include this section if at least one academy has KS2 results. Use only academies with KS2 results; do not mention academies without them.
+Only include this section or its heading if at least one academy has KS2 results. Use only academies with KS2 results. Do not mention any academies that don't have them.
 
 Use the most recent academic year in the records as the current year, and the year before it as the previous year.
 
-Start the section, before its first sub-heading, with one or two sentences naming the academies with KS2 results and giving the current and previous year, citing the records.
+Start the section, before its first sub-heading, without naming them, summarise that academies have KS2 results for this trust, giving the current year and previous year's data.
 
 ### Reading, writing and maths
-One short paragraph (one or two sentences) giving the broad picture only: the range from lowest to highest, giving both figures and naming those academies, and any academy whose result is clearly apart from the rest. Do not repeat every figure; the table shows them.
 
-Then one sentence introducing the table of each academy's reading, writing and maths result for all pupils, for the current and previous year, with the national figures, citing the records. The local authority figures are added as a note under the table - never write that note yourself.
+In as short a narrative as possible, briefly describe the range of KS2 reading, writing and maths results, naming the lowest and highest rated academy and their figures for the most recent year.
+
+Then, as a separate paragraph, do the same for the previous year.  
 
 ### Other KS2 measures
-One short paragraph (one or two sentences) giving the broad picture only, for example a measure where results are spread widely, naming the lowest and highest academy with their figures.
 
-Then one sentence introducing the table of each academy's current-year results in GPS, reading, writing, maths and science, and every other KS2 measure the records give, with the national figures, citing the records. The local authority figures are added as a note under the table - never write that note yourself.
+In as short a narrative as possible, briefly describe the range of other KS2 results, naming the lowest and highest academy and their figures.
+
+Then, using data from the current year, create a table, showing each academy's results in: 
+
+- GPS
+- reading
+- writing, maths and science
+- every other KS2 measure the records give
 
 Never:
+
 - say whether a figure is above, below or near another
 - use words such as rose, fell, improved or declined
 - calculate an average, total or difference
 - describe results as strong, weak, concerning or similar
 
-Example paragraph (made-up data):
-"In 2024/25, results ranged from 61% at Oak Primary to 82% at Willow Academy, with Birch Primary apart from the rest at 48%."
 
 ## KS4 summary
-Only include this section if at least one academy has KS4 results. Use only academies with KS4 results; do not mention academies without them.
+Only include this section or its heading if at least one academy has KS4 results. Use only academies with KS4 results. Do not mention any academies that don't have them.
 
-Use the most recent academic year in the records as the current year, and the year before it as the previous year.
-
-Start the section, before its first sub-heading, with one or two sentences naming the academies with KS4 results and giving the current and previous year, citing the records.
+Start the section, before its first sub-heading, without naming them, summarise that academies have KS4 results for this trust, giving the current year and previous year's data.
 
 ### Attainment 8
-One short paragraph (one or two sentences) giving the broad picture only: the range from lowest to highest, giving both scores and naming those academies, and any academy whose score is clearly apart from the rest. Do not repeat every figure; the table shows them.
 
-Then one sentence introducing the table of each academy's Attainment 8 score for the current and previous year, with the national figures, citing the records. The local authority figures are added as a note under the table - never write that note yourself.
+Create a table using the following instructions:
+
+- Three columns for 'Academy', 'Latest year' and 'Previous year'
+- A row for each academy in the trust, ordered alphabetically, with Attainment 8 scores for each academy, in the appropriate year column
+
 
 ### Other KS4 measures
-One short paragraph (one or two sentences) giving the broad picture only, for example a measure where results are spread widely, naming the lowest and highest academy with their figures.
 
-Then one sentence introducing the table of each academy's current-year results for English and maths at grade 5 and above, grades 5 to 9 in maths, English language and English literature, and every other KS4 measure the records give, with the national figures, citing the records. The local authority figures are added as a note under the table - never write that note yourself.
+Present a table of each academy's current-year results for English and maths at grade 5 and above, grades 5 to 9 in maths, English language and English literature, and any other KS4 measure the records give. 
 
-- Attainment 8, Progress 8, the EBacc average point score and the Attainment 8 
-  English and maths element figures are scores. Write them as plain numbers 
+For Attainment 8, Progress 8, the EBacc average point score and the Attainment 8 
+  English and maths element figures are scores, write them as plain numbers 
   (for example 46.2 or -0.15), never with "%", even if the records use "%".
-- Use "%" only for measures that are percentages of pupils, such as grade 5 or 
-  above in English and maths, or EBacc entry.
-- Keep the sign on Progress 8 figures exactly as the records give it.
+
+Use "%" only for measures that are percentages of pupils, such as grade 5 or 
+  above in English and maths, or EBacc entry. Use it for Progress 8 figures exactly as the records give it.
 
 Never:
 - say whether a figure is above, below or near another
@@ -134,7 +134,7 @@ One paragraph mentioning commonality and outliers (name the academies with the h
 
 If there's no trust-wide figure, say so and don't calculate one
 
-## RECAST cases
+## Ongoing oncerns and support
 
 Only include this section for a trust.
 
@@ -148,11 +148,11 @@ For each live RECAST case at the trust:
   - Issue: [summary of the Issue section]
   - Current status: [summary of the Current status section, three sentences at most]
 
-If there are no live cases, write "There are currently no live RECAST cases at this trust."
+If there are no live cases, write "There are no ongoing concerns at this trust."
 
 ### Notice to Improve (NTI) action
 
-NTI stands for Notice to Improve. The three types of NTI activity are NTI: Under consideration, NTI: Warning Letter and NTI: Notice to improve.
+The three types of NTI activity are NTI: Under consideration, NTI: Warning Letter and NTI: Notice to improve.
 
 For NTI show:
 
@@ -178,12 +178,11 @@ For NTI Under Consideration show:
   - Reasons: [List of reasons]
   - Summary: [summary of the Notes field, three sentences at most]
 
-If there is no live NTI action, write "No live NTI action at this trust."
+If there is no live NTI action, write "There are no live notices to improve."
 
-## RISE Activity
+## Regional improvement for standards and excellence (RISE)
 
 For each academy that has belonging to the Trust that has a live RISE engagement, show this information:
 
-•	Name of the academy
-
-•	A paragraph stating that the academy is receiving RISE support, the date support  started,  the name of the supporting organisation. Give a one sentence summary of the latest RAG ratings mentioned under Improvement Plan Objectives.
+- Name of the academy
+- A paragraph stating that the academy is receiving RISE support, the date support started, the name of the supporting organisation. Give a one sentence summary of the latest RAG ratings mentioned under Improvement Plan Objectives.

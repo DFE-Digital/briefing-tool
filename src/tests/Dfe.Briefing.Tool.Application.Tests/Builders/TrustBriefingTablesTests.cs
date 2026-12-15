@@ -90,10 +90,12 @@ public sealed class TrustBriefingTablesTests
             "Range sentence.\n\n| Results | 2024/25 | 2023/24 |\n|---|---|---|\n| Oak Primary | 71% | 69% |\n\n" +
             "| Local and national | 2024/25 | 2023/24 |\n|---|---|---|\n| National | 62.62% | 61.13% |\n\n" +
             // The agent left out "Other KS2 measures", so it's added at the end of its section.
-            "### Other KS2 measures\n\n| Results | GPS 2024/25 | Reading 2024/25 | Writing 2024/25 | Maths 2024/25 | Science 2024/25 |\n" +
-            "|---|---|---|---|---|---|\n| Oak Primary | Not available | Not available | Not available | 88% | Not available |\n\n" +
-            "| Local and national | GPS 2024/25 | Reading 2024/25 | Writing 2024/25 | Maths 2024/25 | Science 2024/25 |\n" +
-            "|---|---|---|---|---|---|\n| National | Not available | Not available | Not available | 74.58% | Not available |\n",
+            "### Other KS2 measures\n\n| Results | GPS 2024/25 | Reading 2024/25 | Writing 2024/25 | Maths 2024/25 | Science 2024/25 | " +
+            "Reading, writing and maths (disadvantaged pupils) 2024/25 |\n" +
+            "|---|---|---|---|---|---|---|\n| Oak Primary | Not available | Not available | Not available | 88% | Not available | Not available |\n\n" +
+            "| Local and national | GPS 2024/25 | Reading 2024/25 | Writing 2024/25 | Maths 2024/25 | Science 2024/25 | " +
+            "Reading, writing and maths (disadvantaged pupils) 2024/25 |\n" +
+            "|---|---|---|---|---|---|---|\n| National | Not available | Not available | Not available | 74.58% | Not available | Not available |\n",
             briefing, StringComparison.Ordinal);
         Assert.DoesNotContain("Elm Academy", briefing, StringComparison.Ordinal);
     }
@@ -125,7 +127,7 @@ public sealed class TrustBriefingTablesTests
     }
 
     [Fact]
-    public void Add_GivesKs2LocalAuthorityAndNationalFiguresInASecondTable_AndEveryOtherMeasureTheRecordsGive_AfterTheTemplatesMeasures()
+    public void Add_GivesKs2LocalAuthorityAndNationalFiguresInASecondTable_AndOnlyTheTemplatesOtherMeasures()
     {
         const string birch =
             "[Evidence 2]\nestablishment_urn: 900005\nestablishment_name: Birch Primary\nlocal_authority_name: Exampleshire\n" +
@@ -142,15 +144,35 @@ public sealed class TrustBriefingTablesTests
             briefing, StringComparison.Ordinal);
         Assert.Contains(
             "| Results | GPS 2024/25 | Reading 2024/25 | Writing 2024/25 | Maths 2024/25 | Science 2024/25 | " +
-            "Reading, writing and maths (disadvantaged pupils) 2024/25 | Reading progress score 2024/25 |\n" +
-            "|---|---|---|---|---|---|---|---|\n" +
-            "| Birch Primary | Not available | Not available | Not available | 67% | Not available | 45% | 2.1 |\n\n" +
+            "Reading, writing and maths (disadvantaged pupils) 2024/25 |\n" +
+            "|---|---|---|---|---|---|---|\n" +
+            "| Birch Primary | Not available | Not available | Not available | 67% | Not available | 45% |\n\n" +
             "| Local and national | GPS 2024/25 | Reading 2024/25 | Writing 2024/25 | Maths 2024/25 | Science 2024/25 | " +
-            "Reading, writing and maths (disadvantaged pupils) 2024/25 | Reading progress score 2024/25 |\n" +
-            "|---|---|---|---|---|---|---|---|\n" +
-            "| Exampleshire | Not available | Not available | Not available | 71.7% | Not available | Not available | Not available |\n" +
-            "| National | Not available | Not available | Not available | 74.58% | Not available | Not available | Not available |",
+            "Reading, writing and maths (disadvantaged pupils) 2024/25 |\n" +
+            "|---|---|---|---|---|---|---|\n" +
+            "| Exampleshire | Not available | Not available | Not available | 71.7% | Not available | Not available |\n" +
+            "| National | Not available | Not available | Not available | 74.58% | Not available | Not available |",
             briefing, StringComparison.Ordinal);
+        Assert.DoesNotContain("progress score", briefing, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Add_ReadsYearsTheRecordsGiveAsSixDigits_AsTheAcademicYear()
+    {
+        const string birch =
+            "[Evidence 2]\nestablishment_urn: 900005\nestablishment_name: Birch Primary\nlocal_authority_name: Exampleshire\n" +
+            "ks2_performance_latest: {\"202425\":{\"key_stage_2_measure\":{\"expected_standard\":{\"reading_writing_maths\":" +
+            "{\"all_pupils\":{\"local_authority\":\"69.39%\",\"national\":\"62.62%\",\"school\":\"79%\"}}}}}}\n" +
+            "ks2_performance_historic: {\"202324\":{\"key_stage_2_measure\":{\"expected_standard\":{\"reading_writing_maths\":" +
+            "{\"all_pupils\":{\"local_authority\":\"70.66%\",\"national\":\"61.13%\",\"school\":\"86%\"}}}}}}";
+        var evidence = $"=== Its academies' records ===\n\n{birch}";
+
+        var briefing = Tables("# Example Trust\n\n## KS2 summary\n\n### Reading, writing and maths\n\nA.", evidence)!;
+
+        Assert.Contains("| Results | 2024/25 | 2023/24 |\n|---|---|---|\n| Birch Primary | 79% | 86% |\n\n" +
+            "| Local and national | 2024/25 | 2023/24 |\n|---|---|---|\n| Exampleshire | 69.39% | 70.66% |\n| National | 62.62% | 61.13% |",
+            briefing, StringComparison.Ordinal);
+        Assert.DoesNotContain("202425", briefing, StringComparison.Ordinal);
     }
 
     [Theory]

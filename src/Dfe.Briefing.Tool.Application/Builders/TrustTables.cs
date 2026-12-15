@@ -72,8 +72,9 @@ internal static class TrustTables
 
     private static readonly string[] ReportCardGrades = ["Exceptional", "Strong standard", "Expected standard", "Needs attention", "Urgent improvement"];
 
-    // The template's measures for the Other KS2 and Other KS4 tables, in its order; every other measure the records give
-    // for the current year follows them. A path is the keys under key_stage_2_measure or key_stage_4_measure.
+    // The template's measures for the Other KS2 and Other KS4 tables, in its order. The KS2 table has only these; in the
+    // KS4 table every other measure the records give for the current year follows them. A path is the keys under
+    // key_stage_2_measure or key_stage_4_measure.
     private static readonly string[][] Ks2Listed =
     [
         [ExpectedStandard, "grammar_punctuation_spelling", AllPupils],
@@ -81,6 +82,7 @@ internal static class TrustTables
         [ExpectedStandard, "writing", AllPupils],
         [ExpectedStandard, "maths", AllPupils],
         [ExpectedStandard, "science", AllPupils],
+        [ExpectedStandard, "reading_writing_maths", "disadvantaged_pupils"],
     ];
 
     private static readonly string[][] Ks4Listed =
@@ -215,8 +217,8 @@ internal static class TrustTables
     }
 
     /// <summary>
-    /// Every other KS2 measure the records give for the current year - the template's first; the local authority and
-    /// national figures are a second table under it.
+    /// The template's other KS2 measures for the current year: GPS, reading, writing, maths, science, and reading, writing
+    /// and maths for disadvantaged pupils; the local authority and national figures are a second table under it.
     /// </summary>
     public static string? Ks2OtherMeasures(IReadOnlyList<Academy> academies)
     {
@@ -224,7 +226,7 @@ internal static class TrustTables
         if (results.Academies.Count == 0)
             return null;
 
-        return MeasureTable(results, Measures(results, Ks2Listed, Ks2Main));
+        return MeasureTable(results, [.. Ks2Listed.Select(path => (path, MeasureLabel(path)))]);
     }
 
     /// <summary>
@@ -507,7 +509,7 @@ internal static class TrustTables
                     continue;
 
                 foreach (var year in document.RootElement.EnumerateObject().Where(year => year.Value.ValueKind == JsonValueKind.Object))
-                    years.TryAdd(year.Name, year.Value.Clone());
+                    years.TryAdd(YearName(year.Name), year.Value.Clone());
             }
             catch (JsonException)
             {
@@ -613,6 +615,13 @@ internal static class TrustTables
 
         return combined;
     }
+
+    // The records give a year as "2024/25" or as "202425"; both are read as "2024/25".
+    private static string YearName(string key)
+        => key.Length == 6 && key.All(char.IsAsciiDigit)
+           && (int.Parse(key[..4], CultureInfo.InvariantCulture) + 1) % 100 == int.Parse(key[4..], CultureInfo.InvariantCulture)
+            ? $"{key[..4]}/{key[4..]}"
+            : key;
 
     private static string Previous(string year)
         => year.Length == 7 && year[4] == '/' && int.TryParse(year[..4], NumberStyles.None, CultureInfo.InvariantCulture, out var start)

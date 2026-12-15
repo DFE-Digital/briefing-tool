@@ -19,20 +19,21 @@ Also in a separate line, give the local MP and constituency.
 
 Present two ofsted results: the latest one, and the one before that. 
 
-One line saying when the last inspection took place, what type of inspection it was (graded or report card) and whether this was after or before it joined its current trust. Then: 
+One line saying the date the last inspection started (its inspection start date), what type of inspection it was (graded or report card) and whether this was after or before it joined its current trust. Then: 
 •	If the latest inspection was a graded inspection: Give the overall effectiveness grade in a sentence and then a second sentence explaining the subjudgements that were recorded 
 •	If the latest inspection was a Report Card inspection: a bullet point for the name of each area and the grade it was given
 
-End this section with this line, exactly as written:
+Then this line, exactly as written, once - never repeat it after the inspection before that:
 More detail is on the school's Ofsted page: https://reports.ofsted.gov.uk/inspection-reports/find-inspection-report/provider/ELS/{{SchoolUrnOrTrustTrn}}
 
-One line for the the inspection before that, saying when that took place and whether it was before or after it joined its current trust. Then:
+One line for the inspection before that, saying the date it started (its inspection start date) and whether it was before or after it joined its current trust. Then:
 •	If the previous inspection was a graded inspection: Give the overall effectiveness grade 
 •	If the previous inspection was a Report Card inspection: a bullet point for the name of each area and the grade it was given
 
-End this section with this line, replacing URN with the school URN given above: More detail is on the school's Ofsted page: https://reports.ofsted.gov.uk/inspection-reports/find-inspection-report/provider/ELS/URN
 
 ## KS2 Summary
+
+Only include this section if the school has KS2 results. Otherwise leave the whole section out, heading included, and don't say it's left out.
 
 One line explaining what year the results are for, and then:
 
@@ -41,6 +42,8 @@ A table, with 5 columns. The columns are: (the measure, for example ‘reading, 
 One row for each of the areas: ‘reading, writing and maths combined’, ‘grammar, punctuation and spelling’, ‘maths’, ‘reading’, ‘writing’ and ‘science’. .
 
 ## KS4 Summary
+
+Only include this section if the school has KS4 results. Otherwise leave the whole section out, heading included, and don't say it's left out.
 
 One line explaining what year the results are for, and then:
 
@@ -62,6 +65,7 @@ percentages for
 
 ## Pupil Population
 
+Only include this section if the school has free school meal, SEND or EAL figures. Otherwise leave the whole section out, heading included, and don't say it's left out.
 A sentence about the latest (name academic year) free school meal data associated with this school, mentioning most recent local and national averages if available.
 A sentence about the latest (name academic year) SEND and EAL data associated with this school.
 

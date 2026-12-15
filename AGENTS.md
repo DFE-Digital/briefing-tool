@@ -24,7 +24,7 @@ Respect the architecture already established in the repository. Do not restructu
 | `Dfe.Briefing.Tool.Application` | Application | Briefing logic: orchestrator, builders, evidence providers, agents, options, agent sweep |
 | `Dfe.Briefing.Tool.Infrastructure` | Infrastructure | Agent registration, shared settings, prompts, telemetry |
 | `Dfe.Briefing.Tool.Web` | Presentation | Razor Pages web app |
-| `Dfe.Briefing.Tool.ReleaseGate` | Presentation | Console tool for the Responsible AI quality gate |
+| `Dfe.Briefing.Tool.ReleaseGate` | Presentation | Console tool for the rubric quality gate |
 
 ### Domain Layer
 

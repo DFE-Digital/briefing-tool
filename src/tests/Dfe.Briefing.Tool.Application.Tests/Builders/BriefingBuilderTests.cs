@@ -102,6 +102,27 @@ public sealed class BriefingBuilderTests
         Assert.Contains("## Concerns and support\n\nNone found.", result, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("(This section is omitted because no academy in the trust has KS2 results in the records.)")]
+    [InlineData("_(No academies in this trust have KS2 results in the records, so this section is omitted.)_")]
+    [InlineData("*(Left out: the records give none of these roles.)*")]
+    public void RemoveEmptySections_RemovesASectionWithOnlyANoteThatItsLeftOut(string note)
+    {
+        var briefing = $"# Trust\n\n## Governance\n\n{note}\n\n## KS2 summary\n\n{note}\n\n## KS4 summary\n\nResults were 46.2 (2024/25).\n";
+
+        var result = _sut.RemoveEmptySections(briefing)!;
+
+        Assert.Equal("# Trust\n\n## KS4 summary\n\nResults were 46.2 (2024/25).\n", result);
+    }
+
+    [Fact]
+    public void RemoveEmptySections_KeepsASectionWithFacts_OrABracketedLineThatIsntALeftOutNote()
+    {
+        const string briefing = "# School\n\n## Attendance\n\n(Figures are for 2024/25.)\n\n## RISE Activity\n\nNone omitted (see below).\n";
+
+        Assert.Equal(briefing, _sut.RemoveEmptySections(briefing));
+    }
+
     [Fact]
     public void BuildNewsFindings_WithAWebsite_GivesItFirst_AsPlainText()
     {

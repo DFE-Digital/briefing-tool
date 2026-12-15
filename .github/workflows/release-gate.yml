@@ -1,7 +1,7 @@
 name: Release gate
 
-# Runs the Responsible AI release gate against one environment: checks the guardrail, runs every test case against
-# that environment's agents, then decides the release under the Responsible AI policy.
+# Runs the rubric quality gate against one environment: every test case against that environment's agents, each answer
+# graded on its rubrics.
 #
 # Started by hand only (Actions > Release gate > Run workflow, choosing the environment). It never runs on a push, a
 # merge to main or a pull request, and isn't part of the Deploy workflow: each run calls Foundry, AI Search and the
@@ -32,7 +32,7 @@ permissions:
 
 jobs:
   release-gate:
-    name: Responsible AI release gate (${{ inputs.environment }})
+    name: Rubric quality gate (${{ inputs.environment }})
     runs-on: ubuntu-24.04
     # The environment's own secrets, below, and any protection rules it has (e.g. required reviewers).
     environment: ${{ inputs.environment }}
@@ -54,7 +54,7 @@ jobs:
       AiAgents__AISearch__Authentication__ClientSecret: ${{ secrets.AI_SEARCH_CLIENT_SECRET }}
     defaults:
       run:
-        # The gate finds its Baselines and writes evaluation-reports relative to the folder it runs in.
+        # The gate writes evaluation-reports to the folder it runs in; Baselines are read from the build output.
         working-directory: src/Dfe.Briefing.Tool.ReleaseGate
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
@@ -102,17 +102,25 @@ jobs:
       - name: Build the release gate
         run: dotnet build -c Release --no-restore
 
-      # Exit 1: the release is blocked; exit 2: the gate couldn't run. Either fails the job. The log shows each phase
-      # as it starts: [1/3] preparing the test cases, [2/3] guardrail, test cases and judge, [3/3] the decision.
+      # Exit 0: release can go ahead (pass or warning); 1: blocked; 2: the gate couldn't run. 1 or 2 fails the job.
       - name: Run the release gate
         run: dotnet run -c Release --no-build -- gate
 
       - name: Add the gate's report to the run summary
         if: always()
         run: |
-          report=evaluation-reports/quality-gate-report.md
-          if [ -f "$report" ]; then
-            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f evaluation-reports/summary.md ]; then
+            cat evaluation-reports/summary.md >> "$GITHUB_STEP_SUMMARY"
           else
             echo "The release gate wrote no report: see the Run the release gate step's log." >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      # The full reports (each agent's JSON and Markdown, failing answers and their reasons), kept with the run.
+      - name: Keep the gate's reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: quality-gate-reports-${{ inputs.environment }}
+          path: src/Dfe.Briefing.Tool.ReleaseGate/evaluation-reports/
+          if-no-files-found: ignore
+          retention-days: 90

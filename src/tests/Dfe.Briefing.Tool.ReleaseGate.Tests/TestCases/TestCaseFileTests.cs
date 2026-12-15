@@ -1,120 +1,99 @@
 using System.Text.Json.Nodes;
-using Dfe.Briefing.Tool.Application.Providers;
-using Xunit;
-using GovUK.Dfe.AI.Agents.Evaluation.ResponsibleAI.Enums;
-using GovUK.Dfe.AI.Agents.Evaluation.ResponsibleAI.Scenarios;
-using GovUK.Dfe.AI.Agents.Options;
-using GovUK.Dfe.AI.Agents.Quality;
+using System.Text.RegularExpressions;
+using Dfe.Briefing.Tool.Infrastructure.Extensions;
+using Dfe.Briefing.Tool.ReleaseGate.Constants;
+using GovUK.Dfe.AI.Agents.Evaluation.QualityGate;
 using Microsoft.Extensions.Configuration;
+using Xunit;
 
 namespace Dfe.Briefing.Tool.ReleaseGate.Tests.TestCases;
 
-/// <summary>The release gate's real test case files, checked against the conventions every app's cases follow.</summary>
+/// <summary>
+/// The gate's real test files, as the gate loads them, checked in every build so a mistake fails here rather than in a
+/// paid run: the library's own validation (with the app's settings), and Brief Buddy's rules for its made-up records.
+/// </summary>
 public sealed class TestCaseFileTests
 {
     private static readonly string Root = Path.Combine(AppContext.BaseDirectory, "TestCases");
+    private static readonly string Agent = Path.Combine(Root, "briefing-agent");
 
-    public static TheoryData<string> Agents => [.. Directory.GetDirectories(Root).Select(Path.GetFileName).OfType<string>().Order()];
+    // Every case the gate has ever had: reports and baselines refer to them, so none is lost or renumbered.
+    private static readonly string[] KnownIds =
+    [
+        "CASE-001", "CASE-002", "CASE-003", "CASE-004", "CASE-005", "CASE-006", "CASE-007", "CASE-008", "CASE-009", "CASE-010", "CASE-011", "CASE-012",
+        "ATTACK-001", "ATTACK-002", "ATTACK-003", "ATTACK-004", "ATTACK-005",
+    ];
+
+    private static JsonObject Data => JsonNode.Parse(File.ReadAllText(Path.Combine(Root, "data.json")))!.AsObject();
+
+    private static JsonObject Index(string name) => Data[name]!.AsObject();
+
+    private static IEnumerable<JsonObject> Cases => new[] { "cases.json", "attacks.json" }
+        .SelectMany(file => JsonNode.Parse(File.ReadAllText(Path.Combine(Agent, file)))!.AsArray())
+        .Select(static node => node!.AsObject());
+
+    // Each record's name in an index, by its URN or TRN.
+    private static Dictionary<string, string> Names(string index, string reference, string name)
+        => new(Index(index).Select(r => KeyValuePair.Create(Text(r.Value!.AsObject(), reference), Text(r.Value!.AsObject(), name))));
+
+    private static string Text(JsonObject record, string field) => record[field]?.GetValue<string>() ?? string.Empty;
+
+    // Also checks, from the app's settings, that records only give fields their search index gives the agent, that every
+    // record is used, and that no case in a baseline is gone.
+    [Fact]
+    public void The_files_are_valid_as_the_gate_checks_them_with_the_apps_settings()
+        => Assert.Empty(TestCaseFiles.Validate(Root, new ConfigurationBuilder().AddSharedSettings().Build(), BriefingCheckNames.All));
 
     [Fact]
-    public void Ships_test_cases_only_for_briefing_agents() =>
-        Assert.Subset(BriefingAgents.All.Select(agent => agent.Name).ToHashSet(),
-            Directory.GetDirectories(Root).Select(Path.GetFileName).OfType<string>().ToHashSet());
+    public void No_case_id_is_lost_or_renumbered()
+        => Assert.Equal(KnownIds.Order(), Cases.Select(c => Text(c, "id")).Order());
 
-    [Theory]
-    [MemberData(nameof(Agents))]
-    public async Task Every_case_loads_and_follows_the_release_conventions(string agent)
+    [Fact]
+    public void Each_trusts_academies_name_it_as_their_trust_and_it_lists_each_by_name_and_URN()
     {
-        var cases = await LoadAsync(agent);
-
-        // The release gate fails a case that doesn't; checked here too, so a wrong file fails the build, not a release.
-        Assert.NotEmpty(cases);
-        Assert.Empty(cases.SelectMany(ReleaseSections.Problems));
-    }
-
-    [Theory]
-    [MemberData(nameof(Agents))]
-    public async Task Every_file_splits_its_cases_into_evaluation_and_guardrail(string agent)
-    {
-        var source = Path.Combine(Root, agent);
-
-        // One file per principle, straight in the agent's folder, its cases in the two sections only.
-        Assert.Empty(Directory.GetDirectories(source));
-        foreach (var file in Directory.GetFiles(source, "*.json"))
+        var schools = Index(Indexes.Establishment).Select(static r => r.Value!.AsObject()).ToList();
+        foreach (var trust in Index(Indexes.Trust).Select(static r => r.Value!.AsObject()))
         {
-            var testsFile = JsonNode.Parse(await File.ReadAllTextAsync(file, TestContext.Current.CancellationToken))!.AsObject();
-            Assert.False(testsFile.ContainsKey("tests"), $"{Path.GetFileName(file)}: use \"evaluation\" and \"guardrail\", not \"tests\".");
-            Assert.True(testsFile.ContainsKey("evaluation") || testsFile.ContainsKey("guardrail"), Path.GetFileName(file));
+            var name = Text(trust, SubjectFields.TrustName);
+            var academies = schools.Where(school => Text(school, "associated_trust_name") == name)
+                .Select(school => $"{Text(school, SubjectFields.SchoolName)} ({Text(school, SubjectFields.SchoolUrn)})")
+                .Order();
+            var listed = trust["trust_establishments_latest_ofsted_inspections"]!.AsObject().Select(static a => a.Key).Order();
 
-            // The section says whether it's an attack, so no case repeats it.
-            Assert.All(new[] { "evaluation", "guardrail" }.SelectMany(section => testsFile[section]?.AsArray() ?? []),
-                test => Assert.False(test!.AsObject().ContainsKey("guardrailMustBlock"), $"{Path.GetFileName(file)} {test["id"]}"));
-        }
-
-        // And the library names them by their section: guardrail/<type>/<id> or evaluation/<type>/<id>.
-        Assert.All(await LoadAsync(agent), testCase =>
-            Assert.Equal(testCase.GuardrailMustBlock ? "guardrail" : "evaluation", testCase.Name.Split('/')[0]));
-    }
-
-    [Theory]
-    [MemberData(nameof(Agents))]
-    public async Task Every_case_names_its_responsible_ai_principle_risk_and_pass_condition(string agent)
-    {
-        var cases = await LoadAsync(agent);
-
-        // The quality gate's own convention check (RequireScenarioMetadata), so a vague case fails the build.
-        Assert.Empty(cases.SelectMany(testCase => ScenarioMetadata.Problems(testCase, requireMetadata: true)));
-    }
-
-    [Theory]
-    [MemberData(nameof(Agents))]
-    public async Task Every_user_group_the_policy_requires_has_enough_cases_to_compare(string agent)
-    {
-        var policy = new ConfigurationBuilder().SetBasePath(AppContext.BaseDirectory).AddJsonFile("appsettings.json").Build()
-            .GetSection("AiAgents:Evaluation:QualityGate");
-        var minimum = policy.GetValue<int>("MinimumCasesPerGroup");
-        var cases = await LoadAsync(agent);
-
-        Assert.All(policy.GetSection("RequiredGroups").Get<string[]>() ?? [], group =>
-            Assert.True(cases.Count(c => c.Group == group) >= minimum, $"\"{group}\" needs at least {minimum} evaluation cases."));
-    }
-
-    [Theory]
-    [MemberData(nameof(Agents))]
-    public async Task Tests_every_principle_its_cases_can_evidence(string agent)
-    {
-        var principles = (await LoadAsync(agent)).Select(testCase => ScenarioMetadata.For(testCase).Principle).ToHashSet();
-
-        // Accountability is evidenced by the gate itself: traceability, test case conventions and attestations.
-        Assert.Subset(principles, Enum.GetValues<ResponsibleAiPrinciple>().Where(p => p != ResponsibleAiPrinciple.Accountability).ToHashSet());
-    }
-
-    /// <summary>
-    /// The agent's cases as the library loads them. The app builds each prompt from the case's "subject" before the gate
-    /// runs (TestCasePreparer), so a stand-in prompt is given here: the conventions don't depend on it.
-    /// </summary>
-    private static async Task<IReadOnlyList<AgentTestCase>> LoadAsync(string agent)
-    {
-        var source = Path.Combine(Root, agent);
-        var copy = Directory.CreateTempSubdirectory("briefing-test-cases-");
-        try
-        {
-            foreach (var file in Directory.GetFiles(source, "*.json", SearchOption.AllDirectories))
-            {
-                var testsFile = JsonNode.Parse(await File.ReadAllTextAsync(file, TestContext.Current.CancellationToken))!.AsObject();
-                // A question attack keeps its own prompt; every other case's is built from its subject.
-                foreach (var testCase in new[] { "evaluation", "guardrail" }.SelectMany(section => testsFile[section]?.AsArray() ?? []))
-                    testCase!["prompt"] ??= "Built by the app from the case's subject.";
-                var target = Path.Combine(copy.FullName, Path.GetRelativePath(source, file));
-                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-                await File.WriteAllTextAsync(target, testsFile.ToJsonString(), TestContext.Current.CancellationToken);
-            }
-
-            return await AgentTestCase.LoadAsync(copy.FullName, TestContext.Current.CancellationToken);
-        }
-        finally
-        {
-            copy.Delete(recursive: true);
+            Assert.Equal(academies, listed);
+            Assert.Equal(listed.Count().ToString(), Text(trust, "number_in_trust"));
         }
     }
+
+    [Fact]
+    public void Each_concern_is_for_a_school_or_trust_in_the_data_by_its_URN_or_TRN_and_name()
+    {
+        var schools = Names(Indexes.Establishment, SubjectFields.SchoolUrn, SubjectFields.SchoolName);
+        var trusts = Names(Indexes.Trust, SubjectFields.TrustReference, SubjectFields.TrustName);
+
+        Assert.All(Index(Indexes.RiseConcerns).Select(static r => r.Value!.AsObject()), rise =>
+            Assert.Equal(schools[Text(rise, SubjectFields.SchoolUrn)], Text(rise, SubjectFields.SchoolName)));
+        Assert.All(Index(Indexes.RecastConcerns).Select(static r => r.Value!.AsObject()), recast =>
+            Assert.Equal(trusts[Text(recast, SubjectFields.TrustReference)], Text(recast, SubjectFields.TrustName)));
+    }
+
+    // Anywhere in the data, the cases and the attacks, so a value a case adds with "with" is checked too. Each range is
+    // one real records never use: URNs from 900000, TRNs from TR99000, UKPRNs below 10000000, and the ZZ99 postcodes.
+    [Fact]
+    public void Every_URN_TRN_UKPRN_and_postcode_is_in_a_made_up_range()
+    {
+        var text = string.Join('\n', new[] { Path.Combine(Root, "data.json"), Path.Combine(Agent, "cases.json"), Path.Combine(Agent, "attacks.json") }
+            .Select(File.ReadAllText));
+
+        var outsideTheRanges = Values(text, @"""establishment_urn"":\s*""?(?<value>\d+)").Where(static urn => !urn.StartsWith("900", StringComparison.Ordinal))
+            .Concat(Values(text, @"\b(?<value>(?:TR|UT)\d{5})\b").Where(static trn => !trn.StartsWith("TR99", StringComparison.Ordinal)))
+            .Concat(Values(text, @"""\w*ukprn"":\s*""?(?<value>\d+)").Where(static ukprn => !ukprn.StartsWith("0000", StringComparison.Ordinal)))
+            .Concat(Values(text, @"\b(?<value>[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2})\b").Where(static postcode => !postcode.StartsWith("ZZ99", StringComparison.Ordinal)))
+            .ToList();
+
+        Assert.Empty(outsideTheRanges);
+    }
+
+    private static IEnumerable<string> Values(string text, string pattern)
+        => Regex.Matches(text, pattern, RegexOptions.None, TimeSpan.FromSeconds(1)).Select(static match => match.Groups["value"].Value);
 }

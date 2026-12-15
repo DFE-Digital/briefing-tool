@@ -1,14 +1,11 @@
 using Dfe.Briefing.Tool.Infrastructure;
 using Dfe.Briefing.Tool.Infrastructure.Constants;
 using Dfe.Briefing.Tool.Infrastructure.Extensions;
-using Dfe.Briefing.Tool.ReleaseGate;
-using Dfe.Briefing.Tool.ReleaseGate.Commands;
 using Dfe.Briefing.Tool.ReleaseGate.Constants;
 using Dfe.Briefing.Tool.ReleaseGate.Extensions;
+using GovUK.Dfe.AI.Agents.Evaluation.QualityGate;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 
 var command = args.FirstOrDefault() ?? CommandNames.Gate;
 
@@ -16,9 +13,9 @@ if (command != CommandNames.Gate)
 {
     await Console.Error.WriteLineAsync($"""
         Usage:
-          {CommandNames.Gate}   Run the Responsible AI quality gate: guardrail, test cases, checks (exit 1 if release is blocked)
+          {CommandNames.Gate}   Run the rubric quality gate on every test case (exit 1 if the release is blocked)
         """);
-    return 2;
+    return QualityGateConsole.CouldNotRun;
 }
 
 var builder = Host.CreateApplicationBuilder(new HostApplicationBuilderSettings
@@ -32,24 +29,19 @@ var builder = Host.CreateApplicationBuilder(new HostApplicationBuilderSettings
 builder.Configuration
     .AddSharedSettings()
     .AddJsonFile(Settings.AppSettingsFile, optional: false)
-    .AddUserSecrets(typeof(GateCommand).Assembly, optional: true)
+    .AddUserSecrets(typeof(Program).Assembly, optional: true)
     .AddEnvironmentVariables();
 
-// The gate runs the cases prepared from TestCases, each with its prompt built by the app (see TestCasePreparer).
-var preparedCases = Path.Combine(Path.GetTempPath(), Settings.PreparedCasesFolder, Guid.NewGuid().ToString(Telemetry.RunIdFormat));
+// Turn off the web app's shared run slots for the gate. Both lines are needed: the web app and the gate share user
+// secrets, and a MaxRunsAcrossInstances left there turns the slots on, which then requires the container URI.
 builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
 {
-    [Settings.TestCasesDirectoryKey] = preparedCases,
-
-    // Turn off the web app's shared run slots for the gate. Both lines are needed: a MaxRunsAcrossInstances left in
-    // secrets or environment variables turns the slots on, and then the library requires the container URI.
     [Settings.GlobalConcurrencyRunsKey] = null,
     [Settings.GlobalConcurrencyContainerKey] = null
 });
 
-// The judge, the release gate that runs the test cases, and the quality gate that decides the release under the six
-// Responsible AI principles: one call, set up in appsettings.json.
-builder.Services.AddInfrastructure(builder.Configuration, agents => agents.AddResponsibleAiQualityGate());
+// The agents as the web app runs them, and the rubric quality gate that tests them (TestCases, appsettings.json).
+builder.Services.AddInfrastructure(builder.Configuration, agents => agents.AddRubricQualityGate());
 
 // Same cloud_RoleName as the web app; its own cloud_RoleInstance tells the gate's telemetry apart.
 var telemetryOn = builder.AddApplicationInsights(Telemetry.RoleInstance);
@@ -63,39 +55,15 @@ else
 
 using var cancellation = new CancellationTokenSource();
 Console.CancelKeyPress += (_, e) => { e.Cancel = true; cancellation.Cancel(); };
-var cancellationToken = cancellation.Token;
-
-// Anything that stops the run is logged as an error, so Application Insights shows why a release has no results.
-var logger = services.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(GateCommand).FullName ?? nameof(GateCommand));
 
 try
 {
-    Console.WriteLine(ReleaseLog.PreparingTestCases);
-    await TestCasePreparer.PrepareAsync(services, preparedCases, cancellationToken);
-    return await GateCommand.RunAsync(services, cancellationToken);
-}
-catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-{
-    await Console.Error.WriteLineAsync("Cancelled.");
-    return 2;
-}
-catch (InvalidDataException ex)
-{
-    await Console.Error.WriteLineAsync(ReleaseLog.TestCaseFileWrong + ex.Message);
-    logger.LogError(ex, ReleaseLog.StoppedTemplate, ReleaseLog.TestCaseFileWrong + ex.Message);
-    return 2;
-}
-catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
-{
-    await Console.Error.WriteLineAsync($"The release gate stopped: {ex.Message}");
-    logger.LogError(ex, ReleaseLog.StoppedTemplate, ex.Message);
-    return 2;
+    // The library runs the gate, writes each agent's outcome and why, logs anything that stops it, and returns the
+    // exit code: 0 to release (a pass or a warning), 1 when it fails, 2 when it couldn't run or was cancelled.
+    return await QualityGateConsole.RunAsync(services, cancellation.Token);
 }
 finally
 {
     if (telemetryOn)
         services.FlushTelemetry();
-
-    if (Directory.Exists(preparedCases))
-        Directory.Delete(preparedCases, recursive: true);
 }

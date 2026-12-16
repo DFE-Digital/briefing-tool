@@ -43,7 +43,8 @@ internal static partial class WordTableLayout
     // A longer word, such as a web address, may break across lines rather than widen its column further.
     private const int LongestWordCharacters = 20;
 
-    private sealed record Column(int Characters, int MinimumCharacters);
+    // How many characters of a column's text go on one line, and the fewest it may be given.
+    private sealed record Column(int Characters, int FewestCharacters);
 
     public static WordTablePlan Plan(IReadOnlyList<IReadOnlyList<string>> rows)
     {
@@ -56,14 +57,8 @@ internal static partial class WordTableLayout
     // The first text size at which every column is at least as wide as its minimum.
     private static WordTablePlan? TryFit(IReadOnlyList<Column> columns, int pageWidth, int[] sizes, bool isLandscape)
     {
-        foreach (var size in from size in sizes
-                             where columns.Sum(column => Width(column.MinimumCharacters, size)) <= pageWidth
-                             select size)
-        {
-            return Layout(columns, pageWidth, size, isLandscape);
-        }
-
-        return null;
+        var fits = Array.FindIndex(sizes, size => columns.Sum(column => Width(column.FewestCharacters, size)) <= pageWidth);
+        return fits < 0 ? null : Layout(columns, pageWidth, sizes[fits], isLandscape);
     }
 
     /// <summary>
@@ -73,7 +68,7 @@ internal static partial class WordTableLayout
     private static WordTablePlan Layout(IReadOnlyList<Column> columns, int pageWidth, int size, bool isLandscape)
     {
         var widths = columns.Select(column => Width(column.Characters, size)).ToArray();
-        var minimums = columns.Select(column => Width(column.MinimumCharacters, size)).ToArray();
+        var minimums = columns.Select(column => Width(column.FewestCharacters, size)).ToArray();
 
         int[] layout;
         if (widths.Sum() <= pageWidth)
@@ -135,7 +130,7 @@ internal static partial class WordTableLayout
     }
 
     private static Column Widest(Column column, Column cell)
-        => new(Math.Max(column.Characters, cell.Characters), Math.Max(column.MinimumCharacters, cell.MinimumCharacters));
+        => new(Math.Max(column.Characters, cell.Characters), Math.Max(column.FewestCharacters, cell.FewestCharacters));
 
     [GeneratedRegex(@"\s+")]
     private static partial Regex WhiteSpace();

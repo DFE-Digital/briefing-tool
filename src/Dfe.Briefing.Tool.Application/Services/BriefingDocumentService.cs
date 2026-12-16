@@ -1,7 +1,9 @@
+using Dfe.Briefing.Tool.Application.Documents;
 using Dfe.Briefing.Tool.Application.Services.Interfaces;
-using Dfe.Briefing.Tool.Domain.ValueObjects;
+using Dfe.Briefing.Tool.Domain.Enums;
+using Dfe.Briefing.Tool.Domain.ValueObjects.Documents;
 
-namespace Dfe.Briefing.Tool.Infrastructure.Documents;
+namespace Dfe.Briefing.Tool.Application.Services;
 
 /// <summary>
 /// Generates a summary or its further context as a Word document, under a title naming the school or trust, saved

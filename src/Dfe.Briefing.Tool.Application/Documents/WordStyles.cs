@@ -1,7 +1,7 @@
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 
-namespace Dfe.Briefing.Tool.Infrastructure.Documents;
+namespace Dfe.Briefing.Tool.Application.Documents;
 
 /// <summary>
 /// The Word document's styles, matching the briefing's look on the page (briefing-output.scss): Arial in place of GDS

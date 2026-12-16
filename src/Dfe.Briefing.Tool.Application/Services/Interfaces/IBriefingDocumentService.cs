@@ -1,4 +1,5 @@
-using Dfe.Briefing.Tool.Domain.ValueObjects;
+using Dfe.Briefing.Tool.Domain.Enums;
+using Dfe.Briefing.Tool.Domain.ValueObjects.Documents;
 
 namespace Dfe.Briefing.Tool.Application.Services.Interfaces;
 

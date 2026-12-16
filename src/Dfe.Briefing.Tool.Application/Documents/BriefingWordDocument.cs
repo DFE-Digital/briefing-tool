@@ -1,9 +1,9 @@
-using Dfe.Briefing.Tool.Domain.ValueObjects;
+using Dfe.Briefing.Tool.Domain.ValueObjects.Documents;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 
-namespace Dfe.Briefing.Tool.Infrastructure.Documents;
+namespace Dfe.Briefing.Tool.Application.Documents;
 
 /// <summary>
 /// Writes a summary or its further context as a Word document (.docx), laid out as the page shows it: its headings,

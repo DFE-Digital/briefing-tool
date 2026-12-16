@@ -4,7 +4,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using System.Text.RegularExpressions;
 
-namespace Dfe.Briefing.Tool.Infrastructure.Documents;
+namespace Dfe.Briefing.Tool.Application.Documents;
 
 /// <summary>
 /// The runs of one paragraph from the HTML within it: its text, with white space collapsed as a browser does, its line

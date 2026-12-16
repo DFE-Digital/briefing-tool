@@ -1,11 +1,7 @@
-namespace Dfe.Briefing.Tool.Domain.ValueObjects;
+using Dfe.Briefing.Tool.Domain.Enums;
 
-/// <summary>What a briefing document holds: the summary, or the further context the web search found.</summary>
-public enum BriefingDocumentKind
-{
-    Summary,
-    FurtherContext,
-}
+namespace Dfe.Briefing.Tool.Domain.ValueObjects.Documents;
+
 
 /// <summary>A summary or its further context, to download as a document laid out as the page shows it.</summary>
 /// <param name="Title">The document's title, which it starts with: "Brief Buddy summary of" the school or trust, for example.</param>

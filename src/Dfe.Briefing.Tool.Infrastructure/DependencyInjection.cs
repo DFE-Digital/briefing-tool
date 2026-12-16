@@ -1,8 +1,6 @@
 using Dfe.Briefing.Tool.Application;
 using Dfe.Briefing.Tool.Application.Options;
 using Dfe.Briefing.Tool.Application.Providers;
-using Dfe.Briefing.Tool.Application.Services.Interfaces;
-using Dfe.Briefing.Tool.Infrastructure.Documents;
 using GovUK.Dfe.AI.Agents.Builders;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,9 +23,6 @@ public static class DependencyInjection
          
         var briefingOptions = configuration.GetSection(BriefingOptions.SectionName).Get<BriefingOptions>() ?? new BriefingOptions();
         services.AddAgentSweeps(briefingOptions); 
-
-        // The Word documents a summary and its further context download as.
-        services.AddSingleton<IBriefingDocumentService, BriefingDocumentService>();
 
         services.AddAgents(configuration, agents =>
         {

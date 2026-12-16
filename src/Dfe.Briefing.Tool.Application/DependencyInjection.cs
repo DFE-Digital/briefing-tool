@@ -6,6 +6,7 @@ using Dfe.Briefing.Tool.Application.Orchestrators.Interfaces;
 using Dfe.Briefing.Tool.Application.Providers;
 using Dfe.Briefing.Tool.Application.Providers.Interfaces;
 using Dfe.Briefing.Tool.Application.Services;
+using Dfe.Briefing.Tool.Application.Services.Interfaces;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -30,6 +31,9 @@ public static class DependencyInjection
         services.AddScoped<IBriefingBuilder, BriefingBuilder>();
         services.AddScoped<IBriefingEvidenceProvider, BriefingEvidenceProvider>();
         services.AddScoped<IBriefingSubjectFinder, BriefingSubjectFinder>();
+
+        // The Word documents a summary and its further context download as.
+        services.AddSingleton<IBriefingDocumentService, BriefingDocumentService>();
 
         return services;
     }

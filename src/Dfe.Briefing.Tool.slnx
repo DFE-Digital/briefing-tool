@@ -1,7 +1,6 @@
 <Solution>
   <Folder Name="/tests/">
     <Project Path="tests/Dfe.Briefing.Tool.Application.Tests/Dfe.Briefing.Tool.Application.Tests.csproj" />
-    <Project Path="tests/Dfe.Briefing.Tool.Infrastructure.Tests/Dfe.Briefing.Tool.Infrastructure.Tests.csproj" />
     <Project Path="tests/Dfe.Briefing.Tool.ReleaseGate.Tests/Dfe.Briefing.Tool.ReleaseGate.Tests.csproj" />
     <Project Path="tests/Dfe.Briefing.Tool.Web.Tests/Dfe.Briefing.Tool.Web.Tests.csproj" Id="1d59b432-f4d2-49a7-a4f7-9b8c17309514" />
   </Folder>

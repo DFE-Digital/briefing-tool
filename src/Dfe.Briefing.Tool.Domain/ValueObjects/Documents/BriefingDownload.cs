@@ -1,4 +1,4 @@
-namespace Dfe.Briefing.Tool.Domain.ValueObjects;
+namespace Dfe.Briefing.Tool.Domain.ValueObjects.Documents;
 
 /// <summary>A document ready to download: its content, its content type and the name to save it under.</summary>
 /// <param name="Content">The document's bytes.</param>

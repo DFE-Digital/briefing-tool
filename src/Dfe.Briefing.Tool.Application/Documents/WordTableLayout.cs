@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Dfe.Briefing.Tool.Infrastructure.Documents;
+namespace Dfe.Briefing.Tool.Application.Documents;
 
 /// <summary>How a table is laid out: on which pages, its columns' widths, and the size of its text.</summary>
 /// <param name="IsLandscape">Whether the table goes on landscape pages.</param>

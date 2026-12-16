@@ -1,10 +1,10 @@
 using System.Text;
 using Dfe.Briefing.Tool.Application.Orchestrators.Interfaces;
 using Dfe.Briefing.Tool.Application.Providers.Interfaces;
+using Dfe.Briefing.Tool.Application.Services;
 using Dfe.Briefing.Tool.Domain.ValueObjects;
 using Dfe.Briefing.Tool.Domain.ValueObjects.Requests;
 using Dfe.Briefing.Tool.Web.Constants;
-using Dfe.Briefing.Tool.Infrastructure.Documents;
 using Dfe.Briefing.Tool.Web.Pages.Briefing;
 using DocumentFormat.OpenXml.Packaging;
 using Microsoft.AspNetCore.DataProtection;

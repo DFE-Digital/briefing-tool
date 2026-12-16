@@ -1,7 +1,7 @@
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Wordprocessing;
 
-namespace Dfe.Briefing.Tool.Infrastructure.Documents;
+namespace Dfe.Briefing.Tool.Application.Documents;
 
 /// <summary>A table row: the content of each of its cells, and whether it's a header row.</summary>
 internal sealed record WordTableRow(IReadOnlyList<IReadOnlyList<OpenXmlElement>> Cells, bool IsHeader);

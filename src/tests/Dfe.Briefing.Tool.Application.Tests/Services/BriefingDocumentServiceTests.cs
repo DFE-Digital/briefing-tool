@@ -1,10 +1,10 @@
-using Dfe.Briefing.Tool.Domain.ValueObjects;
-using Dfe.Briefing.Tool.Infrastructure.Documents;
+using Dfe.Briefing.Tool.Application.Services;
+using Dfe.Briefing.Tool.Domain.Enums;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Xunit;
 
-namespace Dfe.Briefing.Tool.Infrastructure.Tests.Documents;
+namespace Dfe.Briefing.Tool.Application.Tests.Services;
 
 public sealed class BriefingDocumentServiceTests
 {

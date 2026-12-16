@@ -1,5 +1,6 @@
-using Dfe.Briefing.Tool.Domain.ValueObjects;
-using Dfe.Briefing.Tool.Infrastructure.Documents;
+using Dfe.Briefing.Tool.Application.Documents;
+using Dfe.Briefing.Tool.Domain.Enums;
+using Dfe.Briefing.Tool.Domain.ValueObjects.Documents;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Validation;
@@ -7,7 +8,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Markdig;
 using Xunit;
 
-namespace Dfe.Briefing.Tool.Infrastructure.Tests.Documents;
+namespace Dfe.Briefing.Tool.Application.Tests.Documents;
 
 public sealed class BriefingWordDocumentTests
 {

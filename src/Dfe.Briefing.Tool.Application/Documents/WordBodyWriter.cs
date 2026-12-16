@@ -1,11 +1,12 @@
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
-using Dfe.Briefing.Tool.Domain.ValueObjects;
+using Dfe.Briefing.Tool.Domain.Enums;
+using Dfe.Briefing.Tool.Domain.ValueObjects.Documents;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 
-namespace Dfe.Briefing.Tool.Infrastructure.Documents;
+namespace Dfe.Briefing.Tool.Application.Documents;
 
 /// <summary>
 /// Writes the document's body from the HTML the page shows, block by block, as the page lays it out, starting with its
@@ -187,7 +188,7 @@ internal sealed class WordBodyWriter(MainDocumentPart main, NumberingDefinitions
             return;
 
         var plan = WordTableLayout.Plan(
-            [.. rows.Select(row => (IReadOnlyList<string>)row.Cells.Select(cell => cell.TextContent).ToList())]);
+            [.. rows.Select(row => (IReadOnlyList<string>)[.. row.Cells.Select(cell => cell.TextContent)])]);
         UseOrientation(plan.IsLandscape);
 
         var tableRows = rows.Select(row => new WordTableRow(

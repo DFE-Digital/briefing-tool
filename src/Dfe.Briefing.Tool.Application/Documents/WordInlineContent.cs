@@ -47,7 +47,9 @@ internal sealed partial class WordInlineContent
                 AddText(text.Data, link);
                 break;
             case IElement { LocalName: "br" }:
-                Append(new Run(new Break()), link);
+                var lineBreak = new Run();
+                lineBreak.AppendChild(new Break());
+                Append(lineBreak, link);
                 endsWithSpace = true;
                 break;
             case IElement { LocalName: "a" } anchor when link is null && WebAddress(anchor) is { } address:
@@ -83,7 +85,7 @@ internal sealed partial class WordInlineContent
             Add(child, link);
 
         if (!link.Elements<Run>().Any())
-            link.Append(CreateRun(address.ToString(), isBold, isLink: true));
+            link.AppendChild(CreateRun(address.ToString(), isBold, isLink: true));
     }
 
     private void Append(Run run, Hyperlink? link)
@@ -91,7 +93,7 @@ internal sealed partial class WordInlineContent
         if (link is null)
             content.Add(run);
         else
-            link.Append(run);
+            link.AppendChild(run);
     }
 
     private List<OpenXmlElement> Finish()
@@ -111,13 +113,13 @@ internal sealed partial class WordInlineContent
         {
             var properties = new RunProperties();
             if (isLink)
-                properties.Append(new RunStyle { Val = WordStyles.Hyperlink });
+                properties.AppendChild(new RunStyle { Val = WordStyles.Hyperlink });
             if (isBold)
-                properties.Append(new Bold());
-            run.Append(properties);
+                properties.AppendChild(new Bold());
+            run.RunProperties = properties;
         }
 
-        run.Append(new Text(text) { Space = SpaceProcessingModeValues.Preserve });
+        run.AppendChild(new Text(text) { Space = SpaceProcessingModeValues.Preserve });
         return run;
     }
 

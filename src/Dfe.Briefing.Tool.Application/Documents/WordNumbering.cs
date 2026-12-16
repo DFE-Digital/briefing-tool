@@ -26,7 +26,7 @@ internal static class WordNumbering
         part.Numbering = new Numbering(
             Definition(BulletDefinitionId, NumberFormatValues.Bullet, level => level % 2 == 0 ? "•" : "o"),
             Definition(NumberDefinitionId, NumberFormatValues.Decimal, level => $"%{level + 1}."),
-            new NumberingInstance(new AbstractNumId { Val = BulletDefinitionId }) { NumberID = BulletListId });
+            new NumberingInstance { AbstractNumId = new AbstractNumId { Val = BulletDefinitionId }, NumberID = BulletListId });
 
         return part;
     }
@@ -36,9 +36,9 @@ internal static class WordNumbering
     {
         var numbering = part.Numbering!;
         var id = numbering.Elements<NumberingInstance>().Count() + 1;
-        numbering.Append(new NumberingInstance(
+        numbering.AppendChild(new NumberingInstance(
             new AbstractNumId { Val = NumberDefinitionId },
-            new LevelOverride(new StartOverrideNumberingValue { Val = 1 }) { LevelIndex = level })
+            new LevelOverride { StartOverrideNumberingValue = new StartOverrideNumberingValue { Val = 1 }, LevelIndex = level })
         {
             NumberID = id,
         });
@@ -51,15 +51,15 @@ internal static class WordNumbering
 
     private static AbstractNum Definition(int id, NumberFormatValues format, Func<int, string> text)
     {
-        var definition = new AbstractNum(new MultiLevelType { Val = MultiLevelValues.HybridMultilevel }) { AbstractNumberId = id };
+        var definition = new AbstractNum { MultiLevelType = new MultiLevelType { Val = MultiLevelValues.HybridMultilevel }, AbstractNumberId = id };
         for (var level = 0; level <= DeepestLevel; level++)
         {
-            definition.Append(new Level(
+            definition.AppendChild(new Level(
                 new StartNumberingValue { Val = 1 },
                 new NumberingFormat { Val = format },
                 new LevelText { Val = text(level) },
                 new LevelJustification { Val = LevelJustificationValues.Left },
-                new PreviousParagraphProperties(new Indentation { Left = Indent(level).ToString(), Hanging = IndentPerLevel.ToString() }))
+                new PreviousParagraphProperties { Indentation = new Indentation { Left = Indent(level).ToString(), Hanging = IndentPerLevel.ToString() } })
             {
                 LevelIndex = level,
             });

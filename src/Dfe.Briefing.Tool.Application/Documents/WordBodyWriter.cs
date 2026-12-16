@@ -42,7 +42,7 @@ internal sealed class WordBodyWriter(MainDocumentPart main, NumberingDefinitions
         AddParagraph(Style(WordStyles.Heading(1)), [WordInlineContent.Text(document.Title)]);
         WriteBlocks(html.Body.ChildNodes);
 
-        body.Append(Section(isLandscape));
+        body.AppendChild(Section(isLandscape));
     }
 
     private void WriteBlocks(IEnumerable<INode> nodes)
@@ -168,11 +168,11 @@ internal sealed class WordBodyWriter(MainDocumentPart main, NumberingDefinitions
         if (content.Count == 0)
             return isFirst;
 
-        var properties = new ParagraphProperties(new ParagraphStyleId { Val = WordStyles.ListParagraph });
+        var properties = new ParagraphProperties { ParagraphStyleId = new ParagraphStyleId { Val = WordStyles.ListParagraph } };
         if (isFirst)
-            properties.Append(new NumberingProperties(new NumberingLevelReference { Val = level }, new NumberingId { Val = listId }));
+            properties.AppendChild(new NumberingProperties(new NumberingLevelReference { Val = level }, new NumberingId { Val = listId }));
         else
-            properties.Append(new Indentation { Left = WordNumbering.Indent(level).ToString() });
+            properties.AppendChild(new Indentation { Left = WordNumbering.Indent(level).ToString() });
 
         AddParagraph(properties, content);
         return false;
@@ -202,8 +202,8 @@ internal sealed class WordBodyWriter(MainDocumentPart main, NumberingDefinitions
     // after it does both, and can end its section.
     private void AddTable(Table table)
     {
-        body.Append(table);
-        body.Append(new Paragraph(new ParagraphProperties(new SpacingBetweenLines { After = "0" })));
+        body.AppendChild(table);
+        body.AppendChild(new Paragraph { ParagraphProperties = Spacer() });
     }
 
     private void AddParagraph(ParagraphProperties? properties, IEnumerable<OpenXmlElement> content)
@@ -216,15 +216,18 @@ internal sealed class WordBodyWriter(MainDocumentPart main, NumberingDefinitions
 
         var paragraph = new Paragraph();
         if (properties is not null)
-            paragraph.Append(properties);
+            paragraph.ParagraphProperties = properties;
         paragraph.Append(runs);
-        body.Append(paragraph);
+        body.AppendChild(paragraph);
     }
 
     private ParagraphProperties? ContentProperties()
-        => isFurtherContext ? new ParagraphProperties(new Indentation { Left = FurtherContextIndent }) : null;
+        => isFurtherContext ? new ParagraphProperties { Indentation = new Indentation { Left = FurtherContextIndent } } : null;
 
-    private static ParagraphProperties Style(string styleId) => new(new ParagraphStyleId { Val = styleId });
+    private static ParagraphProperties Style(string styleId) => new() { ParagraphStyleId = new ParagraphStyleId { Val = styleId } };
+
+    // An empty paragraph with no space under it: after a table, or to end a section.
+    private static ParagraphProperties Spacer() => new() { SpacingBetweenLines = new SpacingBetweenLines { After = "0" } };
 
     private List<OpenXmlElement> Inline(IEnumerable<INode> nodes, bool isBold = false)
         => WordInlineContent.From(main, nodes, isBold);
@@ -267,11 +270,11 @@ internal sealed class WordBodyWriter(MainDocumentPart main, NumberingDefinitions
         if (body.LastChild is not Paragraph { ParagraphProperties: { } properties } last
             || last.Elements<Run>().Any() || properties.Elements<SectionProperties>().Any())
         {
-            properties = new ParagraphProperties(new SpacingBetweenLines { After = "0" });
-            body.Append(new Paragraph(properties));
+            properties = Spacer();
+            body.AppendChild(new Paragraph { ParagraphProperties = properties });
         }
 
-        properties.Append(Section(isLandscape));
+        properties.AppendChild(Section(isLandscape));
         sectionStart = body.ChildElements.Count;
     }
 

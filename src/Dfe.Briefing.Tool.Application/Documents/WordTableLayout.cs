@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using System.Linq;
 
 namespace Dfe.Briefing.Tool.Application.Documents;
 
@@ -55,10 +56,11 @@ internal static partial class WordTableLayout
     // The first text size at which every column is at least as wide as its minimum.
     private static WordTablePlan? TryFit(IReadOnlyList<Column> columns, int pageWidth, int[] sizes, bool isLandscape)
     {
-        foreach (var size in sizes)
+        foreach (var size in from size in sizes
+                             where columns.Sum(column => Width(column.MinimumCharacters, size)) <= pageWidth
+                             select size)
         {
-            if (columns.Sum(column => Width(column.MinimumCharacters, size)) <= pageWidth)
-                return Layout(columns, pageWidth, size, isLandscape);
+            return Layout(columns, pageWidth, size, isLandscape);
         }
 
         return null;
@@ -121,9 +123,6 @@ internal static partial class WordTableLayout
         return columns;
     }
 
-    private static Column Widest(Column column, Column cell)
-        => new(Math.Max(column.Characters, cell.Characters), Math.Max(column.MinimumCharacters, cell.MinimumCharacters));
-
     private static Column Measure(string text)
     {
         var words = WhiteSpace().Split(text.Trim());
@@ -134,6 +133,9 @@ internal static partial class WordTableLayout
             Math.Min(length, LineCharacters),
             Math.Max(Math.Min(longestWord, LongestWordCharacters), Math.Min(length, MinimumCharacters)));
     }
+
+    private static Column Widest(Column column, Column cell)
+        => new(Math.Max(column.Characters, cell.Characters), Math.Max(column.MinimumCharacters, cell.MinimumCharacters));
 
     [GeneratedRegex(@"\s+")]
     private static partial Regex WhiteSpace();

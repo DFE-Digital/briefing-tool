@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.RegularExpressions;
 using Dfe.Briefing.Tool.Application.Orchestrators.Interfaces;
 using Dfe.Briefing.Tool.Application.Providers.Interfaces;
 using Dfe.Briefing.Tool.Application.Services;
@@ -19,7 +20,7 @@ using Xunit;
 
 namespace Dfe.Briefing.Tool.Web.Tests.Pages.Briefing;
 
-public sealed class SummaryModelTests
+public sealed partial class SummaryModelTests
 {
     private const string Urn = "123456";
     private const string OtherUrn = "654321";
@@ -471,7 +472,7 @@ public sealed class SummaryModelTests
         Assert.Contains("Rated Good.", text);
 
         // The title takes the place of the summary's own name heading, so the name is there once.
-        Assert.Single(System.Text.RegularExpressions.Regex.Matches(text, "Test Academy"));
+        Assert.Single(TitleRegex().Matches(text));
         Assert.DoesNotContain(Urn, text);
         Assert.Matches(@"^Brief Buddy summary - Test Academy - \d{4}-\d{2}-\d{2}\.docx$", Assert.IsType<FileContentResult>(result).FileDownloadName);
         await _orchestrator.Received(1).GetBriefing(Arg.Any<BriefingParameters>(), Arg.Any<IProgress<string>?>(), Arg.Any<CancellationToken>());
@@ -593,4 +594,7 @@ public sealed class SummaryModelTests
 
         Assert.Equal("Type", Assert.IsType<RedirectToPageResult>(result).PageName);
     }
+
+    [GeneratedRegex("Test Academy")]
+    private static partial Regex TitleRegex();
 }

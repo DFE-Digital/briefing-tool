@@ -199,6 +199,12 @@ async function copyOutput(output, status, copiedMessage) {
    }
 }
 
+// Download in Word sends back the token the server gave with the summary or further context: shown once there is one.
+function offerDownload(form, input, token) {
+   input.value = token || '';
+   form.hidden = !token;
+}
+
 export function initBriefingProgress() {
    var form = document.getElementById('briefing-form');
    if (!form || window.EventSource === undefined) {
@@ -274,12 +280,6 @@ export function initBriefingProgress() {
       sourcesRegion.hidden = !isShown;
    }
 
-   // Download in Word sends back the token the server gave with the summary or further context: shown once there is one.
-   function offerDownload(form, input, token) {
-      input.value = token || '';
-      form.hidden = !token;
-   }
-
    function clearWebSearch() {
       offerDownload(webSearchDownloadForm, webSearchDownloadToken, null);
       webSearchOutput.innerHTML = '';
@@ -324,11 +324,11 @@ export function initBriefingProgress() {
 
    // Each section copies only its own output: the summary, or its further context.
    copyButton.addEventListener('click', function () {
-      copyOutput(outputContainer, copyStatus, 'Summary copied');
+      copyOutput(outputContainer, copyStatus, 'Summary copied').catch(console.error);
    });
 
    webSearchCopyButton.addEventListener('click', function () {
-      copyOutput(webSearchOutput, webSearchCopyStatus, 'Further context copied');
+      copyOutput(webSearchOutput, webSearchCopyStatus, 'Further context copied').catch(console.error);
    });
 
    // Copying needs JavaScript, so a summary or further context already on the page gets its copy link now.

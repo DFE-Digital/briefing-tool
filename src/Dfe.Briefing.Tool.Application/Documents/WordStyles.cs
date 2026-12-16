@@ -47,14 +47,22 @@ internal static class WordStyles
 
     private static DocDefaults Defaults()
         => new(
-            new RunPropertiesDefault(new RunPropertiesBaseStyle(
-                new RunFonts { Ascii = Font, HighAnsi = Font, ComplexScript = Font, EastAsia = Font },
-                new Color { Val = TextColour },
-                new FontSize { Val = TextSize },
-                new FontSizeComplexScript { Val = TextSize },
-                new Languages { Val = "en-GB" })),
-            new ParagraphPropertiesDefault(new ParagraphPropertiesBaseStyle(
-                new SpacingBetweenLines { Before = "0", After = "200", Line = "276", LineRule = LineSpacingRuleValues.Auto })));
+            new RunPropertiesDefault
+            {
+                RunPropertiesBaseStyle = new RunPropertiesBaseStyle(
+                    new RunFonts { Ascii = Font, HighAnsi = Font, ComplexScript = Font, EastAsia = Font },
+                    new Color { Val = TextColour },
+                    new FontSize { Val = TextSize },
+                    new FontSizeComplexScript { Val = TextSize },
+                    new Languages { Val = "en-GB" }),
+            },
+            new ParagraphPropertiesDefault
+            {
+                ParagraphPropertiesBaseStyle = new ParagraphPropertiesBaseStyle
+                {
+                    SpacingBetweenLines = new SpacingBetweenLines { Before = "0", After = "200", Line = "276", LineRule = LineSpacingRuleValues.Auto },
+                },
+            });
 
     private static Style HeadingStyle(int level, string before, string after, string size)
         => ParagraphStyle(Heading(level), $"heading {level}",
@@ -68,24 +76,24 @@ internal static class WordStyles
     private static Style ParagraphStyle(string id, string name, StyleParagraphProperties? paragraph, StyleRunProperties? run)
     {
         var style = new Style { Type = StyleValues.Paragraph, StyleId = id };
-        style.Append(new StyleName { Val = name });
+        style.AppendChild(new StyleName { Val = name });
 
         if (id == Normal)
             style.Default = true;
         else
             style.Append(new BasedOn { Val = Normal }, new NextParagraphStyle { Val = Normal });
 
-        style.Append(new PrimaryStyle());
+        style.AppendChild(new PrimaryStyle());
         if (paragraph is not null)
-            style.Append(paragraph);
+            style.AppendChild(paragraph);
         if (run is not null)
-            style.Append(run);
+            style.AppendChild(run);
 
         return style;
     }
 
     private static StyleParagraphProperties Spacing(string before, string after)
-        => new(new SpacingBetweenLines { Before = before, After = after });
+        => new() { SpacingBetweenLines = new SpacingBetweenLines { Before = before, After = after } };
 
     private static StyleRunProperties Bold(string size)
         => new(new Bold(), new BoldComplexScript(), new FontSize { Val = size }, new FontSizeComplexScript { Val = size });

@@ -34,7 +34,7 @@ internal static class WordTables
             new TableGrid(columnWidths.Select(width => new GridColumn { Width = width.ToString() })));
 
         foreach (var row in rows)
-            table.Append(Row(row, columnWidths));
+            table.AppendChild(Row(row, columnWidths));
 
         if (fontSize is not null)
             SetFontSize(table, fontSize);
@@ -54,17 +54,18 @@ internal static class WordTables
 
     private static TableRow Row(WordTableRow row, IReadOnlyList<int> columnWidths)
     {
-        var properties = new TableRowProperties(new CantSplit());
+        var properties = new TableRowProperties();
+        properties.AppendChild(new CantSplit());
         if (row.IsHeader)
-            properties.Append(new TableHeader());
+            properties.AppendChild(new TableHeader());
 
-        var tableRow = new TableRow(properties);
+        var tableRow = new TableRow { TableRowProperties = properties };
 
         // A row with fewer cells than the table's widest is filled out with empty ones, as Word expects.
         for (var column = 0; column < columnWidths.Count; column++)
         {
             var content = column < row.Cells.Count ? row.Cells[column] : [];
-            tableRow.Append(Cell(content, columnWidths[column], row.IsHeader));
+            tableRow.AppendChild(Cell(content, columnWidths[column], row.IsHeader));
         }
 
         return tableRow;
@@ -76,13 +77,13 @@ internal static class WordTables
             ? new BottomBorder { Val = BorderValues.Single, Size = HeaderBorderSize, Space = 0U, Color = WordStyles.TextColour }
             : new BottomBorder { Val = BorderValues.Single, Size = RowBorderSize, Space = 0U, Color = WordStyles.BorderColour };
 
-        var paragraph = new Paragraph(new ParagraphProperties(new ParagraphStyleId { Val = WordStyles.TableText }));
+        var paragraph = new Paragraph { ParagraphProperties = new ParagraphProperties { ParagraphStyleId = new ParagraphStyleId { Val = WordStyles.TableText } } };
         paragraph.Append(content);
 
         return new TableCell(
             new TableCellProperties(
                 new TableCellWidth { Width = width.ToString(), Type = TableWidthUnitValues.Dxa },
-                new TableCellBorders(bottomBorder),
+                new TableCellBorders { BottomBorder = bottomBorder },
                 new TableCellVerticalAlignment { Val = TableVerticalAlignmentValues.Top }),
             paragraph);
     }

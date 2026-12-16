@@ -50,7 +50,13 @@ internal sealed partial class AgentSweepService(IAgentRuntimeService agentRuntim
     private async Task DeleteOrphanedAgentsAsync(CancellationToken cancellationToken)
     {
         var deleted = await agentRuntime.DeleteOrphanedEphemeralAgentsAsync(TimeSpan.FromSeconds(options.OrphanAgentMinimumAge), cancellationToken);
-        LogOrphansDeleted(logger, deleted.Count, string.Join(", ", deleted));
+
+        // The names are only joined when the log will be written.
+        if (logger.IsEnabled(LogLevel.Information))
+        {
+            var agentNames = string.Join(", ", deleted);
+            LogOrphansDeleted(logger, deleted.Count, agentNames);
+        }
     }
 
     private async Task PruneOldVersionsAsync(CancellationToken cancellationToken)

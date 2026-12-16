@@ -12,6 +12,12 @@ public static partial class CitationReferenceFormatter
     public const string DefaultReferenceIdPrefix = "reference";
 
     /// <summary>
+    /// The id prefix of the web search findings' reference anchors, e.g. "web-reference-1": they're shown on the same
+    /// page as the briefing, so their references need ids of their own.
+    /// </summary>
+    public const string WebSearchReferenceIdPrefix = "web-reference";
+
+    /// <summary>
     /// Collects source citations from Markdown and appends a numbered References section.
     /// </summary>
     /// <param name="markdown">The Markdown content containing source citations and web addresses.</param>

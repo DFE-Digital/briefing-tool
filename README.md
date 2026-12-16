@@ -166,24 +166,46 @@ metric is tagged with `dfe.ai_agents.application` (`AiAgents:ApplicationName`, "
 resource never mix. The console tool's telemetry has `cloud_RoleInstance` "release-gate". Metrics arrive a few minutes
 after a run.
 
-| Metric | Shows |
-| --- | --- |
-| `gen_ai.client.inference.usage.input_tokens` / `output_tokens`, `dfe.ai_agents.cost` | Tokens and cost per model call |
-| `dfe.ai_agents.workflow.tokens` / `workflow.cost` | Tokens and cost per briefing |
-| `gen_ai.invoke_agent.duration` | How long each agent run takes |
-| `dfe.ai_agents.guardrail.checks`, `guardrail.blocks` | Guardrail checks, and what it blocked |
-| `dfe.ai_agents.quality_gate.agents` / `case_runs` / `pass_rate` | Quality gate results |
+The AI agent library records these metrics on its meter. Each is tagged with the agent (`gen_ai.agent.name`), and the
+model where there is one:
 
-Five queries cover the app and its agents. Start with the first, and go down the list to find out more:
+| Metric | Shows | Used in query |
+| --- | --- | --- |
+| `gen_ai.invoke_agent.duration` | How long each agent run takes, start to end. Its count is the number of runs: each run of `briefing-agent` is one briefing, and each run of `web-search-agent` one web search | 1, 2 |
+| `gen_ai.client.inference.usage.input_tokens` / `output_tokens` | Tokens per model call; input includes cached tokens. Summed per agent, they're the tokens per briefing | 1, 2, 3 |
+| `dfe.ai_agents.cost` | What each agent run costs, priced from `AiAgents:Pricing` (GBP), failed runs included | 1 |
+| `gen_ai.client.operation.duration` | Seconds per model call, with tool rounds and retries counted separately | - |
+| `gen_ai.invoke_agent.inference_calls` | Model calls in one agent run | - |
+| `gen_ai.execute_tool.duration` | How long one tool call takes, e.g. the web search | - |
+| `dfe.ai_agents.run_slot.wait.duration` | Seconds a run waited for a free run slot (`MaxRunsPerInstance`, `GlobalConcurrency`) | 1, 2 |
+| `dfe.ai_agents.tokens.remaining` | The model deployment's tokens left for the minute, from each Foundry response | 3 |
+| `dfe.ai_agents.tokens.low` | Responses with less than `LowRemainingTokensPercent` of the tokens left | 2, 3, 4 |
+| `dfe.ai_agents.guardrail.checks` / `guardrail.blocks` | Guardrail checks (`dfe.ai_agents.guardrail.outcome`), and what the guardrail blocked | 6 |
+| `dfe.ai_agents.quality_gate.agents` | The quality gate's outcome per agent (`dfe.ai_agents.quality_gate.outcome`) | 6 |
+| `dfe.ai_agents.quality_gate.case_runs` | Each test case's runs, by outcome: passed, failed, or `blocked_by_guardrail` for an attack | 6 |
+| `dfe.ai_agents.quality_gate.pass_rate` | Each criterion's pass rate in a gate run, by rubric (`quality_gate.rubric`) and criterion (`quality_gate.criterion`) | 6 |
+
+The quality gate's metrics are also tagged with its run id, `dfe.ai_agents.quality_gate.run_id`, which its log lines
+give as `RunId`.
+
+Outgoing HTTP calls, including those to Foundry and AI Search, are in the `dependencies` table; an HTTP 429 there is a
+rate-limited call.
+
+The library also has `dfe.ai_agents.workflow.tokens` and `workflow.cost`, for a parallel or sequential run of several
+agents. Brief Buddy runs one agent per briefing, so it doesn't record them: use the briefing agent's own tokens and
+cost instead.
+
+Seven queries cover the app and its agents. Start with the first, and go down the list to find out more:
 
 | Query | Answers |
 | --- | --- |
-| 1. App and agent health, per day | How fast each agent is, the tokens and cost it uses, and whether there were waits, rate limits or errors |
+| 1. App and agent health, per day | How fast each agent is, the tokens and cost per briefing, and whether there were waits, rate limits or errors |
 | 2. Rate limit or performance? | Which minutes had a problem, and whether it was the rate limit, speed or concurrency |
 | 3. Low tokens | How close the gateway came to its tokens-per-minute limit, before calls got HTTP 429 |
-| 4. Errors and rate-limited calls | What went wrong, step by step, for one briefing |
-| 5. Quality gate result per agent | Whether each release passed, its case runs and lowest pass rate |
-| 6. One release run's problems and findings | Why a release failed |
+| 4. Hourly low-token response count | How often each app sharing the gateway was low on tokens |
+| 5. Errors and rate-limited calls | What went wrong, step by step, for one briefing |
+| 6. Quality gate result per agent | Whether each release passed, its case runs and lowest pass rate |
+| 7. Why a release failed | One release run's problems and findings |
 
 In queries 1 and 2, `source` is "release gate" for the release gate's own runs, so they're never mistaken for people's
 briefings. Each run of the briefing agent is one briefing, so its `tokensPerRun` and `costPerRun` are per briefing.

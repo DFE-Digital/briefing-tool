@@ -80,6 +80,15 @@
                             clipboard</button>
                             <output id="briefing-copy-status" class="govuk-!-margin-left-2"></output>
                         </p>
+                    @* Sends back the summary as a token, as nothing is kept on the server: see OnPostDownloadAsync. *@
+                    <form method="post" asp-page-handler="Download" novalidate id="briefing-download"
+                          class="app-download-form" hidden="@(Model.SummaryDownloadToken is null)">
+                        <input type="hidden" name="Type" value="@Model.Type" />
+                        <input type="hidden" name="UrnOrTrn" value="@subject.UrnOrTrn" />
+                        <input type="hidden" name="DownloadToken" id="briefing-download-token" value="@Model.SummaryDownloadToken" />
+                        <button type="submit" class="govuk-button govuk-!-margin-bottom-0" data-module="govuk-button">Download in Word<span
+                            class="govuk-visually-hidden"> (summary)</span></button>
+                    </form>
                     </div>
 
                     <partial name="_BriefingCheckWarning" />
@@ -134,6 +143,14 @@
                             clipboard</button>
                             <output id="web-search-copy-status" class="govuk-!-margin-left-2"></output>
                         </p>
+                    <form method="post" asp-page-handler="Download" novalidate id="web-search-download"
+                          class="app-download-form" hidden="@(Model.WebSearchDownloadToken is null)">
+                        <input type="hidden" name="Type" value="@Model.Type" />
+                        <input type="hidden" name="UrnOrTrn" value="@subject.UrnOrTrn" />
+                        <input type="hidden" name="DownloadToken" id="web-search-download-token" value="@Model.WebSearchDownloadToken" />
+                        <button type="submit" class="govuk-button govuk-!-margin-bottom-0" data-module="govuk-button">Download in Word<span
+                            class="govuk-visually-hidden"> (further context)</span></button>
+                    </form>
                     </section>
 
                     <div id="briefing-sources" hidden="@(!hasBriefing)">

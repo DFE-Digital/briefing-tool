@@ -133,4 +133,15 @@ public interface IBriefingBuilder
     /// <param name="evidence">The evidence the agent was given.</param>
     /// <returns>The briefing with the trust's lists and tables.</returns>
     string? AddTrustTables(string? output, BriefingParameters parameters, AgentEvidence evidence);
+
+    /// <summary>
+    /// For a trust with a live RECAST case, adds the "RECAST Trust overview link" at the end of the Live cases in its
+    /// RECAST cases section, to the address its RECAST records give. A school's briefing, or a trust's with no live case or
+    /// no address, is returned as it is.
+    /// </summary>
+    /// <param name="briefing">The briefing as shown.</param>
+    /// <param name="parameters">The school or trust the briefing is about.</param>
+    /// <param name="records">The records the briefing was written from.</param>
+    /// <returns>The briefing with the RECAST Trust overview link, when it has one.</returns>
+    string? AddRecastTrustOverviewLink(string? briefing, BriefingParameters parameters, BriefingRecords records);
 }

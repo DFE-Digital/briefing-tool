@@ -54,6 +54,16 @@ public sealed class BriefingOrchestratorTests
                 Arg.Any<string?>(), Arg.Any<Func<AgentResult, string>?>(), Arg.Any<CancellationToken>())
             .Returns(Task.FromResult(result));
 
+    private void RecastRecordsLinkToTheTrustOverview()
+    {
+        var recast = new ContextResult("[Evidence 1]\ncase_risk_rating: Amber-Green", HasEvidence: true)
+        {
+            Sources = [new EvidenceSource(1, "Test Trust", new Uri("https://recast.example.org/trust/TR12345"))]
+        };
+        _evidenceProvider.GetRecordsAsync(Arg.Any<BriefingParameters>(), Arg.Any<IProgress<string>?>(), Arg.Any<CancellationToken>())
+            .Returns(Records with { RecastConcerns = recast });
+    }
+
     private static AgentResult Result(string agentName, string output, long totalTokens)
         => new() { AgentName = agentName, Output = output, TotalTokens = totalTokens };
 
@@ -126,6 +136,29 @@ public sealed class BriefingOrchestratorTests
         var result = await _sut.GetBriefing(Trust, cancellationToken: cancellationToken);
 
         Assert.Equal("# Test Trust\n\n## Ofsted summary\n\n- Academy B: Inadequate [Evidence 3]\n- Academy A: Good [Evidence 2]", result.Output);
+    }
+
+    [Fact]
+    public async Task GetBriefing_ForATrustWithALiveRecastCase_AddsTheRecastTrustOverviewLinkFromItsRecords()
+    {
+        RecastRecordsLinkToTheTrustOverview();
+        BriefingAgentReturns("# Test Trust\n\n## RECAST cases\n\n### Live cases\n\n- Case created 3 March 2025", 10);
+
+        var result = await _sut.GetBriefing(Trust, cancellationToken: cancellationToken);
+
+        Assert.EndsWith("- Case created 3 March 2025\n\n<a href=\"https://recast.example.org/trust/TR12345\">RECAST Trust overview link</a>",
+            result.Output, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task GetBriefing_ForASchool_AddsNoRecastTrustOverviewLink()
+    {
+        RecastRecordsLinkToTheTrustOverview();
+        BriefingAgentReturns("# Test Academy\n\n## RECAST cases\n\n### Live cases\n\n- Case created 3 March 2025", 10);
+
+        var result = await _sut.GetBriefing(School, cancellationToken: cancellationToken);
+
+        Assert.DoesNotContain("RECAST Trust overview link", result.Output, StringComparison.Ordinal);
     }
 
     [Fact]

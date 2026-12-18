@@ -106,7 +106,8 @@ Rules:
 
 - Isolate external integrations behind appropriate abstractions.
 - Handle timeouts, transient failures and cancellation.
-- Do not weaken guardrails or quality gate thresholds to make something pass.
+- Do not weaken guardrails, or lower a quality gate pass rate, to make something pass. A pass rate may be lowered only
+  as a deliberate decision about what's good enough; the safety checks always stay at 100%.
 - Release gate test cases use made-up records only; never reuse or renumber an `id`.
 - Running the release gate costs money; run it only with approval.
 - Do not hardcode credentials or secrets; use user secrets or environment variables.

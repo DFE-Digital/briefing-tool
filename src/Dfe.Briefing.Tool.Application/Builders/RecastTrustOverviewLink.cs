@@ -1,5 +1,5 @@
-using System.Net;
 using System.Text.RegularExpressions;
+using Dfe.Briefing.Tool.Domain.Constants;
 using GovUK.Dfe.AI.Agents.ValueObjects;
 
 namespace Dfe.Briefing.Tool.Application.Builders;
@@ -12,14 +12,12 @@ namespace Dfe.Briefing.Tool.Application.Builders;
 /// The address comes from the trust's RECAST records, not the agent: the search takes a record's first full web address
 /// (its <c>trust_overview_URL</c>) out of its text as its link, so the agent never sees it, and the agent is told never
 /// to write a link. Whether a case is live is the agent's to say, so nothing is added when it wrote that there are no
-/// live RECAST cases. The link is HTML, not Markdown, so the page shows it where it is rather than collecting it into
-/// the References like a citation.
+/// live RECAST cases. The link is Markdown, as HTML ("&lt;/a&gt;") is what the release gate bans the agent from writing;
+/// the page keeps a link with this text where it is rather than collecting it into the References like a citation
+/// (see <see cref="BriefingLinks"/>), so the briefing and its Word download both show it.
 /// </remarks>
 internal static partial class RecastTrustOverviewLink
 {
-    /// <summary>The link's text.</summary>
-    public const string LinkText = "RECAST Trust overview link";
-
     /// <summary><paramref name="briefing"/> with the RECAST Trust overview link, when it has a live RECAST case.</summary>
     /// <param name="briefing">The trust's briefing, as shown.</param>
     /// <param name="recastConcerns">The trust's RECAST records, whose link is the trust's overview in RECAST.</param>
@@ -40,7 +38,8 @@ internal static partial class RecastTrustOverviewLink
 
         // After the Live cases, before the next sub-section; with no Live cases heading, after the section's own text.
         var after = Find(lines, LiveCasesRegex(), section + 1, sectionEnd) ?? section;
-        var link = $"""<a href="{WebUtility.HtmlEncode(address.AbsoluteUri)}">{LinkText}</a>""";
+        // Brackets are escaped, as one would end the Markdown link's address.
+        var link = $"[{BriefingLinks.RecastTrustOverview}]({address.AbsoluteUri.Replace("(", "%28", StringComparison.Ordinal).Replace(")", "%29", StringComparison.Ordinal)})";
         return string.Join('\n', Insert(lines, after, End(lines, after, 3), link));
     }
 

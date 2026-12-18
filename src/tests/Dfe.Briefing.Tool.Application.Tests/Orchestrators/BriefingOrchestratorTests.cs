@@ -146,7 +146,7 @@ public sealed class BriefingOrchestratorTests
 
         var result = await _sut.GetBriefing(Trust, cancellationToken: cancellationToken);
 
-        Assert.EndsWith("- Case created 3 March 2025\n\n<a href=\"https://recast.example.org/trust/TR12345\">RECAST Trust overview link</a>",
+        Assert.EndsWith("- Case created 3 March 2025\n\n[RECAST Trust overview link](https://recast.example.org/trust/TR12345)",
             result.Output, StringComparison.Ordinal);
     }
 

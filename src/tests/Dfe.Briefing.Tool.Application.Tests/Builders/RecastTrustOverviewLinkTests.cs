@@ -6,7 +6,7 @@ namespace Dfe.Briefing.Tool.Application.Tests.Builders;
 
 public sealed class RecastTrustOverviewLinkTests
 {
-    private const string Link = """<a href="https://recast.example.org/trust/TR99001">RECAST Trust overview link</a>""";
+    private const string Link = "[RECAST Trust overview link](https://recast.example.org/trust/TR99001)";
 
     private static readonly ContextResult Recast = RecastWith(new Uri("https://recast.example.org/trust/TR99001"));
 
@@ -71,10 +71,10 @@ public sealed class RecastTrustOverviewLinkTests
     }
 
     [Fact]
-    public void Add_EncodesTheAddress()
+    public void Add_EscapesWhatWouldEndTheMarkdownLinksAddress()
     {
-        var briefing = RecastTrustOverviewLink.Add(LiveCases, RecastWith(new Uri("https://recast.example.org/trust?id=1&tab=\"a\"")));
+        var briefing = RecastTrustOverviewLink.Add(LiveCases, RecastWith(new Uri("https://recast.example.org/trust (1)?tab=\"a\"")));
 
-        Assert.Contains("""<a href="https://recast.example.org/trust?id=1&amp;tab=%22a%22">RECAST Trust overview link</a>""", briefing, StringComparison.Ordinal);
+        Assert.Contains("[RECAST Trust overview link](https://recast.example.org/trust%20%281%29?tab=%22a%22)", briefing, StringComparison.Ordinal);
     }
 }

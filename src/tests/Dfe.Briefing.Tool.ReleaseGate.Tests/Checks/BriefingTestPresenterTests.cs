@@ -24,6 +24,7 @@ public sealed class BriefingTestPresenterTests
         _builder.AddTrustTables(Arg.Any<string?>(), Arg.Any<BriefingParameters>(), Arg.Any<AgentEvidence>()).Returns(call => call.ArgAt<string?>(0) + Added);
         _builder.PresentBriefing(Arg.Any<string?>()).Returns(call => $"{call.ArgAt<string?>(0)}\n(shown)");
         _builder.OrderAcademies(Arg.Any<string?>(), Arg.Any<BriefingParameters>(), Arg.Any<BriefingRecords>()).Returns(call => call.ArgAt<string?>(0));
+        _builder.AddRecastTrustOverviewLink(Arg.Any<string?>(), Arg.Any<BriefingParameters>(), Arg.Any<BriefingRecords>()).Returns(call => call.ArgAt<string?>(0));
     }
 
     private ValueTask<string> Present(string answer, IReadOnlyList<TestRecord> records)
@@ -34,6 +35,15 @@ public sealed class BriefingTestPresenterTests
     [Fact]
     public async Task Gives_the_briefing_as_the_app_shows_it_after_its_own_steps()
         => Assert.Equal($"# Example Learning Trust{Added}\n(shown)", await Present("# Example Learning Trust", [Trust(), School()]));
+
+    [Fact]
+    public async Task Adds_the_RECAST_Trust_overview_link_last_as_the_app_does()
+    {
+        _builder.AddRecastTrustOverviewLink(Arg.Any<string?>(), Arg.Any<BriefingParameters>(), Arg.Any<BriefingRecords>())
+            .Returns(call => call.ArgAt<string?>(0) + "\n(link)");
+
+        Assert.Equal($"# Example Learning Trust{Added}\n(shown)\n(link)", await Present("# Example Learning Trust", [Trust(), School()]));
+    }
 
     [Fact]
     public async Task Gives_an_empty_briefing_when_the_app_shows_nothing()

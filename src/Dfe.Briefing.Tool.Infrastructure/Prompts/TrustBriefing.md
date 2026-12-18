@@ -150,7 +150,10 @@ For each live RECAST case at the trust:
   - Issue: [summary of the Issue section]
   - Current status: [summary of the Current status section, three sentences at most]
 
+If there is a live case, and with the URL for the trust_overview_URL which you can find in AI Search. Call the link 'RECAST Trust overview link'
 If there are no live cases, write "There are currently no live RECAST cases at this trust."
+
+
 
 ### Notice to Improve (NTI) action
 

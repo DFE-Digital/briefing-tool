@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.RegularExpressions;
+using Dfe.Briefing.Tool.Domain.Constants;
 
 namespace Dfe.Briefing.Tool.Web.Sanitization;
 
@@ -46,6 +47,11 @@ public static partial class CitationReferenceFormatter
         return SourceRegex().Replace(markdown, match =>
         {
             var (name, url, isSearchCitation) = ReadSource(match);
+
+            // A link the app adds itself stays where it is, as a link, so the page and its Word download show it there.
+            if (IsAppLink(name, url, isSearchCitation))
+                return match.Value;
+
             var key = isSearchCitation ? name : url ?? name;
 
             if (!numberByKey.TryGetValue(key, out var number))
@@ -58,6 +64,12 @@ public static partial class CitationReferenceFormatter
             return $"{MarkerStart}{number}{MarkerEnd}";
         });
     }
+
+    // A Markdown link to a web page whose text is one of the app's own links (BriefingLinks).
+    private static bool IsAppLink(string name, string? url, bool isSearchCitation)
+        => !isSearchCitation && string.Equals(name, BriefingLinks.RecastTrustOverview, StringComparison.Ordinal)
+           && Uri.TryCreate(url, UriKind.Absolute, out var address)
+           && (address.Scheme == Uri.UriSchemeHttps || address.Scheme == Uri.UriSchemeHttp);
 
     // Placeholders for a citation's reference number, so citations side by side can be found and taken out together.
     private const char MarkerStart = '';

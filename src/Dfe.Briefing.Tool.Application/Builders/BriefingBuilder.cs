@@ -48,6 +48,14 @@ internal partial class BriefingBuilder(IPromptProvider promptProvider, IPromptTe
         return parameters.IsTrust ? TrustBriefingTables.Add(output, evidence) : output;
     }
 
+    public string? AddRecastTrustOverviewLink(string? briefing, BriefingParameters parameters, BriefingRecords records)
+    {
+        ArgumentNullException.ThrowIfNull(parameters);
+        ArgumentNullException.ThrowIfNull(records);
+
+        return parameters.IsTrust ? RecastTrustOverviewLink.Add(briefing, records.RecastConcerns) : briefing;
+    }
+
     public string BuildBriefingPrompt(BriefingParameters parameters)
         => promptBuilder.Build(parameters.IsTrust ? UserPromptType.TrustBriefing : UserPromptType.SchoolBriefing, new Dictionary<string, string>
         {

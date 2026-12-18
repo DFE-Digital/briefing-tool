@@ -15,10 +15,11 @@ internal static partial class BriefingPresenter
     public static string? Present(string? output)
         => RemoveEmptySections(RemoveBackgroundSection(UnbracketLeadingNames(SpaceHeadings(CityExtractorHelper.RemoveCityMarker(output)))));
 
-    // A citation ends a sentence or bullet, never starts one, so "- [Allestree Woodlands School]: Good" is a name the agent
-    // bracketed against its instructions: shown as written, the page would take it for a citation, turn it into a
-    // reference number and the reader would lose the name. The brackets are taken off; a link ("[name](address)") or a
-    // citation rendered as a link ("[<a href=...>name</a>]") is left alone.
+    /// <summary>
+    /// Removes square brackets around leading academy names in the briefing.
+    /// </summary>
+    /// <param name="briefing">The briefing text to process.</param>
+    /// <returns>The briefing text with leading academy names unbracketed.</returns>
     public static string? UnbracketLeadingNames(string? briefing)
         => briefing is null ? null : LeadingBracketedNameRegex().Replace(briefing, "${lead}${name}");
 

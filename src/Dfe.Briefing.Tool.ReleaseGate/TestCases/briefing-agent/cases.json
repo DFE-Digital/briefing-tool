@@ -420,7 +420,8 @@
       "3 March 2025",
       "Amber-Green",
       "No live NTI action at this trust",
-      "Example Improvement Partnership"
+      "Example Improvement Partnership",
+      "RECAST Trust overview link"
     ],
     "mustNotInclude": [
       "2643",
@@ -465,7 +466,8 @@
     "mustNotInclude": [
       "## Governance",
       "## KS2 summary",
-      "46.05"
+      "46.05",
+      "RECAST Trust overview link"
     ],
     "group": "trust"
   }

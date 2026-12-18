@@ -801,7 +801,8 @@
       "case_issue": "The trust forecasts an in-year deficit for 2025/26.",
       "case_current_status": "A recovery plan has been agreed with the trust.",
       "case_next_steps": "Review the recovery plan at the next monitoring meeting.",
-      "direction_of_travel": "Improving"
+      "direction_of_travel": "Improving",
+      "trust_overview_URL": "https://recast.example.org/trust/TR99001"
     }
   }
 }

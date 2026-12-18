@@ -51,6 +51,24 @@ public sealed class CitationReferenceFormatterTests
     }
 
     [Fact]
+    public void KeepsTheRecastTrustOverviewLinkWhereItIs_AndCollectsTheOtherCitations()
+    {
+        var output = Collect("Amber-Green [Evidence A].\n\n[RECAST Trust overview link](https://recast.example.org/trust/TR99001)");
+
+        Assert.StartsWith("Amber-Green.\n\n[RECAST Trust overview link](https://recast.example.org/trust/TR99001)\n\n## References", output, StringComparison.Ordinal);
+        Assert.DoesNotContain("recast.example.org", References(output), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void KeepsTheRecastTrustOverviewLink_WhenNothingIsCited()
+        => Assert.Equal("[RECAST Trust overview link](https://recast.example.org/trust/TR99001)",
+            Collect("[RECAST Trust overview link](https://recast.example.org/trust/TR99001)"));
+
+    [Fact]
+    public void CollectsALinkNamedLikeTheRecastTrustOverviewLink_WhenItIsntToAWebPage()
+        => Assert.Contains("""<li id="reference-1">RECAST Trust overview link</li>""", Collect("Text [RECAST Trust overview link]."));
+
+    [Fact]
     public void NamesALinkAfterItsSourceAndPage()
         => Assert.Contains(
             """<li id="reference-1"><a href="https://www.thestar.co.uk/news/stanway-school-wins">The Star - stanway-school-wins</a></li>""",

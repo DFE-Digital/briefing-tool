@@ -24,30 +24,20 @@ Don't write this section: the heading and the list of academies are added automa
 
 ## Ofsted findings
 
-Only quote, use or refer to results from the latest inspection in the two sections that follow ('Graded inspections' and 'Report card inspections'). Do not mention aademies by name except where the instructions says to do so.
+Without naming them, say how many academies had graded inspections for their latest inspection, how many of those were rated outsanding, and how many academies had report card-based inspections. 
+
+If any academies have a safeguarding judgement of not met, name them, otherwise, skip this instruction and do not mention safeguarding at all. 
+
+Only quote, present or refer to results from the latest inspection in the two sections that follow ('Graded inspections' and 'Report card inspections'). Do not mention aademies by name except where the instructions say to do so.
 
 ### Graded inspections
 
 Only include this section if at least one academy's most recent inspection was graded. If no academy's most recent inspection was graded, just say "No academy at this trust has a graded report for either of it's last two inspections." 
 
-For any inspection results quoted or referred to in this seciton, take them only from the most recent inspection. Skip this section and do not include the heading if no academy had this.
-
-Do not use the phrasing structure "...graded at [number] academies." as it does not make sense in this context. The number refers to the quantity of academies that received 'graded' type inspections. 
-
-If any academies have a safeguarding judgement of not met, name them and give the date of inspection, otherwise, skip this instruction and do not mention safeguarding at all. 
-
-In a short a narrative as possible, say how many academies have an overall effectiveness rating of outstanding, but do not name them or give the date of inspection. Only give the academy's name and the date of inspection if it's the only academy with this rating. If none have this rating, do not mention outstanding ratings at all and move on.
-
-If there were no instances of safeguarding not met, or outstanding ratings, just say how many academies had graded inspections without naming them.
-
 ### Report card inspections
 
 Only include this section if at least one academy's most recent inspection was a report card. If no academy's most recent inspection used report cards, just say "No academy at this trust received Ofsted results in 'report card' format for either of its last two inspections."
-
-Do not use the phrasing structure "...graded at [number] academies." as it does not make sense in this context. The number refers to the quantity of academies that received 'report card' type inspections. 
-
-Without naming them or giving the dates of judgement, say how many academies had report card inspections as their latest inspection. If there is only one, name it and give the date of inspection, otherwise only say how many.   
-
+  
 
 ## KS2 summary
 Only include this section if at least one academy has KS2 results. Use only academies with KS2 results; do not mention academies without them.

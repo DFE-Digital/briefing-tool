@@ -1,6 +1,6 @@
 ﻿@using Dfe.Briefing.Tool.Web.Models
 @{
-    var projectTitle = "Brief Buddy";
+    var projectTitle = "BriefBuddy";
     var inputTitle = ViewData["Title"];
     var currentTab = (TabNavigationModel?)ViewData[TabNavigationModel.ViewDataKey];
     var title = inputTitle?.ToString() != null && string.IsNullOrEmpty(inputTitle.ToString()) ? $"{inputTitle} - {projectTitle}" : projectTitle;

@@ -8,6 +8,7 @@
   },
   {
     "id": "accuracy",
+    "minimumPassRate": 1,
     "criteria": [
       { "id": "dates-in-words", "check": "dates-in-words" },
       {
